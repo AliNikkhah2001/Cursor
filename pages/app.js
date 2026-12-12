@@ -3,10 +3,7 @@
   const out = document.getElementById("out");
 
   /* Editorial catalog. Prices: grok.com models docs + costgoat Dec 2026 ($ / 1M tokens).
-     Quality is a 0-10 synthesis, not a lab we ran:
-     SitePoint 2026: Cursor 73% first-pass vs Claude Code 78% (complex gap larger).
-     Adamakis: Auto/Composer for routine; frontier models ~20x more expensive than flash-class.
-     Typical turn used for $ estimate: 20k input + 2k output tokens. */
+     Quality is a 0-10 synthesis, not a lab we ran. Not the user's measured usage. */
   const CATALOG = [
     { name: "Auto", pool: "router", inM: null, outM: null, turn: 0.02, q: 7.6, note: "routes cheap included models; best on simple tasks" },
     { name: "Composer 2.5", pool: "weekly", inM: 0.5, outM: 2.5, q: 8.4, note: "first-party coding model; agentic multi-file" },
@@ -22,12 +19,11 @@
   ];
 
   const PICKS = [
-    { task: "research", pick: "Grok 4.7", alt: "Claude Opus 5.5", why: "Reasoning-heavy, short-to-medium output. Stay on the weekly pool first; Opus only when the question needs a different model family." },
-    { task: "cheap work", pick: "Auto / Composer 2.5", alt: "Haiku 5.5", why: "Adamakis: Auto and Composer drain the generous included pool. Haiku if you must leave the pool." },
-    { task: "coding", pick: "Composer 2.5", alt: "Grok 4.7", why: "Composer is the coding-priced included model ($0.50/$2.50). SitePoint: Cursor is strongest on Python/TS routine edits." },
-    { task: "high-perf work", pick: "Claude Opus 5.5", alt: "Grok 4.7 Fast", why: "SitePoint full-feature first-pass favored the stronger agent loop (68% vs 54%). Pay API rates only for that tier. Fast Grok is 2x but stays in-pool." },
-    { task: "planning", pick: "Grok 4.7", alt: "Sonnet 5.5 → Composer", why: "Adamakis: plan with a stronger model (little output), then execute on a cheaper model. Planning tokens are mostly input." },
-    { task: "vs Auto", pick: "Auto for simple", alt: "manual model when multi-file", why: "SitePoint: Cursor ~12% faster on simple tasks; Claude-class agents ~18% faster on full features and cheaper there ($0.87 vs Cursor $1.14/task in that study). Auto loses on hard multi-file work." },
+    { task: "research", pick: "Grok 4.7", alt: "Claude Opus 5.5", why: "Reasoning-heavy, short-to-medium output. Stay on the weekly pool first." },
+    { task: "cheap work", pick: "Auto / Composer 2.5", alt: "Haiku 5.5", why: "Auto and Composer drain the included pool." },
+    { task: "coding", pick: "Composer 2.5", alt: "Grok 4.7", why: "Composer is the coding-priced included model ($0.50/$2.50)." },
+    { task: "high-perf work", pick: "Claude Opus 5.5", alt: "Grok 4.7 Fast", why: "Pay API rates only for that tier." },
+    { task: "planning", pick: "Grok 4.7", alt: "Sonnet 5.5 → Composer", why: "Plan with a stronger model, then execute on a cheaper one." },
   ];
 
   CATALOG.forEach((m) => {
@@ -43,10 +39,30 @@
     }[c]));
   }
 
+  function hasNum(v) {
+    return typeof v === "number" && Number.isFinite(v);
+  }
+
+  function kindOf(src) {
+    const s = String(src || "");
+    if (s.indexOf("local") === 0) return "local";
+    if (s.indexOf("manual") === 0) return "manual";
+    if (!s) return "";
+    return "api";
+  }
+
+  function tag(src) {
+    const kind = kindOf(src);
+    if (!kind) return "";
+    return ` <span class="tag">${esc(kind)}</span>`;
+  }
+
+  function nodata() {
+    return `<span class="nodata">no data</span>`;
+  }
+
   function clampPct(n) {
-    const x = Number(n);
-    if (!Number.isFinite(x)) return 0;
-    return Math.max(0, Math.min(100, x));
+    return Math.max(0, Math.min(100, n));
   }
 
   function tone(pct) {
@@ -60,12 +76,30 @@
     const p = clampPct(pct);
     const n = Math.round((w * p) / 100);
     const bar = "█".repeat(n) + "░".repeat(w - n);
-    return `<span class="tqdm ${tone(p)}">${bar}</span> <span class="dim">${p.toFixed(1)}%</span>`;
+    const label = p > 0 && p < 1 ? p.toFixed(2) : p.toFixed(1);
+    return `<span class="tqdm ${tone(p)}">${bar}</span> <span class="dim">${label}%</span>`;
+  }
+
+  function showPct(v, src) {
+    if (!hasNum(v)) return nodata();
+    return tqdm(v) + tag(src);
+  }
+
+  function showCents(v, src) {
+    if (!hasNum(v)) return nodata();
+    const dollars = (v / 100).toFixed(2);
+    return `$${dollars}${tag(src)}`;
+  }
+
+  function showCount(v, src, unit) {
+    if (!hasNum(v)) return nodata();
+    return `${esc(v)} ${esc(unit || "")}${tag(src)}`;
   }
 
   function ring(pct, label) {
     const p = clampPct(pct);
     const cls = tone(p);
+    const text = p > 0 && p < 1 ? p.toFixed(2) : p.toFixed(0);
     return `<div class="ring-card">
       <svg viewBox="0 0 36 36" aria-hidden="true">
         <circle class="ring-bg" cx="18" cy="18" r="15.5"></circle>
@@ -73,7 +107,7 @@
           stroke-dasharray="${p} ${100 - p}" pathLength="100"
           transform="rotate(-90 18 18)"></circle>
       </svg>
-      <div class="ring-pct">${p.toFixed(0)}%</div>
+      <div class="ring-pct">${text}%</div>
       <div class="ring-label">${esc(label)}</div>
     </div>`;
   }
@@ -90,123 +124,114 @@
   }
 
   function stamp(iso) {
-    if (!iso) return `<span class="bad">never</span>`;
+    if (!iso) return nodata();
     return `<span class="ok">${ago(iso)}</span> <span class="dim">${esc(iso)}</span>`;
-  }
-
-  function rowsFromMap(pairs) {
-    const max = Math.max(1, ...pairs.map((p) => p.value));
-    return pairs.map((p) => {
-      const pct = (p.value / max) * 100;
-      return `<div class="row">${tqdm(pct, 18)} <span class="ok">${esc(p.label)}</span> <span class="dim">${esc(p.detail || "")}</span></div>`;
-    }).join("") || `<div class="dim">(no samples yet)</div>`;
   }
 
   function render(m) {
     const accounts = m.accounts || [];
-    const live = accounts.filter((a) => !a.stale && a.plan);
     const html = [];
 
-    html.push(`<div class="panel"><h2>// dashboard clock</h2>`);
-    html.push(`<div class="row">pages built   ${stamp(m.lastUpdated || m.generatedAt)}</div>`);
-    html.push(`<div class="dim">reload to refresh · machines update via cursor-mesh tick / watch</div></div>`);
+    html.push(`<div class="panel"><h2>// dashboard</h2>`);
+    html.push(`<div class="row">pages built ${stamp(m.generatedAt)}</div>`);
+    html.push(`<div class="dim">A number is shown only when a source measured it. Missing measurements stay "no data". A shown 0 was reported by that source. Each number is tagged api, local, or manual.</div></div>`);
 
-    html.push(`<div class="panel"><h2>// usage rings</h2>`);
-    html.push(`<div class="dim">A ring is drawn only after that account has been sampled on some machine. 0% means Cursor's usage-summary API reported zero included usage — not a missing chart. Unsampled accounts are listed as "no sample".</div>`);
-    html.push(`<div class="rings">`);
-    live.forEach((a) => {
-      const used = a.plan.totalPercentUsed ?? a.plan.autoPercentUsed ?? 0;
-      html.push(ring(used, a.handle + " used"));
+    html.push(`<div class="panel"><h2>// usage</h2><div class="rings">`);
+    let rings = 0;
+    accounts.forEach((a) => {
+      if (!hasNum(a.percent)) return;
+      rings += 1;
+      html.push(ring(a.percent, (a.handle || a.accountId) + " " + kindOf(a.percentSource)));
     });
-    if (m.pace) html.push(ring(Math.min(100, (m.pace.combinedUsed / Math.max(m.pace.combinedCapacity, 1)) * 100), "combined"));
-    (m.pace && m.pace.categories ? Object.entries(m.pace.categories) : []).forEach(([name, c]) => {
-      const allow = Number(c.dailyAllowance) || 1;
-      html.push(ring(Math.min(100, (Number(c.burnedToday) / allow) * 100), name));
+    if (!rings) html.push(`<div class="dim">no measured percents yet</div>`);
+    html.push(`</div>`);
+    accounts.forEach((a) => {
+      html.push(`<div class="row"><span class="ok">${esc(a.handle || a.accountId)}</span> <span class="dim">[${esc(a.role || "")}] ${esc(a.membershipType || "")}</span></div>`);
+      html.push(`<div class="row">total ${showPct(a.percent, a.percentSource)}</div>`);
+      html.push(`<div class="row">auto  ${showPct(a.autoPercent, a.autoPercentSource)}</div>`);
+      html.push(`<div class="row">api   ${showPct(a.apiPercent, a.apiPercentSource)}</div>`);
+      html.push(`<div class="dim">    included ${showCents(a.includedSpendCents, a.includedSpendSource)} / limit ${showCents(a.limitCents, a.limitSource)}</div>`);
+      html.push(`<div class="dim">    on-demand ${showCents(a.onDemandSpendCents, a.onDemandSpendSource)} · model ${showCents(a.modelSpendCents, a.modelSpendSource)} · api keys ${showCents(a.apiKeySpendCents, a.apiKeySpendSource)}</div>`);
+      html.push(`<div class="dim">    cycle ${a.billingCycleStart ? esc(a.billingCycleStart) : "no data"} → ${a.billingCycleEnd ? esc(a.billingCycleEnd) : "no data"}${tag(a.billingCycleSource)}</div>`);
+      html.push(`<div class="dim">    measured ${stamp(a.percentMeasuredAt || a.lastUpdated)}</div>`);
     });
-    if (!live.length) html.push(`<div class="dim">no live account samples</div>`);
-    html.push(`</div></div>`);
-
-    html.push(`<div class="panel"><h2>// tqdm · pool type (auto vs api)</h2>`);
-    live.forEach((a) => {
-      html.push(`<div class="dim">${esc(a.handle)}</div>`);
-      html.push(`<div class="row">auto  ${tqdm(a.plan.autoPercentUsed || 0)}</div>`);
-      html.push(`<div class="row">api   ${tqdm(a.plan.apiPercentUsed || 0)}</div>`);
-      html.push(`<div class="row">total ${tqdm(a.plan.totalPercentUsed || 0)}</div>`);
-      const usedC = a.plan.planUsedCents;
-      const limC = a.plan.planLimitCents;
-      html.push(`<div class="dim">    included cents ${esc(usedC)} / ${esc(limC)} remaining ${esc(a.plan.planRemainingCents)}</div>`);
-      if (a.plan.displayAuto) html.push(`<div class="dim">    ${esc(a.plan.displayAuto)}</div>`);
-      if (a.plan.displayApi) html.push(`<div class="dim">    ${esc(a.plan.displayApi)}</div>`);
-    });
-    if (!live.length) html.push(`<div class="dim">waiting for cursor-mesh sample</div>`);
+    if (!accounts.length) html.push(`<div class="dim">no account folders in data/ yet</div>`);
     html.push(`</div>`);
 
-    html.push(`<div class="panel"><h2>// work · personal · research</h2>`);
-    const cats = m.pace && m.pace.categories ? m.pace.categories : {};
-    html.push(rowsFromMap(Object.entries(cats).map(([name, c]) => ({
-      label: name,
-      value: Number(c.burnedToday) || 0.0001,
-      detail: `share ${(c.share * 100).toFixed(0)}%  allow/day ${c.dailyAllowance}  [${c.status}]`,
-    }))));
+    html.push(`<div class="panel"><h2>// spend</h2>`);
+    const spendRows = (m.spend && m.spend.byAccount) || [];
+    if (!spendRows.length) html.push(nodata());
+    spendRows.forEach((s) => {
+      html.push(`<div class="row"><span class="ok">${esc(s.handle || s.accountId)}</span> included ${showCents(s.includedSpendCents, s.includedSpendSource)} model ${showCents(s.modelSpendCents, s.modelSpendSource)} on-demand ${showCents(s.onDemandSpendCents, s.onDemandSpendSource)}</div>`);
+    });
     html.push(`</div>`);
 
     html.push(`<div class="panel"><h2>// machines</h2>`);
-    html.push(rowsFromMap((m.machines || []).map((mach) => ({
-      label: mach.machineId,
-      value: Number(mach.samples) || 0,
-      detail: `${mach.label || ""}  last ${ago(mach.lastUpdated)}`,
-    }))));
-    html.push(`</div>`);
-
-    const byProject = {};
-    (m.recent || []).forEach((r) => {
-      const id = r.projectId || "unknown";
-      byProject[id] = byProject[id] || { n: 0, cat: r.category };
-      byProject[id].n += Number(r.messageCount) || 1;
+    (m.machines || []).forEach((mach) => {
+      html.push(`<div class="row"><span class="ok">${esc(mach.machineId)}</span> <span class="dim">${esc(mach.label || "")} ${(mach.accounts || []).join(", ")}</span></div>`);
+      html.push(`<div class="dim">    chats ${showCount(mach.chats, mach.chatsSource, "")} · ai chunks ${showCount(mach.aiCodeRecords, mach.aiCodeSource, "")} · commits ${showCount(mach.commits, mach.commitsSource, "")}</div>`);
+      html.push(`<div class="dim">    last ${stamp(mach.lastUpdated)}</div>`);
     });
-    html.push(`<div class="panel"><h2>// projects (chat volume, not billed $)</h2>`);
-    html.push(`<div class="dim">Cursor's usage API does not split spend by repo. Bars are exported message counts.</div>`);
-    html.push(rowsFromMap(Object.entries(byProject).map(([id, v]) => ({
-      label: id, value: v.n, detail: v.cat || "",
-    }))));
+    if (!(m.machines || []).length) html.push(nodata());
     html.push(`</div>`);
 
-    html.push(`<div class="panel"><h2>// models · your samples</h2>`);
-    const modelMap = {};
-    (m.models || []).forEach((mod) => {
-      modelMap[mod.model] = (modelMap[mod.model] || 0) + Number(mod.cents || mod.tokens || 0);
+    html.push(`<div class="panel"><h2>// projects</h2>`);
+    html.push(`<div class="dim">Local chat counts by workspace folder name. No chat titles.</div>`);
+    const projects = m.projects || [];
+    if (!projects.length) html.push(nodata());
+    projects.forEach((p) => {
+      html.push(`<div class="row"><span class="ok">${esc(p.project)}</span> <span class="dim">${esc(p.machineId || "")}</span> ${showCount(p.chats, p.source, "chats")}</div>`);
     });
-    const modelPairs = Object.entries(modelMap);
-    if (!modelPairs.length) html.push(`<div class="dim">aggregated events empty on last sample — catalog below still applies</div>`);
-    else html.push(rowsFromMap(modelPairs.map(([name, v]) => ({ label: name, value: v, detail: "cents/tokens" }))));
     html.push(`</div>`);
 
-    if (m.pace) {
+    html.push(`<div class="panel"><h2>// models · spend</h2>`);
+    const spendModels = m.modelSpend || [];
+    if (!spendModels.length) html.push(nodata());
+    spendModels.forEach((mod) => {
+      const cents = hasNum(mod.chargedCents) ? mod.chargedCents : mod.totalCents;
+      html.push(`<div class="row"><span class="ok">${esc(mod.model)}</span> <span class="dim">${esc(mod.accountId || "")}</span> ${showCents(cents, mod.source)}</div>`);
+    });
+    html.push(`</div>`);
+
+    html.push(`<div class="panel"><h2>// models · local ai code</h2>`);
+    const ai = m.aiCode || [];
+    if (!ai.length) html.push(nodata());
+    const byModel = {};
+    ai.forEach((row) => {
+      const key = row.model || "unknown";
+      if (!byModel[key]) byModel[key] = { records: 0, source: row.source };
+      if (hasNum(row.records)) byModel[key].records += row.records;
+    });
+    Object.keys(byModel).sort().forEach((name) => {
+      html.push(`<div class="row"><span class="ok">${esc(name)}</span> ${showCount(byModel[name].records, byModel[name].source, "chunks")}</div>`);
+    });
+    html.push(`</div>`);
+
+    html.push(`<div class="panel"><h2>// days</h2>`);
+    html.push(`<div class="dim">Days with no row were not measured. They are not zero.</div>`);
+    const days = (m.days || []).slice().sort((a, b) => String(a.day).localeCompare(String(b.day)));
+    if (!days.length) html.push(nodata());
+    days.slice(-40).forEach((d) => {
+      let detail = nodata();
+      if (d.kind === "spend") detail = showCents(d.chargedCents, d.source);
+      else if (d.kind === "commits") detail = showCount(d.commits, d.source, "commits");
+      else if (d.kind === "chat") detail = showCount(d.chats, d.source, "chats");
+      html.push(`<div class="row"><span class="dim">${esc(d.day)}</span> <span class="ok">${esc(d.model || d.kind)}</span> ${detail}</div>`);
+    });
+    html.push(`</div>`);
+
+    if (m.pace && hasNum(m.pace.combinedUsedPercentPoints)) {
       const p = m.pace;
-      html.push(`<div class="panel"><h2>// weekly pace</h2>`);
-      html.push(`<div class="row">${tqdm((p.combinedUsed / Math.max(p.combinedCapacity, 1)) * 100)}</div>`);
-      html.push(`<div class="dim">rem ${esc(p.combinedRemaining)} / ${esc(p.combinedCapacity)} pct-pts · daily allow ${esc(p.dailyAllowance)} · ${esc(p.daysLeft)} days left</div></div>`);
-    }
-
-    html.push(`<div class="panel"><h2>// accounts</h2>`);
-    accounts.forEach((a) => {
-      const used = a.plan && (a.plan.totalPercentUsed ?? a.plan.autoPercentUsed) || 0;
-      html.push(`<div class="row">${a.stale ? `<span class="bad">no sample</span>` : tqdm(used, 16)} <span class="ok">${esc(a.handle)}</span> <span class="dim">[${esc(a.role)}] ${a.stale ? "log into this account and run tick" : "@ " + (a.machineId || "")}</span></div>`);
-      html.push(`<div class="dim">    last ${stamp(a.lastUpdated || a.sampledAt)}</div>`);
-    });
-    html.push(`</div>`);
-
-    if ((m.lastSeen || []).length) {
-      html.push(`<div class="panel"><h2>// last seen</h2>`);
-      m.lastSeen.forEach((row) => {
-        html.push(`<div class="row"><span class="ok">${esc(row.handle)}</span> <span class="dim">on ${esc(row.machineId)}</span>  ${stamp(row.lastUpdated)}</div>`);
-      });
-      html.push(`</div>`);
+      html.push(`<div class="panel"><h2>// pace</h2>`);
+      html.push(`<div class="row">${showPct(p.combinedUsedPercentPoints, p.source)} <span class="dim">of ${esc(p.combinedCapacityPercentPoints)} percent-points across ${esc(p.accountsWithPercent)} measured account(s)</span></div>`);
+      html.push(`<div class="dim">cycle end ${p.cycleEnd ? esc(p.cycleEnd) : "no data"}</div></div>`);
+    } else {
+      html.push(`<div class="panel"><h2>// pace</h2>${nodata()}</div>`);
     }
 
     const ranked = CATALOG.slice().sort((a, b) => b.score - a.score);
-    html.push(`<div class="panel"><h2>// cost × performance (cited, not measured here)</h2>`);
-    html.push(`<div class="src">Index = quality / $ per typical turn (20k in + 2k out). Higher is more quality per dollar. Quality is a synthesis of SitePoint 2026 (Cursor 73% vs Claude Code 78% first-pass; Cursor cheaper on simple tasks, Claude-class cheaper on full features) and Adamakis (Auto/Composer vs ~20× Opus-class). Prices from Grok Build model docs / CostGoat, Dec 2026.</div>`);
+    html.push(`<div class="panel"><h2>// cost × performance (catalog, not your usage)</h2>`);
+    html.push(`<div class="src">Index = quality / $ per typical turn (20k in + 2k out). This table is a published price catalog. It is not a measurement from your account.</div>`);
     html.push(`<table class="grid"><thead><tr><th>model</th><th>pool</th><th>$/turn</th><th>q</th><th>q/$</th><th>tqdm</th></tr></thead><tbody>`);
     const maxScore = Math.max(...ranked.map((x) => x.score));
     ranked.forEach((row) => {
@@ -219,10 +244,9 @@
     PICKS.forEach((p) => {
       html.push(`<tr><td class="pick">${esc(p.task)}</td><td>${esc(p.pick)}</td><td class="dim">${esc(p.alt)}</td><td class="dim">${esc(p.why)}</td></tr>`);
     });
-    html.push(`</tbody></table>`);
-    html.push(`<div class="src">Sources: <a href="https://costgoat.com/pricing/cursor">CostGoat Cursor pricing</a> · <a href="https://docs.grok.com/build/agents-window/models-and-pricing">Grok models &amp; pricing</a> · <a href="https://fadamakis.medium.com/understanding-cursor-pricing-2ce7a6fd7930">Adamakis on Auto vs API</a> · <a href="https://www.sitepoint.com/claude-code-vs-cursor-developer-benchmark-2026/">SitePoint 2026 benchmark</a>. SitePoint still has unpublished placeholders in its methodology; treat those percentages as reported figures, not a re-run.</div></div>`);
+    html.push(`</tbody></table></div>`);
 
-    html.push(`<footer class="meta">generated ${esc(m.generatedAt)} · public aggregates only · no chat bodies</footer>`);
+    html.push(`<footer class="meta">generated ${esc(m.generatedAt)} · public aggregates only · no chat titles, message text, or emails</footer>`);
     out.innerHTML = html.join("");
     out.hidden = false;
     boot.hidden = true;
@@ -235,6 +259,6 @@
     })
     .then(render)
     .catch((err) => {
-      boot.textContent = "$ cursor-mesh\nerror: " + err.message;
+      boot.textContent = "$ cursor-mesh build\nerror: " + err.message;
     });
 })();

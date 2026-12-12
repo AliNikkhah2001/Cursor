@@ -17,31 +17,28 @@ def _parse_iso(s: Optional[str]) -> Optional[datetime]:
         return None
 
 
-def remaining_percent(plan: dict[str, Any]) -> float:
-    """Prefer Cursor's totalPercentUsed; fall back to cents remaining."""
-    if plan.get("isUnlimited"):
-        return 100.0
+def used_percent(plan: dict[str, Any]) -> Optional[float]:
+    """Measured percent, or None when this plan has no trustworthy reading.
+
+    A missing field is not 0%. An explicit 0 is 0%.
+    """
+    if not plan:
+        return None
+    if plan.get("percent") is not None and isinstance(plan.get("percent"), (int, float)):
+        return max(0.0, float(plan["percent"]))
     total = plan.get("totalPercentUsed")
     if isinstance(total, (int, float)):
-        return max(0.0, 100.0 - float(total))
-    # derive from auto/api if present
-    auto = plan.get("autoPercentUsed")
-    api = plan.get("apiPercentUsed")
-    if isinstance(auto, (int, float)) or isinstance(api, (int, float)):
-        used = max(float(auto or 0), float(api or 0))
-        return max(0.0, 100.0 - used)
-    used = plan.get("planUsedCents")
-    limit = plan.get("planLimitCents")
-    if isinstance(used, (int, float)) and isinstance(limit, (int, float)) and limit > 0:
-        return max(0.0, 100.0 * (1.0 - float(used) / float(limit)))
-    rem = plan.get("planRemainingCents")
-    if isinstance(rem, (int, float)) and isinstance(limit, (int, float)) and limit > 0:
-        return max(0.0, 100.0 * float(rem) / float(limit))
-    return 0.0
+        return max(0.0, float(total))
+    return None
 
 
-def used_percent(plan: dict[str, Any]) -> float:
-    return max(0.0, 100.0 - remaining_percent(plan))
+def remaining_percent(plan: dict[str, Any]) -> Optional[float]:
+    used = used_percent(plan)
+    if used is None:
+        return None
+    if plan.get("isUnlimited"):
+        return 100.0
+    return max(0.0, 100.0 - used)
 
 
 def cycle_end(cfg: MeshConfig, plans: list[dict[str, Any]]) -> datetime:
@@ -77,46 +74,58 @@ def compute_pace(
     accounts_out = []
     for r in account_reports:
         plan = r.get("plan") or {}
+        # New samples store the percent on the report itself.
+        if r.get("percent") is not None and "percent" not in plan:
+            plan = {**plan, "percent": r.get("percent")}
         rem = remaining_percent(plan)
-        rem_each.append(rem)
+        used = used_percent(plan)
+        if rem is not None:
+            rem_each.append(rem)
         accounts_out.append({
             "accountId": r.get("accountId"),
             "handle": r.get("handle"),
             "role": r.get("role"),
             "machineId": r.get("machineId"),
-            "remainingPercent": round(rem, 2),
-            "usedPercent": round(used_percent(plan), 2),
-            "autoPercentUsed": plan.get("autoPercentUsed"),
-            "apiPercentUsed": plan.get("apiPercentUsed"),
-            "totalPercentUsed": plan.get("totalPercentUsed"),
-            "billingCycleEnd": plan.get("billingCycleEnd"),
-            "membershipType": plan.get("membershipType"),
+            "remainingPercent": None if rem is None else round(rem, 2),
+            "usedPercent": None if used is None else round(used, 2),
+            "autoPercentUsed": plan.get("autoPercentUsed", plan.get("autoPercent")),
+            "apiPercentUsed": plan.get("apiPercentUsed", plan.get("apiPercent")),
+            "totalPercentUsed": plan.get("totalPercentUsed", plan.get("percent")),
+            "billingCycleEnd": plan.get("billingCycleEnd", r.get("billingCycleEnd")),
+            "membershipType": plan.get("membershipType", r.get("membershipType")),
         })
 
-    # Combined remaining capacity in "account-percent points" (3 accounts => max 300)
-    combined_remaining = sum(rem_each)
-    combined_capacity = 100.0 * max(len(rem_each), 1)
-    combined_used = combined_capacity - combined_remaining
+    if rem_each:
+        combined_remaining = sum(rem_each)
+        combined_capacity = 100.0 * len(rem_each)
+        combined_used = combined_capacity - combined_remaining
+    else:
+        combined_remaining = None
+        combined_capacity = None
+        combined_used = None
 
     end = cycle_end(cfg, plans)
     now = datetime.now(timezone.utc)
     days_left = max((end - now).total_seconds() / 86400.0, 1 / 24)  # at least 1 hour
-    daily_allowance = combined_remaining / days_left
+    daily_allowance = None if combined_remaining is None else combined_remaining / days_left
 
     categories = {}
     for name, cat in cfg.categories.items():
-        allow = daily_allowance * cat.share
-        burned = float(category_burn_today.get(name, 0.0))
-        if burned <= allow * 0.9:
-            status = "under"
-        elif burned <= allow * 1.1:
-            status = "on_pace"
-        else:
-            status = "over"
+        burned_raw = category_burn_today.get(name) if category_burn_today else None
+        burned = None if burned_raw is None else float(burned_raw)
+        allow = None if daily_allowance is None else daily_allowance * cat.share
+        status = None
+        if burned is not None and allow is not None:
+            if burned <= allow * 0.9:
+                status = "under"
+            elif burned <= allow * 1.1:
+                status = "on_pace"
+            else:
+                status = "over"
         categories[name] = {
             "share": cat.share,
-            "dailyAllowance": round(allow, 2),
-            "burnedToday": round(burned, 2),
+            "dailyAllowance": None if allow is None else round(allow, 2),
+            "burnedToday": None if burned is None else round(burned, 2),
             "status": status,
         }
 
@@ -125,10 +134,10 @@ def compute_pace(
         "cycleEnd": end.isoformat(),
         "daysLeft": round(days_left, 2),
         "accountCount": len(rem_each),
-        "combinedRemaining": round(combined_remaining, 2),
-        "combinedUsed": round(combined_used, 2),
-        "combinedCapacity": round(combined_capacity, 2),
-        "dailyAllowance": round(daily_allowance, 2),
+        "combinedRemaining": None if combined_remaining is None else round(combined_remaining, 2),
+        "combinedUsed": None if combined_used is None else round(combined_used, 2),
+        "combinedCapacity": None if combined_capacity is None else round(combined_capacity, 2),
+        "dailyAllowance": None if daily_allowance is None else round(daily_allowance, 2),
         "accounts": accounts_out,
         "categories": categories,
     }
@@ -145,8 +154,8 @@ def format_pace(pace: dict[str, Any]) -> str:
     ]
     for a in pace.get("accounts") or []:
         lines.append(
-            f"  {a.get('handle'):16} used={a.get('usedPercent'):6}%  "
-            f"rem={a.get('remainingPercent'):6}%  machine={a.get('machineId')}"
+            f"  {str(a.get('handle') or ''):16} used={a.get('usedPercent')}%  "
+            f"rem={a.get('remainingPercent')}%  machine={a.get('machineId')}"
         )
     lines.append("")
     lines.append("categories:")

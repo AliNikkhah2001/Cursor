@@ -136,3 +136,13 @@ table.grid th, table.grid td {
 table.grid th { color: var(--dim); font-weight: 500; }
 .pick { color: var(--accent); }
 .src { font-size: .72rem; color: var(--dim); line-height: 1.4; }
+.tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  color: var(--dim);
+  font-size: .68rem;
+  padding: 0 .3rem;
+  margin-left: .35rem;
+  vertical-align: middle;
+}
+.nodata { color: var(--dim); font-style: italic; }

@@ -1,11 +1,13 @@
 # Example — copy ideas into ~/.config/cursor-mesh/config.yaml
 # Agents: follow AGENT.md
+# Public numbers live in data/<account>/<machine>/ inside public_dir.
+# GitHub Actions builds the page. Optional manual figures: ~/.cursor-mesh/manual-usage.json
 
 poll_interval_minutes: 60
 
-private_remote: ""   # REQUIRED private repo for chats/skills/raw usage
+private_remote: ""   # private repo for chats/skills; leave empty until one exists
 public_pages_remote: "https://github.com/AliNikkhah2001/Cursor.git"
-pages_subdir: docs
+pages_subdir: docs   # unused; Pages is deployed by GitHub Actions
 
 private_dir: ~/.cursor-mesh/private
 public_dir: ~/src/Cursor          # clone of AliNikkhah2001/Cursor
