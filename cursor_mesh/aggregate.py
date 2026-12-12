@@ -49,6 +49,7 @@ def load_tree(data_dir: Path) -> list[dict[str, Any]]:
                 "local": read_json(machine / "local-stats.json"),
                 "chats": read_json(machine / "chats.json"),
                 "projects": read_json(machine / "projects.json"),
+                "status": read_json(machine / "status.json"),
             })
     return rows
 
@@ -210,6 +211,30 @@ def _machine_blocks(samples: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
+def _sync_status(samples: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One row per machine x account: last tick attempt, failure, chat sync counts."""
+    out = []
+    for row in samples:
+        st = row.get("status") or {}
+        usage = row.get("usage") or {}
+        chat = st.get("chatSync") or {}
+        out.append({
+            "accountId": row["accountId"],
+            "machineId": row["machineId"],
+            "handle": usage.get("handle"),
+            "attemptedAt": st.get("attemptedAt"),
+            "ok": st.get("ok") if st else None,
+            "stage": st.get("stage"),
+            "error": st.get("error"),
+            "lastSampleAt": usage.get("sampledAt"),
+            "chatsExported": chat.get("exported"),
+            "chatsPendingImport": chat.get("pendingImport"),
+            "chatSyncError": chat.get("error"),
+        })
+    out.sort(key=lambda r: (r["machineId"], r["accountId"]))
+    return out
+
+
 def build_metrics(data_dir: Path) -> dict[str, Any]:
     samples = load_tree(data_dir)
     accounts = _account_blocks(samples)
@@ -336,6 +361,7 @@ def build_metrics(data_dir: Path) -> dict[str, Any]:
         "generatedAt": generated,
         "accounts": accounts,
         "machines": machines,
+        "syncStatus": _sync_status(samples),
         "projects": projects,
         "modelSpend": model_spend,
         "aiCode": ai_code,

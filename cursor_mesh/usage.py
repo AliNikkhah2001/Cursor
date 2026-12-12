@@ -159,6 +159,21 @@ def collect_sample(
     return folder, probe, usage, match
 
 
+def write_local_only(cfg: MeshConfig, ident: Identity, error: str) -> Optional[Path]:
+    """Usage failed: still write local stats/chats/projects so the page shows real local numbers."""
+    if not ident.machine or not ident.account:
+        return None
+    sampled_at = now_iso()
+    local, chats, projects = _local_docs(sampled_at)
+    folder = machine_dir(cfg.public_dir / "data", ident.account.id, ident.machine.id)
+    folder.mkdir(parents=True, exist_ok=True)
+    from .store import _dump, _write_checked
+    _write_checked(folder / "local-stats.json", _dump(local))
+    _write_checked(folder / "chats.json", _dump(chats))
+    _write_checked(folder / "projects.json", _dump(projects))
+    return folder
+
+
 def format_sample_line(usage: dict[str, Any]) -> str:
     def one(label: str, key: str, source_key: str) -> str:
         val = usage.get(key)

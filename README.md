@@ -64,3 +64,66 @@ Repository **Settings → Pages → Build and deployment → Source: GitHub Acti
 ## Privacy
 
 This repo is public. `cursor-mesh scan` (and CI) fails if `data/` contains an email address, a token, or a secret-like string. Do not commit chat titles, message text, raw API bodies, or file contents.
+
+
+## Chat and project sync (two-way, private)
+
+Full chats never go to this public repo. They go to the **private** repo
+[`AliNikkhah2001/cursor-mesh-private`](https://github.com/AliNikkhah2001/cursor-mesh-private):
+
+| Path in the private repo | What |
+|---|---|
+| `chats/<account>/<composerId>.json.gz` | one chat: composerData, messages (bubbles), header pages, checkpoints, content blobs |
+| `chats/<account>/<composerId>.meta.json` | title, times, message count, source machine, project key |
+| `chats/<account>/<id>.conflict-<machine>-<ms>.json.gz` | the older local copy, kept when a newer copy replaced it |
+| `projects.json` | project key (git remote, else folder name) → name, remote, path on each machine |
+
+- `cursor-mesh tick` exports this machine's chats (read-only, Cursor may stay open), pushes the private repo, and reports how many chats from other machines wait to be imported.
+- `cursor-mesh chats status` lists what would be imported and where.
+- `cursor-mesh chats import --apply` writes them into Cursor. It **refuses while Cursor is running**, checks free disk, copies `state.vscdb` to `~/.cursor-mesh/backups/` first (never pruned), only adds chats or replaces one with a newer copy, rewrites the old project path to the local one, and registers each chat in the local workspace.
+- Project mapping order: `project_paths` in config → this machine's path in `projects.json` → a local folder with the same git remote → a local folder with the same name → a holding folder (`holding_dir`, default `~/CursorMesh/holding/<project>`).
+- Conflict rule: newest `lastUpdatedAt` wins; the older copy is kept as a `.conflict-` file and in git history. Nothing is deleted.
+- Not synced: agent state blobs (`agentKv:blob:*`, 7.6 GB on the Mac). Imported chats show their messages; to continue an imported agent run, send a new message.
+- Public page: counts and stats only (no chat titles, no message text, no emails). `cursor-mesh scan` runs in CI.
+
+### Set up the Ubuntu box
+
+Run these in a **graphical** session on the Ubuntu machine (the token decrypt needs the desktop keyring):
+
+```bash
+mkdir -p ~/src && cd ~/src
+git clone https://github.com/AliNikkhah2001/Cursor.git || (cd Cursor && git pull --ff-only)
+curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH="$HOME/.local/bin:$PATH"
+uv tool install --force -e ~/src/Cursor
+uv tool install --force git+https://github.com/Callum-Ward/cursaves.git
+gh auth status || gh auth login        # needs access to the private repo
+```
+
+Edit `~/.config/cursor-mesh/config.yaml` (keep the existing accounts):
+
+```yaml
+private_remote: "https://github.com/AliNikkhah2001/cursor-mesh-private.git"
+public_dir: ~/src/Cursor
+private_dir: ~/.cursor-mesh/private
+holding_dir: ~/CursorMesh/holding          # where chats of projects missing here go
+machines:
+  ali-LOQ-16IRH8:                          # output of: hostname
+    id: ubuntu-work
+    label: "Ubuntu work"
+project_paths:                             # optional: project key or name -> folder on THIS machine
+  "git:github.com/alinikkhah2001/imperium": /home/UBUNTU_USER/PATH/TO/IMPERIUM
+  "Intro": /home/UBUNTU_USER/PATH/TO/RIML/Intro
+```
+
+Then:
+
+```bash
+cursor-mesh doctor                 # must say: token vs cached email: match
+cursor-mesh tick                   # usage + export this box's chats + push
+cursor-mesh chats status           # what would come in from the Mac
+# quit Cursor completely, then:
+cursor-mesh chats import --apply   # backup first, add-only, refuses if Cursor runs
+systemctl --user enable --now cursor-mesh.timer   # hourly tick (examples/)
+```
+
+If the private repo already holds `~/.cursor-mesh/private` from an older setup, move that folder aside first (do not delete it), then run `cursor-mesh tick` to clone the private repo there.
