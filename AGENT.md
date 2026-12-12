@@ -21,6 +21,10 @@ Machines (config only): e.g. `ubuntu-work`, `mac-personal`.
 ## One-time: this machine
 
 ```bash
+# 0) Clone (if not already)
+git clone https://github.com/AliNikkhah2001/Cursor.git ~/src/Cursor
+cd ~/src/Cursor
+
 # 1) Tooling
 curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
@@ -33,12 +37,32 @@ cursor-mesh init
 #   - machines.<hostname>  (run: hostname)
 #   - accounts[].match_email for EACH Cursor login
 #   - public_pages_remote: https://github.com/AliNikkhah2001/Cursor.git
+#   - public_dir: ~/src/Cursor
+#   - pages_subdir: docs
 #   - private_remote: <PRIVATE empty repo URL>   # REQUIRED before putting chat/skills in git
 
 # 3) First cycle
 cursor-mesh status
 cursor-mesh tick
 ```
+
+### Push auth for this public repo
+
+HTTPS push needs a GitHub credential (SSH to github.com:22 may be blocked on some networks).
+
+```bash
+# Option A — personal access token (repo scope), once:
+git -C ~/src/Cursor push -u origin main
+# username: <github username>
+# password: <PAT>
+
+# Option B — gh
+# install gh, then: gh auth login
+# gh auth setup-git
+# git -C ~/src/Cursor push -u origin main
+```
+
+After the first successful push, enable **Settings → Pages → Deploy from branch `main` → folder `/docs`**.
 
 ### Config remotes (required shape)
 
