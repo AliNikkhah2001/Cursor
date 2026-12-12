@@ -62,11 +62,13 @@ def test_migrated_repo_data_has_no_fake_percent_and_no_titles():
     assert "Homework" not in blob
     assert "@" not in blob
     for account in metrics["accounts"]:
-        assert account["percent"] is None
-        assert account["includedSpendCents"] is None
-        assert account["modelSpendCents"] is None
-        assert account["limitCents"] == 4615
-        assert account["membershipType"] == "premium"
+        # Real samples now land in data/: a number must name its source; no number is never a fake 0.
+        for key, src in (("percent", "percentSource"), ("includedSpendCents", "includedSpendSource"),
+                         ("modelSpendCents", "modelSpendSource")):
+            if account[key] is not None:
+                assert account.get(src), f"{key} has no source"
+        assert account["limitCents"] is None or account["limitCents"] > 0
+        assert account["membershipType"] in (None, "premium", "pro", "free", "business", "ultra")
     handles = {a["handle"] for a in metrics["accounts"]}
     assert "alinkkh9" in handles
     assert "meysamaghili" in handles
