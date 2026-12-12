@@ -1,0 +1,10 @@
+{
+  "aiCode": null,
+  "commits": null,
+  "errors": [
+    "local stats was not collected in the legacy sample"
+  ],
+  "sampledAt": "2026-12-12T14:13:03.146391+00:00",
+  "source": null,
+  "version": 1
+}

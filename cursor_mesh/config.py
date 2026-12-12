@@ -62,6 +62,7 @@ class MeshConfig:
     public_dir: Path = field(default_factory=lambda: DEFAULT_DATA_DIR / "pages")
     pages_subdir: str = "docs"  # GitHub Pages folder inside public_dir
     cursaves_home: Path = field(default_factory=lambda: Path.home() / ".cursaves")
+    manual_usage_path: Path = field(default_factory=lambda: DEFAULT_DATA_DIR / "manual-usage.json")
     billing_week_anchor: Optional[str] = None  # ISO date; else use API cycle end
     machines: dict[str, MachineConfig] = field(default_factory=dict)
     accounts: list[AccountConfig] = field(default_factory=list)
@@ -156,6 +157,7 @@ def load_config(path: Optional[Path] = None) -> MeshConfig:
         public_dir=Path(raw.get("public_dir", DEFAULT_DATA_DIR / "pages")).expanduser(),
         pages_subdir=str(raw.get("pages_subdir", "docs")),
         cursaves_home=Path(raw.get("cursaves_home", Path.home() / ".cursaves")).expanduser(),
+        manual_usage_path=Path(raw.get("manual_usage_path", DEFAULT_DATA_DIR / "manual-usage.json")).expanduser(),
         billing_week_anchor=raw.get("billing_week_anchor"),
         machines=machines,
         accounts=accounts,

@@ -1,35 +1,66 @@
-# Cursor mesh (AliNikkhah2001/Cursor)
+# Cursor mesh
 
-Multi-account / multi-machine Cursor helper: usage sampling, chat sync (via [cursaves](https://github.com/Callum-Ward/cursaves)), skills/rules sync, and a public ASCII GitHub Pages dashboard.
+Multi-machine Cursor usage sync. Each machine writes only its own folder. GitHub Actions builds the public page from those folders, so two checkouts cannot overwrite each other's numbers.
 
-**Agents: read [`AGENT.md`](AGENT.md) first and follow it end-to-end.** That file is the source of truth for setup on every machine and every Cursor login.
+**Agents: read [`AGENT.md`](AGENT.md) and follow it.**
 
-## Humans (short)
+## Setup
 
 ```bash
+git clone https://github.com/AliNikkhah2001/Cursor.git ~/src/Cursor
+cd ~/src/Cursor
 uv tool install -e .
-uv tool install git+https://github.com/Callum-Ward/cursaves.git
 cursor-mesh init
-# edit ~/.config/cursor-mesh/config.yaml  (see AGENT.md)
-cursor-mesh tick
-cursor-mesh watch   # or enable examples/*.timer / launchd
+# edit ~/.config/cursor-mesh/config.yaml — hostname, account match_email, public_dir
 ```
 
-- **Public Pages repo:** this repository (`docs/` → GitHub Pages).
-- **Private data repo:** create a separate **private** empty repo and set `private_remote` (chats, skills, raw usage). Never put those in this public repo.
+Linux token decrypt needs a graphical session (the login keyring). On macOS the first sample needs the Keychain prompt for `Cursor Safe Storage`; the account is `Cursor Key`.
 
-Dashboard shows quota/pace plus **last updated** per account, per machine, and account×machine.
+## What to run
 
-## Layout
+On each machine, while the Cursor account you want to record is signed in:
 
-| Path | Role |
-|------|------|
-| [`AGENT.md`](AGENT.md) | **Instructions for Cursor agents** |
-| `cursor_mesh/` | Python package |
-| `pages/` | Dashboard source (copied into `docs/` on publish) |
-| `docs/` | GitHub Pages output (`metrics.json` + static site) |
-| `examples/` | Sample config, systemd, launchd |
+```bash
+cursor-mesh doctor
+cursor-mesh tick
+```
 
-## License
+`doctor` prints whether the access token and the cached Cursor email are the same account, the HTTP status and response shape of each usage endpoint, and the computed percent and spend. It does not print tokens or full email addresses.
 
-Tooling here is for personal multi-account ops. cursaves remains AGPL-3.0 upstream.
+`tick` fetches usage, writes `data/<account>/<machine>/`, commits that folder, rebases, and pushes. If a push race keeps failing it pushes `machine/<machine-id>` and prints a warning.
+
+Hourly: `cursor-mesh watch`, or the systemd / launchd examples.
+
+## Folder layout
+
+Machines write only:
+
+```
+data/<account>/<machine>/
+  usage.json           latest plan sample (percent, cents, billing cycle)
+  usage-history.jsonl  one JSON line per sample
+  events.json          model, token, and spend totals from the API
+  local-stats.json     AI-written code per model per day, commits, chat counts
+  chats.json           chat counts and metadata (no titles, no message text)
+  projects.json
+```
+
+Missing measurements are stored as null. The page shows **no data** for those. A stored `0` is a real zero from that source. Every number is tagged `api`, `local`, or `manual`.
+
+`cursor-mesh build` reads every `data/*/*/` folder and writes a local `site/` preview. Machines do not commit `site/` or an aggregate. Actions runs the same build on pushes to `data/**` and on a schedule, then deploys with the GitHub Pages actions.
+
+## Usage numbers
+
+`GET /api/usage-summary` can report `used: 0` and `totalPercentUsed: 0` on a premium plan while the dashboard shows real usage. The collector prefers `POST /api/dashboard/get-current-period-usage` (and the Connect `GetCurrentPeriodUsage` call), then aggregated and filtered usage events for model spend. Summary zeros are not displayed unless the current-period endpoint also reports zero. Endpoint errors are stored and printed; they are not replaced with an empty success.
+
+If spend still cannot be read, put the figures you can see in Settings → Usage into `~/.cursor-mesh/manual-usage.json`. The collector tags those fields `manual` and does not overwrite an API value. See [`examples/cursor-manual-usage.mdc`](examples/cursor-manual-usage.mdc).
+
+User API keys (`crsr_…`) cannot read plan usage. Headless events returned by the dashboard are included when that call works. Otherwise set `apiKeySpendCents` in the manual file.
+
+## Pages setting
+
+Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow is `.github/workflows/pages.yml`.
+
+## Privacy
+
+This repo is public. `cursor-mesh scan` (and CI) fails if `data/` contains an email address, a token, or a secret-like string. Do not commit chat titles, message text, raw API bodies, or file contents.

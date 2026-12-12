@@ -62,11 +62,49 @@ def match_account(cfg: MeshConfig, email: Optional[str], auth_id: Optional[str])
     for acct in cfg.accounts:
         if acct.match_auth_id and acct.match_auth_id == auth:
             return acct
+        if acct.match_email and email_l and acct.match_email.lower() == email_l:
+            return acct
+    for acct in cfg.accounts:
         if acct.match_email and email_l and acct.match_email.lower() in email_l:
             return acct
         if acct.handle and email_l and acct.handle.lower() in email_l:
             return acct
     return None
+
+
+def compare_emails(cached: Optional[str], token_email: Optional[str]) -> str:
+    """match / no match / token email missing / cached email missing. Never returns an address."""
+    if cached and token_email:
+        return "match" if cached.strip().lower() == token_email.strip().lower() else "no match"
+    if not token_email and cached:
+        return "token email missing"
+    if token_email and not cached:
+        return "cached email missing"
+    return "token email missing"
+
+
+def account_for_sample(
+    cfg: MeshConfig, cached: Optional[str], token_email: Optional[str],
+) -> tuple[Optional[AccountConfig], str]:
+    """Which configured account the usage sample belongs to.
+
+    When the token and the cached email disagree, only the token's account is
+    eligible. Labeling the sample with the cached account was writing the
+    token's usage under the wrong name.
+    """
+    status = compare_emails(cached, token_email)
+    if status == "no match":
+        acct = match_account(cfg, token_email, None)
+        return acct, "token" if acct else ""
+    if token_email:
+        acct = match_account(cfg, token_email, None)
+        if acct:
+            return acct, "token"
+    if cached and status != "no match":
+        acct = match_account(cfg, cached, None)
+        if acct:
+            return acct, "cached"
+    return None, ""
 
 
 def detect_identity(cfg: MeshConfig) -> Identity:

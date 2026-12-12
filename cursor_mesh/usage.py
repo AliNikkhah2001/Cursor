@@ -1,19 +1,23 @@
-"""Sample Cursor usage for the currently logged-in account."""
+"""Sample Cursor usage for the account the access token belongs to."""
 
 from __future__ import annotations
 
 import json
-import time
-import urllib.error
-import urllib.request
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
-from urllib.parse import quote
 
-from . import identity, safestorage
+from . import api, identity, safestorage
+from .api import ProbeResult
 from .config import MeshConfig
+from .doctor import render_doctor
+from .events import aggregated_rows, headless_totals, manual_model_rows, rollup_days, rollup_models
 from .identity import Identity
+from .localstats import collect_ai_tracking, collect_chats
+from .planmath import apply_manual, build_plan_fields
+from .redact import redact
+from .store import load_manual, machine_dir, now_iso, write_machine
 
 
 def get_access_token() -> str:
@@ -23,172 +27,191 @@ def get_access_token() -> str:
     return safestorage.decrypt_safe_storage(sealed)
 
 
-def jwt_payload(token: str) -> dict[str, Any]:
-    import base64
-    part = token.split(".")[1]
-    pad = "=" * (-len(part) % 4)
-    return json.loads(base64.urlsafe_b64decode(part + pad))
-
-
-def session_cookie(token: str) -> str:
-    sub = jwt_payload(token)["sub"]
-    return f"WorkosCursorSessionToken={quote(f'{sub}::{token}', safe='')}"
-
-
-def _request_json(url: str, cookie: str, data: Optional[bytes] = None) -> Any:
-    headers = {
-        "Cookie": cookie,
-        "User-Agent": "cursor-mesh/0.1",
-        "Accept": "application/json",
-    }
-    if data is not None:
-        headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST" if data is not None else "GET")
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            body = resp.read()
-            if not body:
-                return None
-            return json.loads(body)
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"{url} -> HTTP {e.code}: {e.read()[:200]!r}") from e
-
-
-def fetch_usage_summary(cookie: str) -> dict[str, Any]:
-    return _request_json("https://cursor.com/api/usage-summary", cookie)
-
-
-def fetch_aggregated_events(cookie: str, start_ms: int, end_ms: int) -> dict[str, Any]:
-    payload = json.dumps({
-        "teamId": 0,
-        "startDate": start_ms,
-        "endDate": end_ms,
-    }).encode()
-    try:
-        return _request_json(
-            "https://cursor.com/api/dashboard/get-aggregated-usage-events",
-            cookie,
-            data=payload,
-        ) or {}
-    except RuntimeError:
-        # Endpoint shape drifts; keep summary-only samples usable
-        return {"error": "aggregated_events_unavailable"}
-
-
-def extract_plan_metrics(summary: dict[str, Any]) -> dict[str, Any]:
-    individual = summary.get("individualUsage") or {}
-    plan = individual.get("plan") or {}
+def _events_doc(probe: ProbeResult, manual: Optional[dict[str, Any]], sampled_at: str) -> dict[str, Any]:
+    errors = list(probe.errors)
+    models = None
+    by_day = None
+    headless = None
+    source = None
+    truncated = False
+    if probe.aggregated_ok:
+        rows = aggregated_rows(probe.aggregated) or []
+        models = rollup_models(rows, "api:aggregated", count_each=False)
+        source = "api:aggregated"
+    if probe.filtered_ok and probe.filtered_events is not None:
+        if models is None:
+            models = rollup_models(probe.filtered_events, "api:filtered", count_each=True)
+            source = "api:filtered"
+        by_day = rollup_days(probe.filtered_events, "api:filtered")
+        headless = headless_totals(probe.filtered_events, "api:filtered")
+        truncated = probe.filtered_truncated
+        if truncated:
+            errors.append("filtered usage events truncated; day totals are partial")
+    if models is None:
+        manual_rows = manual_model_rows(manual)
+        if manual_rows is not None:
+            models = manual_rows
+            source = "manual"
     return {
-        "membershipType": summary.get("membershipType"),
-        "billingCycleStart": summary.get("billingCycleStart"),
-        "billingCycleEnd": summary.get("billingCycleEnd"),
-        "isUnlimited": summary.get("isUnlimited", False),
-        "autoPercentUsed": plan.get("autoPercentUsed"),
-        "apiPercentUsed": plan.get("apiPercentUsed"),
-        "totalPercentUsed": plan.get("totalPercentUsed"),
-        "planUsedCents": plan.get("used"),
-        "planLimitCents": plan.get("limit"),
-        "planRemainingCents": plan.get("remaining"),
-        "displayAuto": summary.get("autoModelSelectedDisplayMessage"),
-        "displayApi": summary.get("namedModelSelectedDisplayMessage"),
+        "version": 1,
+        "sampledAt": sampled_at,
+        "source": source,
+        "models": models,
+        "byDay": by_day,
+        "headless": headless,
+        "truncated": truncated,
+        "errors": [redact(e) for e in errors],
     }
 
 
-def summarize_models(events: dict[str, Any]) -> list[dict[str, Any]]:
-    """Normalize aggregated events into [{model, cents, tokens, requests}]."""
-    out: list[dict[str, Any]] = []
-    if not isinstance(events, dict):
-        return out
-
-    # Observed shapes vary; collect common containers
-    candidates = []
-    for key in ("aggregations", "usageEvents", "events", "models", "data"):
-        val = events.get(key)
-        if isinstance(val, list):
-            candidates.extend(val)
-        elif isinstance(val, dict):
-            for model, meta in val.items():
-                if isinstance(meta, dict):
-                    candidates.append({"model": model, **meta})
-
-    for item in candidates:
-        if not isinstance(item, dict):
-            continue
-        model = (
-            item.get("model")
-            or item.get("modelName")
-            or item.get("name")
-            or item.get("kind")
-            or "unknown"
-        )
-        cents = item.get("chargedCents") or item.get("costCents") or item.get("cents") or 0
-        tokens = item.get("tokens") or item.get("totalTokens") or 0
-        requests = item.get("requestsCosts") or item.get("requests") or item.get("count") or 0
-        out.append({
-            "model": str(model),
-            "cents": float(cents) if cents is not None else 0,
-            "tokens": float(tokens) if tokens is not None else 0,
-            "requests": float(requests) if requests is not None else 0,
-        })
-    return out
+def _local_docs(sampled_at: str) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    ai = collect_ai_tracking()
+    chats = collect_chats()
+    local = {
+        "version": 1,
+        "sampledAt": sampled_at,
+        "source": "local" if ai.get("aiCode") is not None or ai.get("commits") is not None or chats.get("totalChats") is not None else None,
+        "aiCode": ai.get("aiCode"),
+        "commits": ai.get("commits"),
+        "errors": [redact(e) for e in (ai.get("errors") or []) + (chats.get("errors") or [])],
+    }
+    chat_doc = {
+        "version": 1,
+        "sampledAt": sampled_at,
+        "source": "local" if chats.get("totalChats") is not None else None,
+        "totalChats": chats.get("totalChats"),
+        "byModel": chats.get("byModel"),
+        "byDay": chats.get("byDay"),
+        "byProject": chats.get("byProject"),
+        "byMode": chats.get("byMode"),
+        "errors": [redact(e) for e in (chats.get("errors") or [])],
+    }
+    projects = {
+        "version": 1,
+        "sampledAt": sampled_at,
+        "source": "local" if chats.get("projects") is not None else None,
+        "projects": chats.get("projects"),
+        "errors": [redact(e) for e in (chats.get("errors") or [])],
+    }
+    return local, chat_doc, projects
 
 
-def sample_usage(cfg: MeshConfig, ident: Identity) -> dict[str, Any]:
-    if not ident.known_machine:
+def collect_sample(
+    cfg: MeshConfig,
+    ident: Identity,
+    *,
+    transport: Optional[api.Transport] = None,
+    max_pages: int = 20,
+) -> tuple[Path, ProbeResult, dict[str, Any], str]:
+    """Write this machine's folder. Returns (folder, probe, plan, match status)."""
+    if not ident.known_machine or not ident.machine:
         raise RuntimeError(
             f"Hostname {ident.hostname!r} is not in config.machines — add it before sampling."
         )
-    if not ident.known_account or not ident.account:
-        raise RuntimeError(
-            f"Logged-in email {ident.email!r} does not match config.accounts — "
-            f"set match_email for this account."
-        )
-
     token = get_access_token()
-    cookie = session_cookie(token)
-    summary = fetch_usage_summary(cookie)
+    probe = api.probe_account(token, transport=transport, max_pages=max_pages)
+    match = identity.compare_emails(ident.email, probe.token_email)
+    account, label_source = identity.account_for_sample(cfg, ident.email, probe.token_email)
+    if account is None:
+        raise RuntimeError(
+            "The access token's account does not match any match_email "
+            f"(token vs cached email: {match}). Run: cursor-mesh doctor"
+        )
+    # Drop the address before anything is formatted for disk.
+    probe.token_email = None
 
-    end_ms = int(time.time() * 1000)
-    start_iso = summary.get("billingCycleStart")
-    try:
-        start_ms = int(
-            datetime.fromisoformat(start_iso.replace("Z", "+00:00")).timestamp() * 1000
-        ) if start_iso else end_ms - 7 * 86400_000
-    except Exception:
-        start_ms = end_ms - 7 * 86400_000
-
-    events = fetch_aggregated_events(cookie, start_ms, end_ms)
-    models = summarize_models(events)
-    plan = extract_plan_metrics(summary)
-
-    now = datetime.now(timezone.utc).isoformat()
-    report = {
-        "version": 1,
-        "sampledAt": now,
-        "machineId": ident.machine.id if ident.machine else "unknown",
-        "machineLabel": ident.machine.label if ident.machine else ident.hostname,
-        "hostname": ident.hostname,
-        "accountId": ident.account.id,
-        "handle": ident.account.handle,
-        "role": ident.account.role,
-        "email": ident.email,  # private report only; stripped on publish
-        "plan": plan,
-        "models": models,
-        "rawSummary": summary,
-        "rawEvents": events,
+    manual = load_manual(cfg.manual_usage_path)
+    plan = build_plan_fields(
+        probe.summary,
+        probe.period,
+        period_ok=probe.period_ok,
+        summary_ok=probe.summary_ok,
+        period_source=probe.period_source,
+    )
+    plan = apply_manual(plan, manual)
+    if plan.get("displayMessage"):
+        plan["displayMessage"] = redact(str(plan["displayMessage"]))
+    sampled_at = now_iso()
+    usage = {
+        "version": 2,
+        "sampledAt": sampled_at,
+        "accountId": account.id,
+        "handle": account.handle,
+        "role": account.role,
+        "machineId": ident.machine.id,
+        "machineLabel": ident.machine.label,
+        "tokenEmailMatch": match,
+        "accountLabelSource": label_source,
+        **plan,
+        "errors": [redact(e) for e in probe.errors],
+        "endpoints": probe.public_endpoints(),
     }
-    return report
+    local, chats, projects = _local_docs(sampled_at)
+    events = _events_doc(probe, manual, sampled_at)
+    folder = machine_dir(cfg.public_dir / "data", account.id, ident.machine.id)
+    write_machine(folder, {
+        "usage": usage,
+        "events": events,
+        "local": local,
+        "chats": chats,
+        "projects": projects,
+    })
+    return folder, probe, usage, match
+
+
+def format_sample_line(usage: dict[str, Any]) -> str:
+    def one(label: str, key: str, source_key: str) -> str:
+        val = usage.get(key)
+        if val is None:
+            return f"{label}: no data"
+        return f"{label}: {val} source={usage.get(source_key)}"
+
+    lines = [
+        one("percent", "percent", "percentSource"),
+        one("included spend cents", "includedSpendCents", "includedSpendSource"),
+        f"token vs cached email: {usage.get('tokenEmailMatch')}",
+    ]
+    for err in usage.get("errors") or []:
+        lines.append(f"error: {err}")
+    return "\n".join(lines)
+
+
+def run_doctor(cfg: Optional[MeshConfig], *, transport: Optional[api.Transport] = None) -> int:
+    token = get_access_token()
+    cached = identity.read_item("cursorAuth/cachedEmail")
+    probe = api.probe_account(token, transport=transport, max_pages=1)
+    match = identity.compare_emails(cached, probe.token_email)
+    if cfg is None:
+        config_account = "config not loaded"
+    else:
+        account, _source = identity.account_for_sample(cfg, cached, probe.token_email)
+        config_account = f"matched {account.handle}" if account else "unmatched"
+    plan = build_plan_fields(
+        probe.summary,
+        probe.period,
+        period_ok=probe.period_ok,
+        summary_ok=probe.summary_ok,
+        period_source=probe.period_source,
+    )
+    if cfg is not None:
+        plan = apply_manual(plan, load_manual(cfg.manual_usage_path))
+    probe.token_email = None
+    text = render_doctor(probe, plan, match=match, config_account=config_account)
+    print(text)
+    if match == "no match":
+        print(
+            "WARNING: the access token and the cached Cursor email are different accounts. "
+            "Samples are labeled from the token.",
+            file=sys.stderr,
+        )
+    return 0
 
 
 def save_report(cfg: MeshConfig, report: dict[str, Any]) -> Path:
-    day = report["sampledAt"][:10]
+    """Private archive of a public sample. Strips nothing further; the sample is already public-safe."""
+    day = str(report.get("sampledAt") or datetime.now(timezone.utc).isoformat())[:10]
     out_dir = cfg.private_dir / "usage" / "reports" / day
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{report['machineId']}_{report['accountId']}.json"
-    path.write_text(json.dumps(report, indent=2))
-    # also write "latest" pointer for merge
-    latest_dir = cfg.private_dir / "usage" / "latest"
-    latest_dir.mkdir(parents=True, exist_ok=True)
-    latest = latest_dir / f"{report['machineId']}_{report['accountId']}.json"
-    latest.write_text(json.dumps(report, indent=2))
+    path = out_dir / f"{report.get('machineId')}_{report.get('accountId')}.json"
+    path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path

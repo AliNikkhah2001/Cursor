@@ -1,0 +1,44 @@
+---
+description: Write ~/.cursor-mesh/manual-usage.json from numbers visible in Cursor Settings → Usage when the API did not return them
+alwaysApply: false
+---
+
+# Manual Cursor usage
+
+`cursor-mesh` reads `~/.cursor-mesh/manual-usage.json` only for fields the
+dashboard API left empty. It tags those fields `source=manual` and pushes
+them with the next `cursor-mesh tick`. API measurements always win.
+
+When the user asks to record usage, or `cursor-mesh doctor` prints `no data`
+for percent or spend:
+
+1. Run `cursor-mesh doctor`. It prints match/no match, HTTP status, response
+   shape, and computed percent and spend. It does not print tokens or full
+   email addresses. Do not try to print those yourself.
+2. Read the figures the user can see in Cursor Settings → Usage, or that the
+   user pasted. Do not open `state.vscdb` for tokens, chat titles, or message text.
+3. Write only the fields you actually saw. Omit unknown fields. Do not write
+   `0` for a number you did not see.
+4. Do not put an email, a token, a chat title, or message text in the file.
+
+```json
+{
+  "updatedAt": "2026-12-12T00:00:00Z",
+  "percent": 12.5,
+  "autoPercent": 10,
+  "apiPercent": 2.5,
+  "includedSpendCents": 250,
+  "limitCents": 2000,
+  "onDemandSpendCents": 0,
+  "apiKeySpendCents": null,
+  "billingCycleStart": "2026-12-05T00:00:00Z",
+  "billingCycleEnd": "2026-12-12T00:00:00Z",
+  "membershipType": "premium",
+  "models": [
+    {"model": "composer-2.5", "chargedCents": 180, "inputTokens": 1000, "outputTokens": 200}
+  ]
+}
+```
+
+Replace every number with one you saw. Leave a key out when you did not see it.
+Then tell the user to run `cursor-mesh tick` if they want the public folder updated.

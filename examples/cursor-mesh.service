@@ -4,7 +4,7 @@
 # systemctl --user enable --now cursor-mesh.timer
 
 [Unit]
-Description=cursor-mesh single tick (sample + sync + publish)
+Description=cursor-mesh single tick (sample this machine's data folder and push)
 
 [Service]
 Type=oneshot
