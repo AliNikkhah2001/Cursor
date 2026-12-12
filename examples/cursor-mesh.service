@@ -1,0 +1,13 @@
+# systemd --user unit for hourly ticks on Linux
+# cp examples/cursor-mesh.service examples/cursor-mesh.timer ~/.config/systemd/user/
+# systemctl --user daemon-reload
+# systemctl --user enable --now cursor-mesh.timer
+
+[Unit]
+Description=cursor-mesh single tick (sample + sync + publish)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/cursor-mesh tick
+# Ensure GUI keyring is available for sealed Cursor tokens:
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus

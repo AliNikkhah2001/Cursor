@@ -1,0 +1,10 @@
+[Unit]
+Description=Run cursor-mesh hourly
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

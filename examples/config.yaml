@@ -1,0 +1,52 @@
+# Example cursor-mesh config (copy to ~/.config/cursor-mesh/config.yaml)
+poll_interval_minutes: 60
+
+private_remote: ""
+public_pages_remote: ""
+
+private_dir: ~/.cursor-mesh/private
+public_dir: ~/.cursor-mesh/pages
+cursaves_home: ~/.cursaves
+
+machines:
+  ali-LOQ-16IRH8:
+    id: ubuntu-work
+    label: "Ubuntu work"
+  # Your-MacBook.local:
+  #   id: mac-personal
+  #   label: "Mac personal"
+
+accounts:
+  - id: work-shared
+    handle: meysamaghili
+    role: work
+    match_email: ""
+  - id: personal-a
+    handle: alinkkh9
+    role: personal
+    match_email: "alinkkh9@gmail.com"
+  - id: personal-b
+    handle: alinikkhahiyan
+    role: personal
+    match_email: ""
+
+categories:
+  work: { share: 0.50 }
+  personal: { share: 0.30 }
+  research: { share: 0.20 }
+
+project_rules: []
+
+dashboard:
+  theme: ascii-terminal
+  show: [accounts, machines, categories, models, pace]
+
+dotcursor:
+  skills_globs:
+    - ~/.cursor/skills-cursor/**/SKILL.md
+    - ~/.cursor/skills/**/SKILL.md
+  rules_globs: []
+  settings_keys:
+    - editor.fontSize
+    - editor.fontFamily
+    - workbench.colorTheme
