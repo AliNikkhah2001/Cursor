@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import __version__, chatsync, gitutil, identity, machinesync, pace, sync_chats, sync_dotcursor, usage
+from . import __version__, autosync, chatsync, scheduler, gitutil, identity, machinesync, pace, sync_chats, sync_dotcursor, usage
 from .aggregate import build_site
 from .config import DEFAULT_CONFIG_PATH, MeshConfig, load_config, write_example_config
 from .migrate import migrate_reports
@@ -210,7 +210,8 @@ def _chat_cycle(cfg: MeshConfig, ident: identity.Identity) -> dict:
                                    f"chats: {ident.machine.id} {time.strftime('%Y-%m-%d %H:%MZ', time.gmtime())}")
     plan = chatsync.plan_import(store, ident.machine.id, **_import_opts(cfg))
     info.update({
-        "exported": res.written, "unchanged": res.unchanged, "pendingImport": len(plan.plan),
+        "exported": res.written, "changed": res.written, "unchanged": res.unchanged,
+        "exportedTotal": res.written + res.unchanged, "pendingImport": len(plan.plan),
         "pull": pulled, "push": pushed,
     })
     if pushed.startswith("push failed"):
@@ -256,8 +257,14 @@ def cmd_tick(args: argparse.Namespace) -> int:
 
     try:
         status["chatSync"] = _chat_cycle(cfg, ident)
+        if getattr(args, "auto_import", False) and status["chatSync"].get("privateRemote") \
+                and not status["chatSync"].get("error") and ident.machine:
+            imp = autosync.import_step(cfg, ident.machine.id, opts=_import_opts(cfg))
+            status["chatSync"].update(imp)
+            print(f"import: {imp.get('importState')} (pending {imp.get('pendingImport')}, "
+                  f"imported {imp.get('importedCount', 0)})")
     except Exception as e:
-        status["chatSync"] = {"error": redact(str(e))[:300]}
+        status["chatSync"] = {**(status.get("chatSync") or {}), "error": redact(str(e))[:300]}
         print(f"chats: {e}", file=sys.stderr)
 
     try:
@@ -319,6 +326,23 @@ def cmd_chats(args: argparse.Namespace) -> int:
             print(chatsync.push_private(store, cfg.private_remote, f"projects: import on {ident.machine.id}"))
         return 0 if not res.errors else 1
     return 1
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    """The whole automatic cycle: usage, stats, chat export, push, then import other machines' chats."""
+    with autosync.RunLock() as got:
+        if not got:
+            print("run: another cursor-mesh run is in progress; skipping")
+            return 0
+        args.auto_import = not args.no_import
+        print(f"--- cursor-mesh run {time.strftime('%Y-%m-%d %H:%M:%S')} ---")
+        return cmd_tick(args)
+
+
+def cmd_install_timer(args: argparse.Namespace) -> int:
+    for line in scheduler.install(load=not args.no_load):
+        print(line)
+    return 0
 
 
 def cmd_watch(args: argparse.Namespace) -> int:
@@ -392,6 +416,14 @@ def main(argv: list[str] | None = None) -> None:
 
     p_tick = sub.add_parser("tick", help="Sample, write this machine's folder, rebase, and push")
     p_tick.set_defaults(func=cmd_tick)
+
+    p_run = sub.add_parser("run", help="Full automatic cycle (what launchd/systemd call): tick + import")
+    p_run.add_argument("--no-import", action="store_true", help="export and push only")
+    p_run.set_defaults(func=cmd_run)
+
+    p_inst = sub.add_parser("install-timer", help="Install the hourly job (launchd on macOS, systemd --user on Linux)")
+    p_inst.add_argument("--no-load", action="store_true", help="write files only")
+    p_inst.set_defaults(func=cmd_install_timer)
 
     p_watch = sub.add_parser("watch", help="Run tick on an interval")
     p_watch.add_argument("--interval", type=int, help="Minutes between ticks")

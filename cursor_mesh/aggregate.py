@@ -228,7 +228,14 @@ def _sync_status(samples: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "error": st.get("error"),
             "lastSampleAt": usage.get("sampledAt"),
             "chatsExported": chat.get("exported"),
+            "chatsChanged": chat.get("changed", chat.get("exported")),
+            "chatsExportedTotal": chat.get("exportedTotal"),
             "chatsPendingImport": chat.get("pendingImport"),
+            "importState": chat.get("importState"),
+            "importedCount": chat.get("importedCount"),
+            "importedAt": chat.get("importedAt"),
+            "importDeferredUntil": chat.get("deferredUntil"),
+            "importError": chat.get("importError"),
             "chatSyncError": chat.get("error"),
         })
     out.sort(key=lambda r: (r["machineId"], r["accountId"]))
