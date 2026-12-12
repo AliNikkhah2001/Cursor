@@ -107,18 +107,17 @@ def _linux_libsecret_password_dbus(dbus) -> Optional[str]:
 
 
 def _macos_keychain_password() -> Optional[str]:
-    try:
-        r = subprocess.run(
-            [
-                "security", "find-generic-password",
-                "-w", "-s", "Cursor Safe Storage", "-a", "Cursor",
-            ],
-            capture_output=True, text=True, timeout=15,
-        )
-        if r.returncode == 0 and r.stdout.strip():
-            return r.stdout.strip()
-    except (FileNotFoundError, subprocess.TimeoutExpired):
-        pass
+    # Account name differs by Cursor build ("Cursor Key" on current macOS builds).
+    for account in ("Cursor Key", "Cursor", None):
+        cmd = ["security", "find-generic-password", "-w", "-s", "Cursor Safe Storage"]
+        if account:
+            cmd += ["-a", account]
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            if r.returncode == 0 and r.stdout.strip():
+                return r.stdout.strip()
+        except (FileNotFoundError, subprocess.TimeoutExpired):
+            continue
     return None
 
 
@@ -135,8 +134,16 @@ def decrypt_safe_storage(value: str) -> str:
     ciphertext = blob[3:]
     system = platform.system()
 
+    if version == b"v10" and system == "Darwin":
+        # macOS Electron/Chromium: v10 = AES key from Keychain "Cursor Safe Storage", 1003 iterations
+        pw = _macos_keychain_password()
+        if not pw:
+            raise RuntimeError("Could not read Cursor Safe Storage from macOS Keychain.")
+        key = _pbkdf2_key(pw, iterations=1003)
+        return _aes_cbc_decrypt(key, ciphertext).decode("utf-8")
+
     if version == b"v10":
-        # basic_text / peanuts backend
+        # Linux basic_text / peanuts backend
         key = _pbkdf2_key("peanuts", iterations=1)
         return _aes_cbc_decrypt(key, ciphertext).decode("utf-8")
 

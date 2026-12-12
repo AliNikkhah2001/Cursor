@@ -186,8 +186,8 @@ cursaves_home: ~/.cursaves
 
 machines:
   {hostname}:
-    id: ubuntu-work
-    label: "Ubuntu work"
+    id: {"mac-personal" if __import__("platform").system() == "Darwin" else "ubuntu-work"}
+    label: "{"Mac personal" if __import__("platform").system() == "Darwin" else "Ubuntu work"}"
   # Your-MacBook.local:
   #   id: mac-personal
   #   label: "Mac personal"
