@@ -5,6 +5,13 @@
 
 poll_interval_minutes: 60
 
+# Automatic import (cursor-mesh run), all optional:
+# auto_import: true
+# import_prompt_backoff_hours: 3
+# import_prompt_timeout_seconds: 120
+# import_quit_timeout_seconds: 60
+# reopen_cursor: true
+
 private_remote: ""   # private repo for chats/skills; leave empty until one exists
 public_pages_remote: "https://github.com/AliNikkhah2001/Cursor.git"
 pages_subdir: docs   # unused; Pages is deployed by GitHub Actions

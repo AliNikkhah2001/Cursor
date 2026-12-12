@@ -1,13 +1,13 @@
-# systemd --user unit for hourly ticks on Linux
-# cp examples/cursor-mesh.service examples/cursor-mesh.timer ~/.config/systemd/user/
-# systemctl --user daemon-reload
-# systemctl --user enable --now cursor-mesh.timer
-
+# systemd --user unit: the full cursor-mesh cycle (usage, stats, chat export, push, import)
 [Unit]
-Description=cursor-mesh single tick (sample this machine's data folder and push)
+Description=cursor-mesh run (tick + chat import)
 
 [Service]
 Type=oneshot
-ExecStart=%h/.local/bin/cursor-mesh tick
-# Ensure GUI keyring is available for sealed Cursor tokens:
+ExecStart=%h/.local/bin/cursor-mesh run
+# GUI session for the keyring (token decrypt) and for the zenity / notify-send prompt.
+# Adjust DISPLAY (or use WAYLAND_DISPLAY) if your session differs.
 Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus
+Environment=DISPLAY=:0
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+TimeoutStartSec=15min

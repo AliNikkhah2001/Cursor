@@ -29,7 +29,51 @@ cursor-mesh tick
 
 `tick` fetches usage, writes `data/<account>/<machine>/`, commits that folder, rebases, and pushes. If a push race keeps failing it pushes `machine/<machine-id>` and prints a warning.
 
-Hourly: `cursor-mesh watch`, or the systemd / launchd examples.
+Hourly and automatic: see **Automatic sync** below (`cursor-mesh install-timer`).
+
+## Automatic sync (hourly, hands-off)
+
+`cursor-mesh run` is the whole cycle, built to be called by a timer:
+
+1. `tick`: usage, local stats, chat export, push the public and private repos (Cursor may stay open).
+2. Pull what other machines and accounts merged into the private repo.
+3. Import it, **only when that is safe**:
+   - **Cursor closed**: imports straight away (backup first, add-only, newer wins, the older copy is kept).
+   - **Cursor open, nothing pending**: does nothing, never prompts.
+   - **Cursor open, N chats pending**: a dialog asks *"Cursor Mesh has N new chats to import. Close Cursor to sync?"* with **[Close Cursor & Sync]** and **[Later]**.
+     - *Close Cursor & Sync*: Cursor is asked to quit politely (macOS: `tell application "Cursor" to quit`; Linux: SIGTERM). The tool waits up to `import_quit_timeout_seconds` and **never** force-kills. Then it imports and reopens Cursor. If Cursor will not quit, nothing is imported and the next run tries again.
+     - *Later*: skipped; no new prompt for `import_prompt_backoff_hours` (default 3).
+     - *No answer* within `import_prompt_timeout_seconds` (default 120): skipped; the next run asks again.
+   - **Linux**: `zenity --question` if installed, else `notify-send` (a notice only, import waits), else the run logs it and skips.
+4. `status.json` records `pendingImport`, `importState` and the totals; the page shows them.
+
+Only one `run` at a time (lock file). Failures never block the export.
+
+Install the hourly job (writes the file, backs up an old one, loads it):
+
+```bash
+cursor-mesh install-timer          # macOS: ~/Library/LaunchAgents/com.cursor-mesh.tick.plist (launchd)
+                                   # Ubuntu: ~/.config/systemd/user/cursor-mesh.{service,timer}
+cursor-mesh run --no-import        # one cycle by hand, export only
+```
+
+macOS: logs go to `~/Library/Logs/cursor-mesh.log` and `.err`; the job is limited to the GUI session so the dialog can appear. Check with `launchctl print gui/$(id -u)/com.cursor-mesh.tick`, fire once with `launchctl kickstart gui/$(id -u)/com.cursor-mesh.tick`.
+
+Ubuntu: needs a desktop session for the keyring and the prompt. The unit sets `DISPLAY=:0` and the user D-Bus address; on Wayland-only setups edit it to `WAYLAND_DISPLAY`. Install `zenity` (`sudo apt install zenity`) for the two-button prompt. Run `loginctl enable-linger $USER` only if you want export (not prompts) when logged out. Check with `systemctl --user list-timers cursor-mesh.timer` and `journalctl --user -u cursor-mesh`.
+
+Config (all optional) in `~/.config/cursor-mesh/config.yaml`:
+
+```yaml
+auto_import: true                   # false: never import automatically, only report pending
+import_prompt_backoff_hours: 3      # quiet time after Later
+import_prompt_timeout_seconds: 120  # dialog gives up (and retries next run)
+import_quit_timeout_seconds: 60     # wait for Cursor to quit
+reopen_cursor: true                 # reopen Cursor after an import it closed
+```
+
+### The page
+
+Colors are per name: an account or machine has the same color everywhere (rings, tags, charts); models get one color each in the stacked charts; status uses green (ok), amber (warn: pending import, deferred), red (failed). Light and dark follow the system setting.
 
 ## Folder layout
 
@@ -123,7 +167,7 @@ cursor-mesh tick                   # usage + export this box's chats + push
 cursor-mesh chats status           # what would come in from the Mac
 # quit Cursor completely, then:
 cursor-mesh chats import --apply   # backup first, add-only, refuses if Cursor runs
-systemctl --user enable --now cursor-mesh.timer   # hourly tick (examples/)
+cursor-mesh install-timer          # hourly: tick + import (prompts if Cursor is open; install zenity)
 ```
 
 If the private repo already holds `~/.cursor-mesh/private` from an older setup, move that folder aside first (do not delete it), then run `cursor-mesh tick` to clone the private repo there.

@@ -94,6 +94,8 @@ Chat sync and skills still go to the private store (`~/.cursor-mesh/private`, cu
 | `cursor-mesh sample --no-push` | Write the folder and do not push. |
 | `cursor-mesh build` | Local `site/` preview from `data/`. Not committed. |
 | `cursor-mesh scan` | Fail if `data/` contains an email, token, or secret. |
+| `cursor-mesh run` | Whole cycle: tick, pull, import when Cursor is closed (prompt if open and N pending). `--no-import` to skip. |
+| `cursor-mesh install-timer` | Install the hourly launchd job (macOS) or systemd user timer (Linux). |
 | `cursor-mesh watch` | `tick` every `poll_interval_minutes`. |
 
 ---
