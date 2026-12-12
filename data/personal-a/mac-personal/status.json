@@ -1,0 +1,19 @@
+{
+  "accountId": "personal-a",
+  "attemptedAt": "2026-12-12T17:19:54.484918+00:00",
+  "chatSync": {
+    "error": null,
+    "exported": 0,
+    "pendingImport": 0,
+    "privateRemote": true,
+    "pull": "up to date with origin/main",
+    "push": "pushed",
+    "unchanged": 343
+  },
+  "error": null,
+  "machineId": "mac-personal",
+  "ok": true,
+  "stage": null,
+  "tokenEmailMatch": "match",
+  "version": 1
+}

@@ -1,42 +1,88 @@
 {
   "accountId": "personal-a",
+  "accountLabelSource": "token",
   "apiPercent": null,
   "apiPercentSource": null,
-  "autoPercent": null,
-  "autoPercentSource": null,
-  "billingCycleEnd": "2027-01-01T00:00:00.000Z",
-  "billingCycleSource": "api:usage-summary",
-  "billingCycleStart": "2026-12-01T00:00:00.000Z",
-  "cycleMeasuredAt": "2026-12-12T14:13:03.146391+00:00",
-  "displayMessage": null,
-  "endpoints": [],
+  "autoPercent": 24.355362946912244,
+  "autoPercentMeasuredAt": "2026-12-12T17:20:44.156177+00:00",
+  "autoPercentSource": "api:current-period",
+  "billingCycleEnd": "2026-12-18T08:57:19.432000+00:00",
+  "billingCycleSource": "api:current-period",
+  "billingCycleStart": "2026-12-11T08:57:19.432000+00:00",
+  "cycleMeasuredAt": "2026-12-12T17:20:44.156177+00:00",
+  "displayMessage": "You've used 24% of your included usage",
+  "endpoints": [
+    {
+      "error": null,
+      "name": "auth/me",
+      "shape": "object keys=automation_client,created_at,email,email_verified,id,name,picture,sub,updated_at",
+      "status": 200
+    },
+    {
+      "error": null,
+      "name": "usage-summary",
+      "shape": "object keys=autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,individualUsage,isUnlimited,limitType,membershipType,namedModelSelectedDisplayMessage,teamUsage indivi",
+      "status": 200
+    },
+    {
+      "error": null,
+      "name": "get-current-period-usage",
+      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
+      "status": 200
+    },
+    {
+      "error": null,
+      "name": "GetCurrentPeriodUsage",
+      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
+      "status": 200
+    },
+    {
+      "error": null,
+      "name": "get-aggregated-usage-events",
+      "shape": "object keys=startDate",
+      "status": 200
+    },
+    {
+      "error": null,
+      "name": "GetAggregatedUsageEvents",
+      "shape": "object keys=startDate",
+      "status": 200
+    },
+    {
+      "error": null,
+      "name": "get-filtered-usage-events",
+      "shape": "object keys=",
+      "status": 200
+    },
+    {
+      "error": null,
+      "name": "get-filtered-usage-events (numeric dates)",
+      "shape": "object keys=",
+      "status": 200
+    }
+  ],
   "errors": [],
   "handle": "alinkkh9",
   "includedSpendCents": null,
   "includedSpendSource": null,
   "isUnlimited": false,
-  "limitCents": 4615,
-  "limitMeasuredAt": "2026-12-12T14:13:03.146391+00:00",
+  "limitCents": 4615.0,
+  "limitMeasuredAt": "2026-12-12T17:20:44.156177+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "mac-personal",
   "machineLabel": "Mac personal",
-  "membershipMeasuredAt": "2026-12-12T14:13:03.146391+00:00",
+  "membershipMeasuredAt": "2026-12-12T17:20:44.156177+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
-  "migratedFrom": "docs/reports/mac-personal__personal-a.json",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
-  "percent": null,
-  "percentMeasuredAt": null,
-  "percentSource": null,
+  "percent": 24.355362946912244,
+  "percentMeasuredAt": "2026-12-12T17:20:44.156177+00:00",
+  "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2026-12-12T14:13:03.146391+00:00",
+  "sampledAt": "2026-12-12T17:20:44.156177+00:00",
+  "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,
-  "unconfirmedUsageSummary": {
-    "note": "usage-summary reported 0; not used as the displayed percent",
-    "planUsedCents": 0,
-    "totalPercentUsed": 0
-  },
   "version": 2
 }

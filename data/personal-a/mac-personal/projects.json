@@ -1,9 +1,234 @@
 {
-  "errors": [
-    "projects was not collected in the legacy sample"
+  "errors": [],
+  "projects": [
+    {
+      "chats": 211,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "claude-sonnet-5-5",
+        "composer-2.5",
+        "composer-2.5-fast",
+        "default",
+        "gemini-4-neon",
+        "gpt-5.6-sol",
+        "grok-4.7",
+        "grok-4.7-high",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "openai/gpt-6-luna",
+        "openai/gpt-6.1-terra"
+      ],
+      "project": "Intro",
+      "source": "local"
+    },
+    {
+      "chats": 84,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "claude-sonnet-5-5",
+        "composer-2.5",
+        "composer-2.5-fast",
+        "deepseek/deepseek-v4.1-flash",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "default",
+        "grok-4.7",
+        "grok-4.7-high-fast",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "openai/gpt-6-luna",
+        "x-ai/grok-4.7"
+      ],
+      "project": "Chatbot_production_v1",
+      "source": "local"
+    },
+    {
+      "chats": 39,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "claude-sonnet-5-5",
+        "composer-2.5",
+        "default"
+      ],
+      "project": "IMPERIUM",
+      "source": "local"
+    },
+    {
+      "chats": 28,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "claude-fable-5-1",
+        "default",
+        "dots-studio/dots-3-note-preview:free",
+        "grok-4.7",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "openai/gpt-6-luna"
+      ],
+      "project": "empty-window",
+      "source": "local"
+    },
+    {
+      "chats": 11,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "openai/gpt-6-luna"
+      ],
+      "project": "simulation",
+      "source": "local"
+    },
+    {
+      "chats": 7,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "claude-fable-5-1",
+        "default",
+        "grok-4.7",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "00309e0d210c482b00d250ad46f13a87",
+      "source": "local"
+    },
+    {
+      "chats": 4,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "composer-2.5"
+      ],
+      "project": "petfitfood",
+      "source": "local"
+    },
+    {
+      "chats": 3,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "MSc University Archive",
+      "source": "local"
+    },
+    {
+      "chats": 2,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "1778861804740",
+      "source": "local"
+    },
+    {
+      "chats": 2,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "composer-2.5",
+        "default"
+      ],
+      "project": "MSc_Fall_2026",
+      "source": "local"
+    },
+    {
+      "chats": 2,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "SPML_40816",
+      "source": "local"
+    },
+    {
+      "chats": 2,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "ginger-iphone",
+      "source": "local"
+    },
+    {
+      "chats": 2,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "openai/gpt-6-luna"
+      ],
+      "project": "tmp-b12ee35bce7ef215",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "1777636385349",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "1783331687055",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "grok-4.7"
+      ],
+      "project": "DGM-HW1",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "Fall 2026",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "French",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "MLT_40718",
+      "source": "local"
+    }
   ],
-  "projects": null,
-  "sampledAt": "2026-12-12T14:13:03.146391+00:00",
-  "source": null,
+  "sampledAt": "2026-12-12T17:20:44.156177+00:00",
+  "source": "local",
   "version": 1
 }

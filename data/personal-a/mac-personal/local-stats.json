@@ -1,10 +1,291 @@
 {
-  "aiCode": null,
-  "commits": null,
-  "errors": [
-    "local stats was not collected in the legacy sample"
+  "aiCode": [
+    {
+      "day": "2026-11-13",
+      "model": "composer-2.5",
+      "records": 1782,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-13",
+      "model": "default",
+      "records": 12846,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-14",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "records": 473,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-14",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "records": 15233,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-14",
+      "model": "default",
+      "records": 1580,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-14",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 3608,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-15",
+      "model": "composer-2.5",
+      "records": 739,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-15",
+      "model": "default",
+      "records": 9465,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-16",
+      "model": "composer-2.5",
+      "records": 785,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-16",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "records": 883,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-16",
+      "model": "default",
+      "records": 6384,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-17",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "records": 3675,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-17",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "records": 3336,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-18",
+      "model": "anthropic/claude-haiku-5.5",
+      "records": 5,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-18",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "records": 142,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-18",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "records": 4971,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-18",
+      "model": "openai/gpt-6-luna",
+      "records": 893,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-19",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "records": 2106,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-19",
+      "model": "inclusionai/ling-3.0-flash-vl",
+      "records": 120,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-19",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 3272,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-19",
+      "model": "openai/gpt-6-luna",
+      "records": 561,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-19",
+      "model": "openai/gpt-6.1-terra",
+      "records": 23554,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-19",
+      "model": "x-ai/grok-4.7",
+      "records": 8,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-20",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 3281,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-22",
+      "model": "composer-2.5",
+      "records": 377,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-22",
+      "model": "default",
+      "records": 9497,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-22",
+      "model": "grok-4.7",
+      "records": 2277,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-23",
+      "model": "default",
+      "records": 160,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-27",
+      "model": "default",
+      "records": 6316,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-28",
+      "model": "default",
+      "records": 10420,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-29",
+      "model": "default",
+      "records": 5207,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-30",
+      "model": "composer-2.5",
+      "records": 1076,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-30",
+      "model": "default",
+      "records": 10123,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-30",
+      "model": "grok-4.7",
+      "records": 299,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-01",
+      "model": "composer-2.5",
+      "records": 2204,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-01",
+      "model": "default",
+      "records": 8586,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-01",
+      "model": "grok-4.7",
+      "records": 10163,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-02",
+      "model": "composer-2.5",
+      "records": 45,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-02",
+      "model": "default",
+      "records": 6446,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-02",
+      "model": "grok-4.7",
+      "records": 134,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-03",
+      "model": "composer-2.5",
+      "records": 289,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-03",
+      "model": "default",
+      "records": 10685,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-04",
+      "model": "default",
+      "records": 3,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-11",
+      "model": "unknown",
+      "records": 12192,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-12",
+      "model": "unknown",
+      "records": 92123,
+      "source": "local"
+    }
   ],
-  "sampledAt": "2026-12-12T14:13:03.146391+00:00",
-  "source": null,
+  "commits": [
+    {
+      "commits": 326,
+      "composerLinesAdded": 205791,
+      "composerLinesDeleted": 22434,
+      "day": "1970-01-01",
+      "linesAdded": 485711,
+      "linesDeleted": 47730,
+      "source": "local",
+      "tabLinesAdded": 0,
+      "tabLinesDeleted": 0
+    }
+  ],
+  "errors": [],
+  "sampledAt": "2026-12-12T17:20:44.156177+00:00",
+  "source": "local",
   "version": 1
 }
