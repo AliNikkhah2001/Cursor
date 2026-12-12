@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T12:36:43.608234+00:00",
-  "lastUpdated": "2026-12-12T12:36:43.608234+00:00",
+  "generatedAt": "2026-12-12T13:58:50.704388+00:00",
+  "lastUpdated": "2026-12-12T13:58:50.704388+00:00",
   "show": [
     "accounts",
     "machines",
@@ -11,25 +11,13 @@
   ],
   "accounts": [
     {
+      "sampledAt": "2026-12-12T13:58:39.640285+00:00",
+      "lastUpdated": "2026-12-12T13:58:39.640285+00:00",
+      "machineId": "ubuntu-work",
+      "machineLabel": "Ubuntu work",
       "accountId": "work-shared",
       "handle": "meysamaghili",
       "role": "work",
-      "sampledAt": null,
-      "lastUpdated": null,
-      "machineId": null,
-      "machineLabel": null,
-      "plan": {},
-      "models": [],
-      "stale": true
-    },
-    {
-      "sampledAt": "2026-12-12T10:55:27.971986+00:00",
-      "lastUpdated": "2026-12-12T10:55:27.971986+00:00",
-      "machineId": "ubuntu-work",
-      "machineLabel": "Ubuntu work",
-      "accountId": "personal-a",
-      "handle": "alinkkh9",
-      "role": "personal",
       "plan": {
         "membershipType": "premium",
         "billingCycleStart": "2026-12-01T00:00:00.000Z",
@@ -45,6 +33,18 @@
         "displayApi": "You've used 0% of your included API usage"
       },
       "models": []
+    },
+    {
+      "accountId": "personal-a",
+      "handle": "alinkkh9",
+      "role": "personal",
+      "sampledAt": null,
+      "lastUpdated": null,
+      "machineId": null,
+      "machineLabel": null,
+      "plan": {},
+      "models": [],
+      "stale": true
     },
     {
       "accountId": "personal-b",
@@ -64,39 +64,39 @@
       "machineId": "ubuntu-work",
       "label": "Ubuntu work",
       "accounts": [
-        "alinkkh9"
+        "meysamaghili"
       ],
       "samples": 1,
-      "lastUpdated": "2026-12-12T10:55:27.971986+00:00",
+      "lastUpdated": "2026-12-12T13:58:39.640285+00:00",
       "byAccount": {
-        "alinkkh9": "2026-12-12T10:55:27.971986+00:00"
+        "meysamaghili": "2026-12-12T13:58:39.640285+00:00"
       }
     }
   ],
   "lastSeen": [
     {
-      "accountId": "personal-a",
-      "handle": "alinkkh9",
+      "accountId": "work-shared",
+      "handle": "meysamaghili",
       "machineId": "ubuntu-work",
       "machineLabel": "Ubuntu work",
-      "lastUpdated": "2026-12-12T10:55:27.971986+00:00"
+      "lastUpdated": "2026-12-12T13:58:39.640285+00:00"
     }
   ],
   "models": [],
   "pace": {
-    "computedAt": "2026-12-12T12:36:43.608000+00:00",
+    "computedAt": "2026-12-12T13:58:50.704146+00:00",
     "cycleEnd": "2027-01-01T00:00:00+00:00",
-    "daysLeft": 19.47,
+    "daysLeft": 19.42,
     "accountCount": 1,
     "combinedRemaining": 100.0,
     "combinedUsed": 0.0,
     "combinedCapacity": 100.0,
-    "dailyAllowance": 5.13,
+    "dailyAllowance": 5.15,
     "accounts": [
       {
-        "accountId": "personal-a",
-        "handle": "alinkkh9",
-        "role": "personal",
+        "accountId": "work-shared",
+        "handle": "meysamaghili",
+        "role": "work",
         "machineId": "ubuntu-work",
         "remainingPercent": 100.0,
         "usedPercent": 0.0,
@@ -110,13 +110,13 @@
     "categories": {
       "work": {
         "share": 0.5,
-        "dailyAllowance": 2.57,
+        "dailyAllowance": 2.58,
         "burnedToday": 0.0,
         "status": "under"
       },
       "personal": {
         "share": 0.3,
-        "dailyAllowance": 1.54,
+        "dailyAllowance": 1.55,
         "burnedToday": 0.0,
         "status": "under"
       },
