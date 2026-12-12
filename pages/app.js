@@ -184,6 +184,19 @@
     });
     html.push(`</div>`);
 
+    html.push(`<div class="panel"><h2>// sync status</h2>`);
+    const sync = m.syncStatus || [];
+    if (!sync.length) html.push(nodata());
+    sync.forEach((r) => {
+      const state = r.ok === true ? `<span class="ok">ok</span>` : r.ok === false ? `<span class="warn">failed${r.stage ? " (" + esc(r.stage) + ")" : ""}</span>` : `<span class="dim">never ticked</span>`;
+      const chats = hasNum(r.chatsExported) ? ` · chats exported ${esc(r.chatsExported)}` : "";
+      const pend = hasNum(r.chatsPendingImport) ? ` · ${esc(r.chatsPendingImport)} waiting to import` : "";
+      html.push(`<div class="row"><span class="ok">${esc(r.handle || r.accountId)}</span> <span class="dim">@ ${esc(r.machineId)}</span> ${state} <span class="dim">tried ${esc(r.attemptedAt || "never")} · last sample ${esc(r.lastSampleAt || "none")}${chats}${pend}</span></div>`);
+      if (r.error) html.push(`<div class="row dim">  error: ${esc(r.error)}</div>`);
+      if (r.chatSyncError) html.push(`<div class="row dim">  chat sync: ${esc(r.chatSyncError)}</div>`);
+    });
+    html.push(`</div>`);
+
     html.push(`<div class="panel"><h2>// models · spend</h2>`);
     const spendModels = m.modelSpend || [];
     if (!spendModels.length) html.push(nodata());

@@ -147,5 +147,11 @@ def write_machine(folder: Path, docs: dict[str, Any]) -> None:
         _write_checked(folder / name, _dump(payload))
 
 
+def write_status(folder: Path, status: dict[str, Any]) -> None:
+    """status.json: last tick attempt for this machine x account (ok or the failure)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    _write_checked(folder / "status.json", _dump(status))
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
