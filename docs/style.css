@@ -22,7 +22,7 @@ html, body {
 }
 
 .term {
-  max-width: 980px;
+  max-width: 1100px;
   margin: 2.5rem auto;
   border: 1px solid var(--border);
   background: var(--panel);
@@ -94,3 +94,45 @@ footer.meta {
   border-top: 1px solid var(--border);
   padding-top: .75rem;
 }
+
+.tqdm {
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  color: var(--accent);
+  white-space: pre;
+}
+.tqdm.warn { color: var(--warn); }
+.tqdm.bad { color: var(--bad); }
+
+.rings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.4rem;
+  margin-top: .4rem;
+}
+.ring-card {
+  width: 108px;
+  text-align: center;
+}
+.ring-card svg { width: 88px; height: 88px; }
+.ring-bg { fill: none; stroke: #1c2c22; stroke-width: 3; }
+.ring-fg { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: butt; }
+.ring-fg.warn { stroke: var(--warn); }
+.ring-fg.bad { stroke: var(--bad); }
+.ring-label { font-size: .72rem; color: var(--dim); margin-top: .15rem; }
+.ring-pct { font-size: .78rem; color: var(--fg); }
+
+table.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .78rem;
+}
+table.grid th, table.grid td {
+  text-align: left;
+  padding: .28rem .35rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.grid th { color: var(--dim); font-weight: 500; }
+.pick { color: var(--accent); }
+.src { font-size: .72rem; color: var(--dim); line-height: 1.4; }
