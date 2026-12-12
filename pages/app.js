@@ -111,10 +111,12 @@
     html.push(`<div class="row">pages built   ${stamp(m.lastUpdated || m.generatedAt)}</div>`);
     html.push(`<div class="dim">reload to refresh · machines update via cursor-mesh tick / watch</div></div>`);
 
-    html.push(`<div class="panel"><h2>// usage rings</h2><div class="rings">`);
+    html.push(`<div class="panel"><h2>// usage rings</h2>`);
+    html.push(`<div class="dim">A ring is drawn only after that account has been sampled on some machine. 0% means Cursor's usage-summary API reported zero included usage — not a missing chart. Unsampled accounts are listed as "no sample".</div>`);
+    html.push(`<div class="rings">`);
     live.forEach((a) => {
       const used = a.plan.totalPercentUsed ?? a.plan.autoPercentUsed ?? 0;
-      html.push(ring(used, a.handle));
+      html.push(ring(used, a.handle + " used"));
     });
     if (m.pace) html.push(ring(Math.min(100, (m.pace.combinedUsed / Math.max(m.pace.combinedCapacity, 1)) * 100), "combined"));
     (m.pace && m.pace.categories ? Object.entries(m.pace.categories) : []).forEach(([name, c]) => {
@@ -130,6 +132,11 @@
       html.push(`<div class="row">auto  ${tqdm(a.plan.autoPercentUsed || 0)}</div>`);
       html.push(`<div class="row">api   ${tqdm(a.plan.apiPercentUsed || 0)}</div>`);
       html.push(`<div class="row">total ${tqdm(a.plan.totalPercentUsed || 0)}</div>`);
+      const usedC = a.plan.planUsedCents;
+      const limC = a.plan.planLimitCents;
+      html.push(`<div class="dim">    included cents ${esc(usedC)} / ${esc(limC)} remaining ${esc(a.plan.planRemainingCents)}</div>`);
+      if (a.plan.displayAuto) html.push(`<div class="dim">    ${esc(a.plan.displayAuto)}</div>`);
+      if (a.plan.displayApi) html.push(`<div class="dim">    ${esc(a.plan.displayApi)}</div>`);
     });
     if (!live.length) html.push(`<div class="dim">waiting for cursor-mesh sample</div>`);
     html.push(`</div>`);
@@ -184,7 +191,7 @@
     html.push(`<div class="panel"><h2>// accounts</h2>`);
     accounts.forEach((a) => {
       const used = a.plan && (a.plan.totalPercentUsed ?? a.plan.autoPercentUsed) || 0;
-      html.push(`<div class="row">${tqdm(a.stale ? 0 : used, 16)} <span class="ok">${esc(a.handle)}</span> <span class="dim">[${esc(a.role)}] ${a.stale ? "no sample" : "@ " + (a.machineId || "")}</span></div>`);
+      html.push(`<div class="row">${a.stale ? `<span class="bad">no sample</span>` : tqdm(used, 16)} <span class="ok">${esc(a.handle)}</span> <span class="dim">[${esc(a.role)}] ${a.stale ? "log into this account and run tick" : "@ " + (a.machineId || "")}</span></div>`);
       html.push(`<div class="dim">    last ${stamp(a.lastUpdated || a.sampledAt)}</div>`);
     });
     html.push(`</div>`);

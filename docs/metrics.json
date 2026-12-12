@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T11:42:23.708051+00:00",
-  "lastUpdated": "2026-12-12T11:42:23.708051+00:00",
+  "generatedAt": "2026-12-12T12:36:43.608234+00:00",
+  "lastUpdated": "2026-12-12T12:36:43.608234+00:00",
   "show": [
     "accounts",
     "machines",
@@ -40,7 +40,9 @@
         "totalPercentUsed": 0,
         "planUsedCents": 0,
         "planLimitCents": 4615,
-        "planRemainingCents": 4615
+        "planRemainingCents": 4615,
+        "displayAuto": "You've used 0% of your included total usage",
+        "displayApi": "You've used 0% of your included API usage"
       },
       "models": []
     },
@@ -82,14 +84,14 @@
   ],
   "models": [],
   "pace": {
-    "computedAt": "2026-12-12T11:42:23.707897+00:00",
+    "computedAt": "2026-12-12T12:36:43.608000+00:00",
     "cycleEnd": "2027-01-01T00:00:00+00:00",
-    "daysLeft": 19.51,
+    "daysLeft": 19.47,
     "accountCount": 1,
     "combinedRemaining": 100.0,
     "combinedUsed": 0.0,
     "combinedCapacity": 100.0,
-    "dailyAllowance": 5.12,
+    "dailyAllowance": 5.13,
     "accounts": [
       {
         "accountId": "personal-a",
@@ -108,7 +110,7 @@
     "categories": {
       "work": {
         "share": 0.5,
-        "dailyAllowance": 2.56,
+        "dailyAllowance": 2.57,
         "burnedToday": 0.0,
         "status": "under"
       },
@@ -120,7 +122,7 @@
       },
       "research": {
         "share": 0.2,
-        "dailyAllowance": 1.02,
+        "dailyAllowance": 1.03,
         "burnedToday": 0.0,
         "status": "under"
       }

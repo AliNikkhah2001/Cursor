@@ -94,6 +94,8 @@ def sanitize_report(report: dict[str, Any]) -> dict[str, Any]:
             "planUsedCents": plan.get("planUsedCents"),
             "planLimitCents": plan.get("planLimitCents"),
             "planRemainingCents": plan.get("planRemainingCents"),
+            "displayAuto": plan.get("displayAuto"),
+            "displayApi": plan.get("displayApi"),
         },
         "models": models,
     }
