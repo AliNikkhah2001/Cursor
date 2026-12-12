@@ -1,9 +1,11 @@
 {
   "byDay": null,
-  "errors": [],
+  "errors": [
+    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>"
+  ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-12T17:20:44.156177+00:00",
+  "sampledAt": "2026-12-12T18:07:54.952170+00:00",
   "source": null,
   "truncated": false,
   "version": 1
