@@ -38,6 +38,7 @@ def _assert_public_safe(obj: Any, path: str = "$") -> None:
 
 
 def load_latest_reports(cfg: MeshConfig) -> list[dict[str, Any]]:
+    """Private latest reports on THIS disk (may include email/raw fields)."""
     latest = cfg.private_dir / "usage" / "latest"
     if not latest.exists():
         return []
@@ -48,6 +49,58 @@ def load_latest_reports(cfg: MeshConfig) -> list[dict[str, Any]]:
         except (json.JSONDecodeError, OSError):
             continue
     return reports
+
+
+def public_reports_dir(cfg: MeshConfig) -> Path:
+    """docs/reports/<machineId>__<accountId>.json — one file per machine x account.
+
+    Each machine only ever writes its own files, so git never sees two machines
+    editing the same report. metrics.json is a pure function of this folder and
+    is regenerated after every pull, so it never needs a textual merge.
+    """
+    return pages_out_dir(cfg) / "reports"
+
+
+def load_public_reports(cfg: MeshConfig) -> list[dict[str, Any]]:
+    d = public_reports_dir(cfg)
+    if not d.exists():
+        return []
+    out = []
+    for path in sorted(d.glob("*.json")):
+        try:
+            out.append(json.loads(path.read_text()))
+        except (json.JSONDecodeError, OSError):
+            continue
+    return out
+
+
+def write_own_public_reports(cfg: MeshConfig, machine_id: str) -> list[Path]:
+    """Write sanitized copies of this machine's private reports into docs/reports/."""
+    d = public_reports_dir(cfg)
+    d.mkdir(parents=True, exist_ok=True)
+    written = []
+    for r in load_latest_reports(cfg):
+        if r.get("machineId") != machine_id:
+            continue
+        clean = sanitize_report(r)
+        _assert_public_safe(clean)
+        path = d / f"{clean.get('machineId')}__{clean.get('accountId')}.json"
+        new = json.dumps(clean, indent=2, sort_keys=True) + "\n"
+        if not path.exists() or path.read_text() != new:
+            path.write_text(new)
+        written.append(path)
+    return written
+
+
+def merged_reports(cfg: MeshConfig) -> list[dict[str, Any]]:
+    """Newest sanitized report per (machineId, accountId) across public + local."""
+    best: dict[tuple, dict[str, Any]] = {}
+    for r in load_public_reports(cfg) + [sanitize_report(x) for x in load_latest_reports(cfg)]:
+        key = (r.get("machineId"), r.get("accountId"))
+        prev = best.get(key)
+        if not prev or (r.get("sampledAt") or "") > (prev.get("sampledAt") or ""):
+            best[key] = r
+    return list(best.values())
 
 
 def categorize_project(cfg: MeshConfig, project_id: str = "", project_path: str = "") -> str:
@@ -127,8 +180,7 @@ def collect_recent_activity(cfg: MeshConfig, limit: int = 20) -> list[dict[str, 
 
 
 def build_metrics(cfg: MeshConfig) -> dict[str, Any]:
-    reports = load_latest_reports(cfg)
-    sanitized = [sanitize_report(r) for r in reports]
+    sanitized = [sanitize_report(r) for r in merged_reports(cfg)]
 
     # Prefer newest report per accountId for pace
     by_account: dict[str, dict[str, Any]] = {}
@@ -255,17 +307,73 @@ def seed_pages(cfg: MeshConfig, pages_src: Path) -> None:
             shutil.copy2(src, out / name)
 
 
+def _current_machine_id(cfg: MeshConfig) -> str:
+    import socket
+    m = cfg.machines.get(socket.gethostname())
+    return m.id if m else "unknown"
+
+
+def _only_pages_changes(cfg: MeshConfig, rev_range: str) -> bool:
+    r = gitutil.run_git(cfg.public_dir, "diff", "--name-only", rev_range, check=False)
+    prefix = (cfg.pages_subdir.rstrip("/") + "/") if cfg.pages_subdir else ""
+    files = [f for f in r.stdout.splitlines() if f.strip()]
+    return all(f.startswith(prefix) for f in files) if prefix else not files
+
+
+def _sync_with_origin(cfg: MeshConfig, branch: str = "main") -> bool:
+    """Bring public_dir to origin/<branch> without ever text-merging generated files.
+
+    Local commits that only touch docs/ are regenerated output, so they are
+    dropped and rebuilt. Anything else (real code commits) stops the sync.
+    """
+    d = cfg.public_dir
+    if gitutil.run_git(d, "fetch", "origin", branch, check=False).returncode != 0:
+        return False
+    # discard uncommitted generated output (it is rebuilt below)
+    if cfg.pages_subdir:
+        gitutil.run_git(d, "checkout", "--", cfg.pages_subdir, check=False)
+    dirty = gitutil.run_git(d, "status", "--porcelain", "--untracked-files=no", check=False).stdout.strip()
+    if dirty:
+        return False
+    ahead = gitutil.run_git(d, "rev-list", "--count", f"origin/{branch}..HEAD", check=False).stdout.strip()
+    if ahead and ahead != "0":
+        if not _only_pages_changes(cfg, f"origin/{branch}...HEAD"):
+            return False
+    return gitutil.run_git(d, "reset", "--keep", f"origin/{branch}", check=False).returncode == 0
+
+
 def publish_metrics(cfg: MeshConfig, pages_src: Path, push_remote: bool = True) -> Path:
+    """Pull, write only this machine's report files, rebuild metrics.json, push.
+
+    Conflict-free by design: per-machine files + a generated aggregate rebuilt
+    after every pull. On a push race it retries; if main still cannot be
+    updated it pushes to machine/<machineId> and says so.
+    """
     gitutil.ensure_repo(cfg.public_dir, remote=cfg.public_pages_remote)
-    seed_pages(cfg, pages_src)
-    metrics = build_metrics(cfg)
+    machine_id = _current_machine_id(cfg)
+    branch = gitutil.run_git(cfg.public_dir, "rev-parse", "--abbrev-ref", "HEAD", check=False).stdout.strip()
+    on_main = branch == "main"
     out = pages_out_dir(cfg) / "metrics.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(metrics, indent=2))
-    gitutil.commit_all(
-        cfg.public_dir,
-        f"[{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')}Z] update metrics",
-    )
-    if push_remote and cfg.public_pages_remote:
-        gitutil.push(cfg.public_dir)
+    attempts = 3 if (push_remote and cfg.public_pages_remote and on_main) else 1
+    for attempt in range(attempts):
+        synced = _sync_with_origin(cfg) if attempts > 1 else False
+        seed_pages(cfg, pages_src)
+        write_own_public_reports(cfg, machine_id)
+        metrics = build_metrics(cfg)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(metrics, indent=2))
+        gitutil.commit_all(
+            cfg.public_dir,
+            f"[{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')}Z] update metrics ({machine_id})",
+        )
+        if attempts == 1:
+            if push_remote and cfg.public_pages_remote and not on_main:
+                print(f"publish: checkout is on {branch!r}, not main; not pushing")
+            return out
+        if synced and gitutil.push(cfg.public_dir):
+            return out
+    fallback = f"machine/{machine_id}"
+    r = gitutil.run_git(cfg.public_dir, "push", "-f", "origin", f"HEAD:refs/heads/{fallback}", check=False)
+    print(f"publish: could not update main cleanly; pushed to {fallback} "
+          f"({'ok' if r.returncode == 0 else 'failed'}). Merge it via PR.")
     return out

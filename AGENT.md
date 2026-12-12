@@ -44,8 +44,9 @@ Known machine so far:
 | hostname | id | label |
 |----------|----|-------|
 | `ali-LOQ-16IRH8` | `ubuntu-work` | Ubuntu work |
+| `Ali-Nikkhah-10.local` | `mac-personal` | Mac personal |
 
-Add the Mac hostname when you are on it. `id` values `ubuntu-work` and `mac-personal` are what the dashboard shows.
+`id` values `ubuntu-work` and `mac-personal` are what the dashboard shows.
 
 ---
 
@@ -75,7 +76,7 @@ cursor-mesh --version
 cursaves --help | head -2
 ```
 
-Linux token decrypt uses the session keyring (D-Bus). Run these commands from a **graphical login**, not a headless SSH session without `DBUS_SESSION_BUS_ADDRESS`. Optional: `sudo apt install libsecret-tools`. macOS reads the Keychain item `Cursor Safe Storage` / account `Cursor` (the user may see a prompt).
+Linux token decrypt uses the session keyring (D-Bus). Run these commands from a **graphical login**, not a headless SSH session without `DBUS_SESSION_BUS_ADDRESS`. Optional: `sudo apt install libsecret-tools`. macOS reads the Keychain item `Cursor Safe Storage` (account `Cursor Key` on current builds; `v10` blobs, 1003 PBKDF2 iterations). The user runs the first `cursor-mesh sample`/`tick` themselves and clicks **Always Allow** on the Keychain prompt; agents must not read that key.
 
 ### 3. Config
 
@@ -219,6 +220,17 @@ private_remote: https://github.com/YOU/cursor-mesh-private.git
 ```
 
 On every machine, before `tick`, pull that private repo so usage reports from other machines are not dropped when this machine publishes. Today `tick` writes reports locally and publishes whatever is in `usage/latest` on **this** disk. A second machine that publishes without those files will replace the public metrics with only its own sample. After the private remote exists, merge `usage/latest` from it before `cursor-mesh publish`.
+
+---
+
+## Multi-machine sync (conflict-free)
+
+- Each machine writes **only** `docs/reports/<machineId>__<accountId>.json` (sanitized). Two machines never edit the same report file.
+- `docs/metrics.json` is generated from **all** files in `docs/reports/` (plus this disk's private latest). It is never hand-merged.
+- `cursor-mesh publish` / `tick`: fetch, drop local generated-only commits (`docs/` only), `reset --keep origin/main`, write own report, rebuild `metrics.json`, commit, push. Retries 3x on a push race.
+- If main can't be updated cleanly (real local code commits, dirty tree, offline), it pushes to `machine/<machineId>` and prints a warning. Merge that via PR; if `docs/metrics.json` conflicts, take either side and run `cursor-mesh publish`, which regenerates it.
+- Code changes go through PRs, never straight to `main`. Publishing only pushes when the checkout is on `main`.
+- Old samples are no longer lost when another machine/account publishes: they stay in `docs/reports/` until that pair samples again.
 
 ---
 

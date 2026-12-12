@@ -1,0 +1,24 @@
+{
+  "accountId": "personal-a",
+  "handle": "alinkkh9",
+  "lastUpdated": "2026-12-12T10:55:27.971986+00:00",
+  "machineId": "ubuntu-work",
+  "machineLabel": "Ubuntu work",
+  "models": [],
+  "plan": {
+    "apiPercentUsed": 0,
+    "autoPercentUsed": 0,
+    "billingCycleEnd": "2027-01-01T00:00:00.000Z",
+    "billingCycleStart": "2026-12-01T00:00:00.000Z",
+    "displayApi": "You've used 0% of your included API usage",
+    "displayAuto": "You've used 0% of your included total usage",
+    "isUnlimited": false,
+    "membershipType": "premium",
+    "planLimitCents": 4615,
+    "planRemainingCents": 4615,
+    "planUsedCents": 0,
+    "totalPercentUsed": 0
+  },
+  "role": "personal",
+  "sampledAt": "2026-12-12T10:55:27.971986+00:00"
+}
