@@ -1,12 +1,9 @@
 {
   "byDay": null,
-  "errors": [
-    "get-current-period-usage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
-  ],
+  "errors": [],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-13T08:24:29.817207+00:00",
+  "sampledAt": "2026-12-13T09:24:26.841787+00:00",
   "source": null,
   "truncated": false,
   "version": 1
