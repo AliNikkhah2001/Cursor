@@ -130,44 +130,190 @@ Full chats never go to this public repo. They go to the **private** repo
 - Not synced: agent state blobs (`agentKv:blob:*`, 7.6 GB on the Mac). Imported chats show their messages; to continue an imported agent run, send a new message.
 - Public page: counts and stats only (no chat titles, no message text, no emails). `cursor-mesh scan` runs in CI.
 
-### Set up the Ubuntu box
+## Setup — Ubuntu (`ali-LOQ-16IRH8` → `ubuntu-work`)
 
-Run these in a **graphical** session on the Ubuntu machine (the token decrypt needs the desktop keyring):
+This section is the machine-specific runbook for the LOQ Ubuntu box. Agents and humans should follow it in order. It records what worked on 2026-12-13 for the **meysamaghili** (`work-shared`) login, including holding-dir mapping, private chat push, hourly timer, and GitHub Pages quota proof.
+
+Public page: https://alinikkhah2001.github.io/Cursor/  
+Public data folder written by this machine: `data/work-shared/ubuntu-work/`  
+Private chats: [`AliNikkhah2001/cursor-mesh-private`](https://github.com/AliNikkhah2001/cursor-mesh-private)
+
+### Prerequisites
+
+- Graphical desktop session (GNOME/Wayland or X11). Token decrypt uses the login keyring over D-Bus; a headless SSH shell without `DBUS_SESSION_BUS_ADDRESS` will fail.
+- Cursor signed in as the account you want to sample (folder label comes from the **access token**, matched via `match_email`).
+- `gh` authenticated to an account that can push both the public and private repos (`gh auth login` or a PAT with `repo` scope). Do not store the PAT inside this repo.
+- `zenity` for the two-button import prompt (`sudo apt install zenity`). Without it, pending imports are only logged / notified and wait for a later closed-Cursor run.
+
+### One-time install
 
 ```bash
-mkdir -p ~/src && cd ~/src
+mkdir -p ~/src ~/CursorMesh/holding
+cd ~/src
 git clone https://github.com/AliNikkhah2001/Cursor.git || (cd Cursor && git pull --ff-only)
-curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH="$HOME/.local/bin:$PATH"
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
 uv tool install --force -e ~/src/Cursor
-uv tool install --force git+https://github.com/Callum-Ward/cursaves.git
-gh auth status || gh auth login        # needs access to the private repo
+uv tool install --force git+https://github.com/Callum-Ward/cursaves.git   # optional legacy helper
+sudo apt install -y zenity libsecret-tools
+gh auth status || gh auth login
+gh auth setup-git
+cursor-mesh --version   # expect 0.2.x+
 ```
 
-Edit `~/.config/cursor-mesh/config.yaml` (keep the existing accounts):
+If `~/.cursor-mesh/private` already exists from an older empty/local-only init, **move it aside** (do not delete):
+
+```bash
+mv ~/.cursor-mesh/private ~/.cursor-mesh/private.bak-$(date +%Y%m%d_%H%M%S)
+```
+
+`cursor-mesh run` / `tick` will then clone `private_remote` into `~/.cursor-mesh/private`.
+
+Set a **repo-local** git identity on both checkouts so commits succeed (do not put tokens here):
+
+```bash
+git -C ~/src/Cursor config user.name "Your Name"
+git -C ~/src/Cursor config user.email "you@example.com"
+# After the private clone exists:
+git -C ~/.cursor-mesh/private config user.name "Your Name"
+git -C ~/.cursor-mesh/private config user.email "you@example.com"
+```
+
+### Config map (Ubuntu)
+
+`cursor-mesh init` once if `~/.config/cursor-mesh/config.yaml` is missing. **Never** `init --force` on a machine that already has emails/remotes filled in.
+
+Minimum Ubuntu values:
 
 ```yaml
+poll_interval_minutes: 60
+auto_import: true
+import_prompt_backoff_hours: 3
+import_prompt_timeout_seconds: 120
+import_quit_timeout_seconds: 60
+reopen_cursor: true
+
 private_remote: "https://github.com/AliNikkhah2001/cursor-mesh-private.git"
+public_pages_remote: "https://github.com/AliNikkhah2001/Cursor.git"
 public_dir: ~/src/Cursor
 private_dir: ~/.cursor-mesh/private
-holding_dir: ~/CursorMesh/holding          # where chats of projects missing here go
+holding_dir: ~/CursorMesh/holding
+
 machines:
-  ali-LOQ-16IRH8:                          # output of: hostname
+  ali-LOQ-16IRH8:                # exact output of: hostname
     id: ubuntu-work
     label: "Ubuntu work"
-project_paths:                             # optional: project key or name -> folder on THIS machine
-  "git:github.com/alinikkhah2001/imperium": /home/UBUNTU_USER/PATH/TO/IMPERIUM
-  "Intro": /home/UBUNTU_USER/PATH/TO/RIML/Intro
+  Ali-Nikkhah-10.local:          # keep Mac host so dashboards stay consistent
+    id: mac-personal
+    label: "Mac personal"
+
+accounts:
+  - id: work-shared
+    handle: meysamaghili
+    role: work
+    match_email: "meysamaghili533@gmail.com"   # fill from cursorAuth/cachedEmail
+  - id: personal-a
+    handle: alinkkh9
+    role: personal
+    match_email: "alinkkh9@gmail.com"
+  - id: personal-b
+    handle: alinikkhahiyan
+    role: personal
+    match_email: ""
+
+# Project name / key → folder on THIS machine.
+# Missing projects land under holding_dir/<name> when chats are imported.
+project_paths:
+  "Intro": /home/ali/CursorMesh/holding/Intro
+  "IMPERIUM": /home/ali/CursorMesh/holding/IMPERIUM
+  "Chatbot_production_v1": /home/ali/CursorMesh/holding/Chatbot_production_v1
+  "git:github.com/alinikkhah2001/imperium": /home/ali/CursorMesh/holding/IMPERIUM
+  "MSc_Fall_2026": /home/ali/Documents/university
+  "SPML_40816": /home/ali/Documents/university/courses/SPML_40816
+  "MLT_40718": /home/ali/Documents/university/courses/MLT_40718
+  "DGM-HW1": /home/ali/Documents/university/courses/DGM_25855
+  "DGM_25855": /home/ali/Documents/university/courses/DGM_25855
+  "MSc University Archive": /home/ali/Documents/AI_MSc
+  "Fall 2026": /home/ali/Documents/AI_MSc/semesters/MSc_Fall_2026
 ```
 
-Then:
+Holding dir purpose: Mac-only trees (Intro, IMPERIUM, Chatbot, …) are not cloned on Ubuntu. Imported chats for those keys are rewritten to `~/CursorMesh/holding/<project>` so nothing is dropped. Remap a key to a real clone later by editing `project_paths` and re-importing is not required for already-imported chats (path is fixed at import time).
+
+### First cycle and proof
 
 ```bash
-cursor-mesh doctor                 # must say: token vs cached email: match
-cursor-mesh tick                   # usage + export this box's chats + push
-cursor-mesh chats status           # what would come in from the Mac
-# quit Cursor completely, then:
-cursor-mesh chats import --apply   # backup first, add-only, refuses if Cursor runs
-cursor-mesh install-timer          # hourly: tick + import (prompts if Cursor is open; install zenity)
+export PATH="$HOME/.local/bin:$PATH"
+export DISPLAY="${DISPLAY:-:0}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/$(id -u)/bus}"
+
+cd ~/src/Cursor && git pull --rebase origin main
+cursor-mesh doctor                 # must print: token vs cached email: match
+cursor-mesh run                    # tick + private pull/push + import-when-safe
+cursor-mesh chats status           # lists Mac chats that would import
+cursor-mesh install-timer          # systemd --user hourly unit
+cursor-mesh scan                   # must be clean on data/
 ```
 
-If the private repo already holds `~/.cursor-mesh/private` from an older setup, move that folder aside first (do not delete it), then run `cursor-mesh tick` to clone the private repo there.
+Proof checklist used on this box:
+
+| Check | Expected |
+|-------|----------|
+| `cursor-mesh doctor` | `match`, account `meysamaghili`, endpoints HTTP 200 |
+| `data/work-shared/ubuntu-work/` | `usage.json`, `usage-history.jsonl`, `events.json`, `local-stats.json`, `chats.json`, `projects.json`, `status.json` |
+| Public push | commit message like `data: data/work-shared/ubuntu-work …` on `main` |
+| Pages workflow | `.github/workflows/pages.yml` run **success** after the data push |
+| Live metrics | https://alinikkhah2001.github.io/Cursor/metrics.json includes `meysamaghili` with a fresh `sampledAt` |
+| Quota | Prefer `percent` / `percentSource=api:current-period`. A premium `0` (or ~0.3%) is a real API reading for a new billing cycle — do not invent a number |
+| Private push | `cursor-mesh chats status` / run log says private repo pushed; `chats/work-shared/` on the private remote |
+| Timer | `systemctl --user list-timers cursor-mesh.timer` active; unit runs `cursor-mesh run` with `DISPLAY=:0` and user D-Bus |
+| Zenity | When Cursor is open and N chats are pending, a dialog offers **Close Cursor & Sync** / **Later** |
+
+Hourly timer:
+
+```bash
+systemctl --user list-timers cursor-mesh.timer
+journalctl --user -u cursor-mesh -n 50 --no-pager
+# optional one-shot:
+systemctl --user start cursor-mesh.service
+```
+
+Import Mac chats (only when you are ready to quit Cursor):
+
+```bash
+cursor-mesh chats status
+# quit Cursor completely, then:
+cursor-mesh chats import --apply
+```
+
+Or let `cursor-mesh run` / the timer prompt via zenity and quit Cursor for you (never force-killed).
+
+### Maintaining
+
+- Before a manual sample: `cd ~/src/Cursor && git pull --rebase origin main`.
+- After switching Cursor account: wait until the UI is usable, confirm `cursor-mesh doctor` shows `match` for that handle, then `cursor-mesh run`.
+- After pulling tool updates: `uv tool install --force -e ~/src/Cursor`.
+- Re-run `cursor-mesh install-timer` after unit template changes in `examples/`.
+- Watch Pages: `gh run list --repo AliNikkhah2001/Cursor --workflow=pages.yml --limit 5`.
+- Large chat blobs may warn on GitHub’s 50 MB soft limit; they still push. Prefer not to force-add huge agent state (`agentKv` blobs are intentionally not synced).
+
+### TODOs (Ubuntu)
+
+- [ ] Keep `project_paths` updated when you clone Intro / IMPERIUM / Chatbot onto this disk (point them out of `holding_dir`).
+- [ ] Fill `match_email` for `alinikkhahiyan` the first time that account is used here.
+- [ ] Import the pending Mac chats when you can quit Cursor (`cursor-mesh chats import --apply` or accept the zenity prompt).
+- [ ] If Settings → Usage disagrees with doctor spend fields, fill `~/.cursor-mesh/manual-usage.json` (see `examples/cursor-manual-usage.mdc`) and tick again.
+- [ ] On Wayland-only sessions, edit `~/.config/systemd/user/cursor-mesh.service` to set `WAYLAND_DISPLAY` if zenity cannot open.
+- [ ] Optionally `loginctl enable-linger $USER` if you want **export-only** ticks while logged out (prompts still need a desktop session).
+- [ ] Revoke any GitHub PAT pasted into chat after `gh auth login` / push is done.
+
+### NOT-TOs (Ubuntu)
+
+- Do **not** commit tokens, `state.vscdb`, chat titles, message bodies, or home-directory paths into the public repo.
+- Do **not** hand-edit `data/*/usage.json` to force a fake percent.
+- Do **not** commit `site/` or revive writing aggregate `docs/metrics.json` from the laptop — GitHub Actions builds the page from `data/**`.
+- Do **not** push another machine’s `data/<account>/<machine>/` folder from this checkout.
+- Do **not** run `cursor-mesh init --force` (wipes remotes and emails).
+- Do **not** delete an old `~/.cursor-mesh/private` — move it aside.
+- Do **not** import chats while Cursor is running (`import --apply` refuses; the timer will prompt instead).
+- Do **not** treat “0% with a timestamp” as a failed bar when `percentSource` is `api:current-period` and doctor endpoints are 200.
+- Do **not** store PATs in the repo, in `config.yaml`, or in committed shell history snippets.
