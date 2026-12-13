@@ -1,0 +1,220 @@
+{
+  "byDay": [
+    {
+      "chats": 4,
+      "day": "2026-12-11",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "agent",
+      "model": "composer-2.5",
+      "project": "Sharif MSC",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "day": "2026-12-11",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "agent",
+      "model": "default",
+      "project": null,
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "day": "2026-12-11",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "multitask",
+      "model": "default",
+      "project": "DGM_25855",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "day": "2026-12-11",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "agent",
+      "model": "default",
+      "project": "DGM_25855",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "day": "2026-12-11",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "agent",
+      "model": "default",
+      "project": "RIML",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "day": "2026-12-11",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "multitask",
+      "model": "default",
+      "project": "Sharif MSC",
+      "source": "local"
+    },
+    {
+      "chats": 27,
+      "day": "2026-12-11",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "agent",
+      "model": "default",
+      "project": "Sharif MSC",
+      "source": "local"
+    },
+    {
+      "chats": 2,
+      "day": "2026-12-11",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "agent",
+      "model": "default",
+      "project": "empty-window",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "day": "2026-12-11",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "multitask",
+      "model": "default",
+      "project": "empty-window",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "day": "2026-12-13",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "agent",
+      "model": "default",
+      "project": "Cursor",
+      "source": "local"
+    },
+    {
+      "chats": 3,
+      "day": "2026-12-13",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "agent",
+      "model": "default",
+      "project": "DGM_25855",
+      "source": "local"
+    },
+    {
+      "chats": 2,
+      "day": "2026-12-13",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "agent",
+      "model": "default",
+      "project": "Sharif MSC",
+      "source": "local"
+    },
+    {
+      "chats": 4,
+      "day": "2026-12-13",
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "mode": "agent",
+      "model": "default",
+      "project": "empty-window",
+      "source": "local"
+    }
+  ],
+  "byMode": [
+    {
+      "chats": 46,
+      "mode": "agent",
+      "source": "local"
+    },
+    {
+      "chats": 3,
+      "mode": "multitask",
+      "source": "local"
+    }
+  ],
+  "byModel": [
+    {
+      "chats": 45,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "model": "default",
+      "source": "local"
+    },
+    {
+      "chats": 4,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "model": "composer-2.5",
+      "source": "local"
+    }
+  ],
+  "byProject": [
+    {
+      "chats": 34,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "composer-2.5",
+        "default"
+      ],
+      "project": "Sharif MSC",
+      "source": "local"
+    },
+    {
+      "chats": 7,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "empty-window",
+      "source": "local"
+    },
+    {
+      "chats": 5,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "DGM_25855",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "Cursor",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "RIML",
+      "source": "local"
+    }
+  ],
+  "errors": [],
+  "sampledAt": "2026-12-13T10:11:07.147459+00:00",
+  "source": "local",
+  "totalChats": 49,
+  "version": 1
+}

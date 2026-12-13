@@ -1,0 +1,21 @@
+{
+  "accountId": "personal-b",
+  "attemptedAt": "2026-12-13T10:10:36.599104+00:00",
+  "chatSync": {
+    "changed": 43,
+    "error": "push failed: Everything up-to-date",
+    "exported": 43,
+    "exportedTotal": 43,
+    "pendingImport": 577,
+    "privateRemote": true,
+    "pull": "rebase failed: error: Please commit or stash them.",
+    "push": "push failed: Everything up-to-date",
+    "unchanged": 0
+  },
+  "error": null,
+  "machineId": "mac-personal",
+  "ok": true,
+  "stage": null,
+  "tokenEmailMatch": "match",
+  "version": 1
+}
