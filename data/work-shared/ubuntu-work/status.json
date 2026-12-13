@@ -1,16 +1,19 @@
 {
   "accountId": "work-shared",
-  "attemptedAt": "2026-12-13T03:51:14.533112+00:00",
+  "attemptedAt": "2026-12-13T04:23:51.397776+00:00",
   "chatSync": {
-    "changed": 234,
-    "error": "push failed: error: failed to push some refs to 'https://github.com/AliNikkhah2001/cursor-mesh-private.git'",
-    "exported": 234,
+    "changed": 0,
+    "deferredUntil": "2026-12-13T07:24:02.178378+00:00",
+    "error": null,
+    "exported": 0,
     "exportedTotal": 234,
-    "pendingImport": 0,
+    "importCheckedAt": "2026-12-13T04:24:08.645063+00:00",
+    "importState": "deferred",
+    "pendingImport": 343,
     "privateRemote": true,
-    "pull": "checked out origin/main",
-    "push": "push failed: error: failed to push some refs to 'https://github.com/AliNikkhah2001/cursor-mesh-private.git'",
-    "unchanged": 0
+    "pull": "up to date with origin/main",
+    "push": "pushed",
+    "unchanged": 234
   },
   "error": null,
   "machineId": "ubuntu-work",
