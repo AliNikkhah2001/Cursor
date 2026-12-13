@@ -2,6 +2,20 @@
   "errors": [],
   "projects": [
     {
+      "chats": 134,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "claude-opus-5-5",
+        "composer-2.5",
+        "composer-2.5-fast",
+        "default",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "Sharif MSC",
+      "source": "local"
+    },
+    {
       "chats": 112,
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
@@ -18,7 +32,7 @@
       "source": "local"
     },
     {
-      "chats": 93,
+      "chats": 111,
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
       "models": [
@@ -26,7 +40,8 @@
         "composer-2.5-fast",
         "default",
         "grok-4.7",
-        "grok-4.7-high"
+        "grok-4.7-high",
+        "nvidia/nemotron-3.5-super-vl:free"
       ],
       "project": "sharif_riml",
       "source": "local"
@@ -53,14 +68,17 @@
       "source": "local"
     },
     {
-      "chats": 42,
+      "chats": 72,
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
       "models": [
         "composer-2.5",
-        "default"
+        "composer-2.5-fast",
+        "default",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "openai/gpt-6-luna"
       ],
-      "project": "Sharif MSC",
+      "project": "neo_modelzoo",
       "source": "local"
     },
     {
@@ -72,6 +90,43 @@
         "default"
       ],
       "project": "IMPERIUM",
+      "source": "local"
+    },
+    {
+      "chats": 19,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "claude-fable-5-1",
+        "composer-2.5",
+        "default",
+        "grok-4.7",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "_no-project",
+      "source": "local"
+    },
+    {
+      "chats": 11,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default",
+        "openai/gpt-6-luna"
+      ],
+      "project": "claims-eda",
+      "source": "local"
+    },
+    {
+      "chats": 8,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default",
+        "grok-4.7",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "neo_report_pages-mlops-status",
       "source": "local"
     },
     {
@@ -89,12 +144,11 @@
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
       "models": [
-        "claude-fable-5-1",
+        "composer-2.5",
         "default",
-        "grok-4.7",
         "nvidia/nemotron-3.5-super-vl:free"
       ],
-      "project": "_no-project",
+      "project": "workflow-neo-mm-eval",
       "source": "local"
     },
     {
@@ -112,10 +166,9 @@
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
       "models": [
-        "composer-2.5-fast",
         "default"
       ],
-      "project": "neo_modelzoo",
+      "project": "AI_MSc",
       "source": "local"
     },
     {
@@ -136,7 +189,17 @@
       "models": [
         "default"
       ],
-      "project": "AI_MSc",
+      "project": "neo_modelzoo-wave10",
+      "source": "local"
+    },
+    {
+      "chats": 2,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "MLOPS",
       "source": "local"
     },
     {
@@ -206,13 +269,23 @@
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
       "models": [
+        "default"
+      ],
+      "project": "eda",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
         "nvidia/nemotron-3.5-super-vl:free"
       ],
       "project": "simulation",
       "source": "local"
     }
   ],
-  "sampledAt": "2026-12-13T10:25:43.739229+00:00",
+  "sampledAt": "2026-12-13T13:05:21.611750+00:00",
   "source": "local",
   "version": 1
 }
