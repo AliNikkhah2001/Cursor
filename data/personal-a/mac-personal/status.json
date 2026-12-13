@@ -1,13 +1,13 @@
 {
   "accountId": "personal-a",
-  "attemptedAt": "2026-12-13T21:01:24.384236+00:00",
+  "attemptedAt": "2026-12-13T22:23:15.854999+00:00",
   "chatSync": {
     "changed": 0,
     "deferredUntil": "2026-12-13T23:01:11.048558+00:00",
     "error": null,
     "exported": 0,
     "exportedTotal": 343,
-    "importCheckedAt": "2026-12-13T21:07:41.323147+00:00",
+    "importCheckedAt": "2026-12-13T22:23:58.405407+00:00",
     "importState": "deferred",
     "pendingImport": 277,
     "privateRemote": true,
@@ -19,6 +19,6 @@
   "machineId": "mac-personal",
   "ok": true,
   "stage": null,
-  "tokenEmailMatch": "token email missing",
+  "tokenEmailMatch": "match",
   "version": 1
 }

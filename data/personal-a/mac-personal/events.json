@@ -1,19 +1,9 @@
 {
   "byDay": null,
-  "errors": [
-    "auth/me: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
-    "usage-summary: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
-    "get-current-period-usage: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
-    "get-aggregated-usage-events (string dates): URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
-    "get-aggregated-usage-events: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
-    "GetAggregatedUsageEvents: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
-    "get-filtered-usage-events: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
-    "get-filtered-usage-events (numeric dates): URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>"
-  ],
+  "errors": [],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-13T21:06:56.346979+00:00",
+  "sampledAt": "2026-12-13T22:23:20.803294+00:00",
   "source": null,
   "truncated": false,
   "version": 1
