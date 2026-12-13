@@ -1,16 +1,16 @@
 {
   "accountId": "personal-b",
-  "attemptedAt": "2026-12-13T10:10:36.599104+00:00",
+  "attemptedAt": "2026-12-13T10:25:34.085760+00:00",
   "chatSync": {
-    "changed": 43,
-    "error": "push failed: Everything up-to-date",
-    "exported": 43,
-    "exportedTotal": 43,
-    "pendingImport": 577,
+    "changed": 0,
+    "error": null,
+    "exported": 0,
+    "exportedTotal": 397,
+    "pendingImport": 223,
     "privateRemote": true,
-    "pull": "rebase failed: error: Please commit or stash them.",
-    "push": "push failed: Everything up-to-date",
-    "unchanged": 0
+    "pull": "up to date with origin/main",
+    "push": "pushed",
+    "unchanged": 397
   },
   "error": null,
   "machineId": "mac-personal",
