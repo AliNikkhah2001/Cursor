@@ -2,39 +2,7 @@
   "errors": [],
   "projects": [
     {
-      "chats": 111,
-      "linesAdded": 0.0,
-      "linesRemoved": 0.0,
-      "models": [
-        "claude-sonnet-5-5",
-        "composer-2.5",
-        "default",
-        "grok-4.7",
-        "nvidia/nemotron-3.5-super-vl:free",
-        "openai/gpt-6-luna",
-        "openai/gpt-6.1-terra"
-      ],
-      "project": "Intro",
-      "source": "local"
-    },
-    {
-      "chats": 110,
-      "linesAdded": 0.0,
-      "linesRemoved": 0.0,
-      "models": [
-        "claude-sonnet-4-5",
-        "composer-2.5",
-        "composer-2.5-fast",
-        "default",
-        "grok-4.7",
-        "grok-4.7-high",
-        "nvidia/nemotron-3.5-super-vl:free"
-      ],
-      "project": "sharif_riml",
-      "source": "local"
-    },
-    {
-      "chats": 107,
+      "chats": 141,
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
       "models": [
@@ -51,7 +19,39 @@
       "source": "local"
     },
     {
-      "chats": 79,
+      "chats": 112,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "claude-sonnet-5-5",
+        "composer-2.5",
+        "default",
+        "grok-4.7",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "openai/gpt-6-luna",
+        "openai/gpt-6.1-terra"
+      ],
+      "project": "Intro",
+      "source": "local"
+    },
+    {
+      "chats": 112,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "claude-sonnet-4-5",
+        "composer-2.5",
+        "composer-2.5-fast",
+        "default",
+        "grok-4.7",
+        "grok-4.7-high",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "sharif_riml",
+      "source": "local"
+    },
+    {
+      "chats": 80,
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
       "models": [
@@ -127,6 +127,19 @@
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
       "models": [
+        "claude-fable-5-1",
+        "default",
+        "grok-4.7",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "_no-project",
+      "source": "local"
+    },
+    {
+      "chats": 8,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
         "composer-2.5",
         "default"
       ],
@@ -148,24 +161,21 @@
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
       "models": [
-        "claude-fable-5-1",
-        "default",
-        "grok-4.7",
-        "nvidia/nemotron-3.5-super-vl:free"
-      ],
-      "project": "_no-project",
-      "source": "local"
-    },
-    {
-      "chats": 6,
-      "linesAdded": 0.0,
-      "linesRemoved": 0.0,
-      "models": [
         "composer-2.5",
         "default",
         "nvidia/nemotron-3.5-super-vl:free"
       ],
       "project": "workflow-neo-mm-eval",
+      "source": "local"
+    },
+    {
+      "chats": 5,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "DGM_25855",
       "source": "local"
     },
     {
@@ -258,6 +268,16 @@
       "models": [
         "default"
       ],
+      "project": "Cursor",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
       "project": "French",
       "source": "local"
     },
@@ -269,6 +289,16 @@
         "default"
       ],
       "project": "MLT_40718",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "RIML",
       "source": "local"
     },
     {
@@ -292,7 +322,7 @@
       "source": "local"
     }
   ],
-  "sampledAt": "2026-12-13T09:24:26.841787+00:00",
+  "sampledAt": "2026-12-13T11:13:31.408114+00:00",
   "source": "local",
   "version": 1
 }
