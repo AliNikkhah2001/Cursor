@@ -1,11 +1,9 @@
 {
   "byDay": null,
-  "errors": [
-    "not collected in the legacy sample"
-  ],
+  "errors": [],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-12T13:58:39.640285+00:00",
+  "sampledAt": "2026-12-13T03:51:20.346469+00:00",
   "source": null,
   "truncated": false,
   "version": 1

@@ -1,10 +1,267 @@
 {
-  "aiCode": null,
-  "commits": null,
-  "errors": [
-    "local stats was not collected in the legacy sample"
+  "aiCode": [
+    {
+      "day": "2026-11-14",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "records": 4055,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-14",
+      "model": "default",
+      "records": 154,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-14",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 1579,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-14",
+      "model": "openai/gpt-6-luna",
+      "records": 63,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-15",
+      "model": "default",
+      "records": 5868,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-15",
+      "model": "openai/gpt-6-luna",
+      "records": 11,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-16",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "records": 5233,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-16",
+      "model": "default",
+      "records": 79,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-16",
+      "model": "openai/gpt-6-luna",
+      "records": 247,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-17",
+      "model": "openai/gpt-6-luna",
+      "records": 3127,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-18",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 1053,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-18",
+      "model": "openai/gpt-6-luna",
+      "records": 2189,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-21",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 1208,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-22",
+      "model": "default",
+      "records": 8002,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-22",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 2218,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-23",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 1600,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-24",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 3847,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-25",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 4037,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-29",
+      "model": "default",
+      "records": 8213,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-30",
+      "model": "composer-2.5-fast",
+      "records": 309,
+      "source": "local"
+    },
+    {
+      "day": "2026-11-30",
+      "model": "default",
+      "records": 18362,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-01",
+      "model": "composer-2.5",
+      "records": 1704,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-01",
+      "model": "default",
+      "records": 18723,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-02",
+      "model": "composer-2.5",
+      "records": 3285,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-02",
+      "model": "default",
+      "records": 19705,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-03",
+      "model": "composer-2.5",
+      "records": 295,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-03",
+      "model": "default",
+      "records": 6585,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-04",
+      "model": "default",
+      "records": 344,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-05",
+      "model": "default",
+      "records": 4460,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-06",
+      "model": "composer-2.5",
+      "records": 607,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-06",
+      "model": "default",
+      "records": 7604,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-06",
+      "model": "grok-4.7",
+      "records": 168,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-07",
+      "model": "default",
+      "records": 3779,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-08",
+      "model": "composer-2.5",
+      "records": 1684,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-08",
+      "model": "default",
+      "records": 365,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-09",
+      "model": "composer-2.5",
+      "records": 1313,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-09",
+      "model": "default",
+      "records": 1640,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-09",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 1979,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-10",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 1732,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-12",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 2,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-13",
+      "model": "default",
+      "records": 33,
+      "source": "local"
+    }
   ],
-  "sampledAt": "2026-12-12T13:58:39.640285+00:00",
-  "source": null,
+  "commits": [
+    {
+      "commits": 216,
+      "composerLinesAdded": 170342,
+      "composerLinesDeleted": 6111,
+      "day": "1970-01-01",
+      "linesAdded": 606154,
+      "linesDeleted": 70535,
+      "source": "local",
+      "tabLinesAdded": 0,
+      "tabLinesDeleted": 0
+    }
+  ],
+  "errors": [],
+  "sampledAt": "2026-12-13T03:51:20.346469+00:00",
+  "source": "local",
   "version": 1
 }
