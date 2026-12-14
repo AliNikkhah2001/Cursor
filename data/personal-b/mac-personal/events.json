@@ -1,9 +1,19 @@
 {
   "byDay": null,
-  "errors": [],
+  "errors": [
+    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::7ps4f-1797283133076-e6c3f420af25\"}} ",
+    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qgxsc-1797283133405-78af690c865d\"}} ",
+    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::drd8j-1797283133994-a36351cd14c2\"}} ",
+    "GetCurrentPeriodUsage: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
+    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qrspn-1797283135310-9b9b813fafa9\"}} ",
+    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::q998k-1797283134980-37b996f83771\"}} ",
+    "GetAggregatedUsageEvents: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
+    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::rnvsq-1797283166306-9a9e577a122a\"}} ",
+    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::cp6tb-1797283166895-7e437e1796fb\"}} "
+  ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-14T20:08:59.567004+00:00",
+  "sampledAt": "2026-12-14T21:19:26.831301+00:00",
   "source": null,
   "truncated": false,
   "version": 1
