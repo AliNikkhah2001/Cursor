@@ -2,14 +2,8 @@
   "aiCode": [
     {
       "day": "2026-11-15",
-      "model": "composer-2.5",
-      "records": 272,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-15",
       "model": "default",
-      "records": 826,
+      "records": 661,
       "source": "local"
     },
     {
@@ -261,7 +255,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-15T21:37:47.497108+00:00",
+  "sampledAt": "2026-12-15T23:00:50.649414+00:00",
   "source": "local",
   "version": 1
 }
