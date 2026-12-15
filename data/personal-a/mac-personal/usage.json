@@ -10,24 +10,24 @@
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-11T08:57:19.432000+00:00",
   "carriedForward": true,
-  "carriedFrom": "2026-12-14T21:46:00.504205+00:00",
+  "carriedFrom": "2026-12-15T07:08:14.509366+00:00",
   "cycleMeasuredAt": "2026-12-14T14:31:37.437169+00:00",
   "displayMessage": null,
   "endpoints": [
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::4vffg-1797318431105-5e0143eb6ef8\"}} ",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::phtg9-1797322608393-dfff8d542d6f\"}} ",
       "name": "auth/me",
       "shape": "object keys=error",
       "status": 403
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::xbkgj-1797318431455-d73deed5b17a\"}} ",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::9zs6r-1797322608858-ad34597db08f\"}} ",
       "name": "usage-summary",
       "shape": "object keys=error",
       "status": 403
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::ll2tl-1797318431815-3eff3690d4e7\"}} ",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::ghw4l-1797322609433-01dbc284a4f8\"}} ",
       "name": "get-current-period-usage",
       "shape": "object keys=error",
       "status": 403
@@ -39,7 +39,7 @@
       "status": 403
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::k5vvs-1797318462773-2788333fef53\"}} ",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::nfnrg-1797322640633-5f0132191af2\"}} ",
       "name": "get-aggregated-usage-events",
       "shape": "object keys=error",
       "status": 403
@@ -51,28 +51,28 @@
       "status": 403
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::s6k9r-1797318494185-84a4aecd0c9c\"}} ",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qbtsl-1797322672838-5d8c2d1a3e5c\"}} ",
       "name": "get-filtered-usage-events",
       "shape": "object keys=error",
       "status": 403
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::hnf22-1797318494531-dc6a317e4cbb\"}} ",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qsfrv-1797322673699-e401830e522f\"}} ",
       "name": "get-filtered-usage-events (numeric dates)",
       "shape": "object keys=error",
       "status": 403
     }
   ],
   "errors": [
-    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::4vffg-1797318431105-5e0143eb6ef8\"}} ",
-    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::xbkgj-1797318431455-d73deed5b17a\"}} ",
-    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::ll2tl-1797318431815-3eff3690d4e7\"}} ",
+    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::phtg9-1797322608393-dfff8d542d6f\"}} ",
+    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::9zs6r-1797322608858-ad34597db08f\"}} ",
+    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::ghw4l-1797322609433-01dbc284a4f8\"}} ",
     "GetCurrentPeriodUsage: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
-    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::hc5hc-1797318463139-8ce85d18617a\"}} ",
-    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::k5vvs-1797318462773-2788333fef53\"}} ",
+    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::fv4mn-1797322641196-62bae241cafd\"}} ",
+    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::nfnrg-1797322640633-5f0132191af2\"}} ",
     "GetAggregatedUsageEvents: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
-    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::s6k9r-1797318494185-84a4aecd0c9c\"}} ",
-    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::hnf22-1797318494531-dc6a317e4cbb\"}} "
+    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qbtsl-1797322672838-5d8c2d1a3e5c\"}} ",
+    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qsfrv-1797322673699-e401830e522f\"}} "
   ],
   "handle": "alinkkh9",
   "includedSpendCents": null,
@@ -92,7 +92,7 @@
   "percentMeasuredAt": "2026-12-14T14:31:37.437169+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2026-12-15T07:08:14.509366+00:00",
+  "sampledAt": "2026-12-15T08:17:53.645845+00:00",
   "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
