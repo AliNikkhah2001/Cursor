@@ -1,12 +1,6 @@
 {
   "aiCode": [
     {
-      "day": "2026-11-14",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "records": 33,
-      "source": "local"
-    },
-    {
       "day": "2026-11-15",
       "model": "composer-2.5",
       "records": 739,
@@ -15,7 +9,7 @@
     {
       "day": "2026-11-15",
       "model": "default",
-      "records": 9465,
+      "records": 7593,
       "source": "local"
     },
     {
@@ -261,7 +255,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-15T10:19:15.951479+00:00",
+  "sampledAt": "2026-12-15T12:27:08.627891+00:00",
   "source": "local",
   "version": 1
 }
