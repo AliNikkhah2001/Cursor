@@ -3,13 +3,13 @@
     {
       "day": "2026-11-15",
       "model": "composer-2.5",
-      "records": 739,
+      "records": 272,
       "source": "local"
     },
     {
       "day": "2026-11-15",
       "model": "default",
-      "records": 6780,
+      "records": 826,
       "source": "local"
     },
     {
@@ -207,13 +207,13 @@
     {
       "day": "2026-12-03",
       "model": "composer-2.5",
-      "records": 289,
+      "records": 288,
       "source": "local"
     },
     {
       "day": "2026-12-03",
       "model": "default",
-      "records": 10685,
+      "records": 10684,
       "source": "local"
     },
     {
@@ -239,6 +239,12 @@
       "model": "default",
       "records": 740,
       "source": "local"
+    },
+    {
+      "day": "2026-12-15",
+      "model": "default",
+      "records": 16,
+      "source": "local"
     }
   ],
   "commits": [
@@ -255,7 +261,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-15T14:34:02.052358+00:00",
+  "sampledAt": "2026-12-15T21:37:47.497108+00:00",
   "source": "local",
   "version": 1
 }
