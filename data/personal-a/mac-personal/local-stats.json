@@ -2,26 +2,8 @@
   "aiCode": [
     {
       "day": "2026-11-14",
-      "model": "deepseek/deepseek-v4.1-flash",
-      "records": 473,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-14",
       "model": "deepseek/deepseek-v4.1-flash-1017",
-      "records": 15233,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-14",
-      "model": "default",
-      "records": 1580,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-14",
-      "model": "nvidia/nemotron-3.5-super-vl:free",
-      "records": 3608,
+      "records": 33,
       "source": "local"
     },
     {
@@ -279,7 +261,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-14T14:31:37.437169+00:00",
+  "sampledAt": "2026-12-15T07:08:14.509366+00:00",
   "source": "local",
   "version": 1
 }

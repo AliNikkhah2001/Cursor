@@ -22,6 +22,20 @@
       "source": "local"
     },
     {
+      "chats": 130,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "claude-opus-5-5",
+        "composer-2.5",
+        "composer-2.5-fast",
+        "default",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "Sharif MSC",
+      "source": "local"
+    },
+    {
       "chats": 84,
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
@@ -40,6 +54,20 @@
         "x-ai/grok-4.7"
       ],
       "project": "Chatbot_production_v1",
+      "source": "local"
+    },
+    {
+      "chats": 72,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "composer-2.5",
+        "composer-2.5-fast",
+        "default",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "openai/gpt-6-luna"
+      ],
+      "project": "neo_modelzoo",
       "source": "local"
     },
     {
@@ -71,6 +99,41 @@
       "source": "local"
     },
     {
+      "chats": 21,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "composer-2.5",
+        "composer-2.5-fast",
+        "default",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "sharif_riml",
+      "source": "local"
+    },
+    {
+      "chats": 15,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "composer-2.5",
+        "default"
+      ],
+      "project": "_no-project",
+      "source": "local"
+    },
+    {
+      "chats": 11,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default",
+        "openai/gpt-6-luna"
+      ],
+      "project": "claims-eda",
+      "source": "local"
+    },
+    {
       "chats": 11,
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
@@ -79,6 +142,18 @@
         "openai/gpt-6-luna"
       ],
       "project": "simulation",
+      "source": "local"
+    },
+    {
+      "chats": 8,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default",
+        "grok-4.7",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "neo_report_pages-mlops-status",
       "source": "local"
     },
     {
@@ -92,6 +167,28 @@
         "nvidia/nemotron-3.5-super-vl:free"
       ],
       "project": "00309e0d210c482b00d250ad46f13a87",
+      "source": "local"
+    },
+    {
+      "chats": 6,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "composer-2.5",
+        "default",
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "project": "workflow-neo-mm-eval",
+      "source": "local"
+    },
+    {
+      "chats": 5,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "DGM_25855",
       "source": "local"
     },
     {
@@ -116,6 +213,16 @@
       "source": "local"
     },
     {
+      "chats": 3,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "neo_modelzoo-wave10",
+      "source": "local"
+    },
+    {
       "chats": 2,
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
@@ -123,6 +230,16 @@
         "default"
       ],
       "project": "1778861804740",
+      "source": "local"
+    },
+    {
+      "chats": 2,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "MLOPS",
       "source": "local"
     },
     {
@@ -192,6 +309,26 @@
       "linesAdded": 0.0,
       "linesRemoved": 0.0,
       "models": [
+        "default"
+      ],
+      "project": "AI_MSc",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "Cursor",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
         "grok-4.7"
       ],
       "project": "DGM-HW1",
@@ -226,9 +363,29 @@
       ],
       "project": "MLT_40718",
       "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "RIML",
+      "source": "local"
+    },
+    {
+      "chats": 1,
+      "linesAdded": 0.0,
+      "linesRemoved": 0.0,
+      "models": [
+        "default"
+      ],
+      "project": "eda",
+      "source": "local"
     }
   ],
-  "sampledAt": "2026-12-14T14:31:37.437169+00:00",
+  "sampledAt": "2026-12-15T07:08:14.509366+00:00",
   "source": "local",
   "version": 1
 }
