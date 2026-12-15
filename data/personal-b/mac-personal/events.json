@@ -1,16 +1,19 @@
 {
   "byDay": null,
   "errors": [
-    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::pgtlp-1797288557525-dd74c30f9392\"}} ",
-    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::8f7fh-1797288557942-5541e495fe37\"}} ",
-    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::2jfgw-1797288558278-bc64fc204849\"}} ",
+    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::w5rfs-1797312632323-18fd4ba16e0d\"}} ",
+    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::djcmw-1797312632655-ef00fc5619b5\"}} ",
+    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::l597v-1797312632985-a30d7601857c\"}} ",
     "GetCurrentPeriodUsage: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
-    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::mtmhg-1797288589581-f00313ce3030\"}} ",
-    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::2jmjs-1797288589243-8dda2429d52f\"}} "
+    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::hc5hc-1797312664372-bb088401bb1a\"}} ",
+    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::tvtk8-1797312664041-9977b93f9b18\"}} ",
+    "GetAggregatedUsageEvents: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
+    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::4bmc6-1797313634981-e0aadebaf318\"}} ",
+    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::59jlx-1797313635304-ce7d445ac563\"}} "
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-14T22:50:23.818498+00:00",
+  "sampledAt": "2026-12-15T05:47:15.239957+00:00",
   "source": null,
   "truncated": false,
   "version": 1
