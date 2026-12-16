@@ -58,9 +58,11 @@ TIMER = """[Unit]
 Description=Run cursor-mesh hourly
 
 [Timer]
-OnBootSec=3min
-OnUnitActiveSec=1h
+# Calendar schedule survives reboot; OnUnitActiveSec alone can stick at
+# SubState=elapsed with no NEXT if the boot trigger was missed.
+OnCalendar=hourly
 Persistent=true
+RandomizedDelaySec=90
 
 [Install]
 WantedBy=timers.target

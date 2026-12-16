@@ -15,7 +15,7 @@ def test_plist_runs_the_full_cycle_hourly_in_the_gui_session():
 def test_systemd_units():
     svc = scheduler.render_service()
     assert "ExecStart=%h/.local/bin/cursor-mesh run" in svc and "DISPLAY" in svc
-    assert "OnUnitActiveSec=1h" in scheduler.TIMER and "WantedBy=timers.target" in scheduler.TIMER
+    assert "OnCalendar=hourly" in scheduler.TIMER and "WantedBy=timers.target" in scheduler.TIMER
 
 
 def test_linux_install_writes_units_without_loading(tmp_path):
