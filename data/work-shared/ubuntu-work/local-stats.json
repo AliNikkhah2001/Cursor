@@ -207,13 +207,13 @@
     {
       "day": "2026-12-16",
       "model": "default",
-      "records": 534,
+      "records": 536,
       "source": "local"
     },
     {
       "day": "2026-12-16",
       "model": "unknown",
-      "records": 130,
+      "records": 187,
       "source": "local"
     }
   ],
@@ -231,7 +231,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-16T14:30:19.634855+00:00",
+  "sampledAt": "2026-12-16T15:30:50.443839+00:00",
   "source": "local",
   "version": 1
 }
