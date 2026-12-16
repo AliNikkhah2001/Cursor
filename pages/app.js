@@ -111,10 +111,15 @@
     return `${esc(v)} ${esc(unit || "")}${tag(src)}`;
   }
 
-  function ring(pct, label, whoName) {
+  function ring(pct, label, whoName, opts) {
+    const o = opts || {};
     const p = clampPct(pct);
-    const cls = tone(p) || (whoName != null ? "st-c" + hue(whoName) : "");
-    const text = p > 0 && p < 1 ? p.toFixed(2) : p.toFixed(0);
+    let cls = "";
+    if (o.toneClass) cls = o.toneClass;
+    else if (o.useUsageTone) cls = tone(p);
+    else if (whoName != null) cls = "st-c" + hue(whoName);
+    const text = o.text != null ? o.text : (p > 0 && p < 1 ? p.toFixed(2) : p.toFixed(0));
+    const unit = o.unit == null ? "%" : o.unit;
     return `<div class="ring-card">
       <svg viewBox="0 0 36 36" aria-hidden="true">
         <circle class="ring-bg" cx="18" cy="18" r="15.5"></circle>
@@ -122,9 +127,72 @@
           stroke-dasharray="${p} ${100 - p}" pathLength="100"
           transform="rotate(-90 18 18)"></circle>
       </svg>
-      <div class="ring-pct">${text}%</div>
+      <div class="ring-pct">${esc(text)}${esc(unit)}</div>
       <div class="ring-label">${esc(label)}</div>
     </div>`;
+  }
+
+  function fmtDuration(seconds) {
+    if (!hasNum(seconds) || seconds < 0) return "no data";
+    const total = Math.round(seconds);
+    const days = Math.floor(total / 86400);
+    const hours = Math.floor((total % 86400) / 3600);
+    const mins = Math.floor((total % 3600) / 60);
+    if (days > 0) return days + "d " + hours + "h";
+    if (hours > 0) return hours + "h " + mins + "m";
+    return mins + "m";
+  }
+
+  function paceTone(delta) {
+    if (!hasNum(delta)) return "";
+    if (delta >= 15) return "bad";
+    if (delta >= 5) return "warn";
+    return "ok";
+  }
+
+  /* Live renewal math from cycle dates so the page stays current between hourly builds. */
+  function renewalFor(account, nowMs) {
+    if (!hasNum(account.percent) || !account.billingCycleStart || !account.billingCycleEnd) return null;
+    const start = Date.parse(account.billingCycleStart);
+    const end = Date.parse(account.billingCycleEnd);
+    if (Number.isNaN(start) || Number.isNaN(end) || end <= start) return null;
+    const duration = end - start;
+    const remMs = Math.max(0, Math.min(duration, end - nowMs));
+    const passedMs = Math.max(0, Math.min(duration, nowMs - start));
+    const used = Math.max(0, account.percent);
+    const timePassed = 100 * passedMs / duration;
+    const timeRemaining = 100 * remMs / duration;
+    return {
+      handle: account.handle || account.accountId,
+      accountId: account.accountId,
+      usedPercent: used,
+      remainingQuotaPercent: Math.max(0, 100 - used),
+      timePassedPercent: timePassed,
+      timeRemainingPercent: timeRemaining,
+      paceDeltaPercent: used - timePassed,
+      secondsRemaining: remMs / 1000,
+      cycleSeconds: duration / 1000,
+    };
+  }
+
+  function aggregateRenewals(rows) {
+    if (!rows.length) return null;
+    const n = rows.length;
+    const used = rows.reduce((s, r) => s + r.usedPercent, 0);
+    const remQ = rows.reduce((s, r) => s + r.remainingQuotaPercent, 0);
+    const tPass = rows.reduce((s, r) => s + r.timePassedPercent, 0);
+    const tRem = rows.reduce((s, r) => s + r.timeRemainingPercent, 0);
+    const secs = rows.reduce((s, r) => s + r.secondsRemaining, 0);
+    return {
+      accountsWithCycle: n,
+      combinedCapacityPercentPoints: 100 * n,
+      combinedUsedPercentPoints: used,
+      combinedRemainingQuotaPercentPoints: remQ,
+      combinedTimePassedPercentPoints: tPass,
+      combinedTimeRemainingPercentPoints: tRem,
+      combinedPaceDeltaPercentPoints: used - tPass,
+      combinedSecondsRemaining: secs,
+    };
   }
 
   function ago(iso) {
@@ -151,12 +219,18 @@
     html.push(`<div class="row">pages built ${stamp(m.generatedAt)}</div>`);
     html.push(`<div class="dim">A number is shown only when a source measured it. Missing measurements stay "no data". A shown 0 was reported by that source. Each number is tagged api, local, or manual.</div></div>`);
 
+    const nowMs = Date.now();
+    const renewals = accounts.map((a) => renewalFor(a, nowMs)).filter(Boolean);
+    const renewalAgg = aggregateRenewals(renewals);
+    const renewalById = {};
+    renewals.forEach((r) => { renewalById[r.accountId] = r; });
+
     html.push(`<div class="panel pa-usage"><h2>// usage</h2><div class="rings">`);
     let rings = 0;
     accounts.forEach((a) => {
       if (!hasNum(a.percent)) return;
       rings += 1;
-      html.push(ring(a.percent, (a.handle || a.accountId) + " " + kindOf(a.percentSource), a.handle || a.accountId));
+      html.push(ring(a.percent, (a.handle || a.accountId) + " used", a.handle || a.accountId, { useUsageTone: true }));
     });
     if (!rings) html.push(`<div class="dim">no measured percents yet</div>`);
     html.push(`</div>`);
@@ -171,6 +245,64 @@
       html.push(`<div class="dim">    measured ${stamp(a.percentMeasuredAt || a.lastUpdated)}</div>`);
     });
     if (!accounts.length) html.push(`<div class="dim">no account folders in data/ yet</div>`);
+    html.push(`</div>`);
+
+    html.push(`<div class="panel pa-renewal"><h2>// renewal · time left in cycle</h2>`);
+    html.push(`<div class="dim">Ring fill is the share of this week's billing window still remaining until quota renews. Full = just reset. Empty = about to renew.</div>`);
+    html.push(`<div class="rings">`);
+    if (!renewals.length) html.push(`<div class="dim">no billing cycle yet</div>`);
+    renewals.forEach((r) => {
+      html.push(ring(r.timeRemainingPercent, r.handle + " left", r.handle, {
+        text: r.timeRemainingPercent > 0 && r.timeRemainingPercent < 1 ? r.timeRemainingPercent.toFixed(2) : r.timeRemainingPercent.toFixed(0),
+      }));
+    });
+    if (renewalAgg) {
+      const avgRem = renewalAgg.combinedTimeRemainingPercentPoints / renewalAgg.accountsWithCycle;
+      html.push(ring(avgRem, "combined left", null, {
+        text: avgRem.toFixed(0),
+        toneClass: "",
+      }));
+    }
+    html.push(`</div>`);
+    renewals.forEach((r) => {
+      html.push(`<div class="row">${who(r.handle)} ${showPct(r.timeRemainingPercent, "api", r.handle)} <span class="dim">of cycle left · ${esc(fmtDuration(r.secondsRemaining))} until renew</span></div>`);
+    });
+    if (renewalAgg) {
+      html.push(`<div class="row dim">sum remaining time ${esc(fmtDuration(renewalAgg.combinedSecondsRemaining))} across ${esc(renewalAgg.accountsWithCycle)} account(s)</div>`);
+    }
+    html.push(`</div>`);
+
+    html.push(`<div class="panel pa-pace-delta"><h2>// pace · used vs time passed</h2>`);
+    html.push(`<div class="dim">Pace delta = usage% − time-passed%. Positive means burning faster than the calendar; negative means headroom. Capacity is 100% per account (300% for three).</div>`);
+    html.push(`<div class="rings">`);
+    if (!renewals.length) html.push(`<div class="dim">no pace yet</div>`);
+    renewals.forEach((r) => {
+      const mag = Math.min(100, Math.abs(r.paceDeltaPercent));
+      const sign = r.paceDeltaPercent > 0 ? "+" : r.paceDeltaPercent < 0 ? "" : "";
+      html.push(ring(mag, r.handle + " Δ", r.handle, {
+        text: sign + (Math.abs(r.paceDeltaPercent) < 1 && r.paceDeltaPercent !== 0 ? r.paceDeltaPercent.toFixed(1) : r.paceDeltaPercent.toFixed(0)),
+        toneClass: "st-" + paceTone(r.paceDeltaPercent),
+      }));
+    });
+    if (renewalAgg) {
+      const d = renewalAgg.combinedPaceDeltaPercentPoints;
+      const mag = Math.min(100, Math.abs(d) / Math.max(renewalAgg.accountsWithCycle, 1));
+      html.push(ring(mag, "combined Δ", null, {
+        text: (d > 0 ? "+" : "") + d.toFixed(0),
+        unit: "pp",
+        toneClass: "st-" + paceTone(d / Math.max(renewalAgg.accountsWithCycle, 1)),
+      }));
+    }
+    html.push(`</div>`);
+    renewals.forEach((r) => {
+      const sign = r.paceDeltaPercent > 0 ? "+" : "";
+      html.push(`<div class="row">${who(r.handle)} <span class="${paceTone(r.paceDeltaPercent)}">${sign}${r.paceDeltaPercent.toFixed(1)}pp</span> <span class="dim">used ${r.usedPercent.toFixed(1)}% · time passed ${r.timePassedPercent.toFixed(1)}% · quota left ${r.remainingQuotaPercent.toFixed(1)}%</span></div>`);
+    });
+    if (renewalAgg) {
+      const a = renewalAgg;
+      const sign = a.combinedPaceDeltaPercentPoints > 0 ? "+" : "";
+      html.push(`<div class="row dim">combined used ${a.combinedUsedPercentPoints.toFixed(1)} / ${a.combinedCapacityPercentPoints.toFixed(0)} pp · remaining quota ${a.combinedRemainingQuotaPercentPoints.toFixed(1)} pp · time passed ${a.combinedTimePassedPercentPoints.toFixed(1)} pp · Δ ${sign}${a.combinedPaceDeltaPercentPoints.toFixed(1)} pp</div>`);
+    }
     html.push(`</div>`);
 
     html.push(`<div class="panel pa-spend"><h2>// spend</h2>`);
@@ -266,13 +398,26 @@
     });
     html.push(`</div>`);
 
-    if (m.pace && hasNum(m.pace.combinedUsedPercentPoints)) {
-      const p = m.pace;
-      html.push(`<div class="panel pa-pace"><h2>// pace</h2>`);
-      html.push(`<div class="row">${showPct(p.combinedUsedPercentPoints, p.source)} <span class="dim">of ${esc(p.combinedCapacityPercentPoints)} percent-points across ${esc(p.accountsWithPercent)} measured account(s)</span></div>`);
-      html.push(`<div class="dim">cycle end ${p.cycleEnd ? esc(p.cycleEnd) : "no data"}</div></div>`);
+    if (renewalAgg || (m.pace && hasNum(m.pace.combinedUsedPercentPoints))) {
+      const p = m.pace || {};
+      const remQ = renewalAgg ? renewalAgg.combinedRemainingQuotaPercentPoints : p.combinedRemainingQuotaPercentPoints;
+      const remT = renewalAgg ? renewalAgg.combinedSecondsRemaining : p.combinedSecondsRemaining;
+      const cap = renewalAgg ? renewalAgg.combinedCapacityPercentPoints : p.combinedCapacityPercentPoints;
+      const used = renewalAgg ? renewalAgg.combinedUsedPercentPoints : p.combinedUsedPercentPoints;
+      const n = renewalAgg ? renewalAgg.accountsWithCycle : p.accountsWithPercent;
+      html.push(`<div class="panel pa-pace"><h2>// combined pool</h2>`);
+      if (hasNum(used) && hasNum(cap)) {
+        html.push(`<div class="row">${showPct(used / Math.max(n || 1, 1), p.source || "api")} <span class="dim">mean used · ${esc(used.toFixed(1))} / ${esc(cap)} percent-points across ${esc(n)} account(s)</span></div>`);
+      }
+      if (hasNum(remQ) && hasNum(cap)) {
+        html.push(`<div class="row">${showPct(remQ / Math.max(n || 1, 1), "api")} <span class="dim">mean quota left · ${esc(remQ.toFixed(1))} pp remaining</span></div>`);
+      }
+      if (hasNum(remT)) {
+        html.push(`<div class="row dim">sum of time until each renewal: ${esc(fmtDuration(remT))}</div>`);
+      }
+      html.push(`<div class="dim">nearest cycle end ${p.cycleEnd ? esc(p.cycleEnd) : (renewals[0] ? "see renewal panel" : "no data")}</div></div>`);
     } else {
-      html.push(`<div class="panel pa-pace"><h2>// pace</h2>${nodata()}</div>`);
+      html.push(`<div class="panel pa-pace"><h2>// combined pool</h2>${nodata()}</div>`);
     }
 
     const ranked = CATALOG.slice().sort((a, b) => b.score - a.score);

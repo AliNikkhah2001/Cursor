@@ -139,6 +139,8 @@ html, body {
 .pa-sync-status { --pa: var(--a-sync); }
 .pa-models-spend, .pa-models-local-ai-code { --pa: var(--a-models); }
 .pa-days { --pa: var(--a-days); }
+.pa-renewal { --pa: var(--a-pace); }
+.pa-pace-delta { --pa: var(--a-usage); }
 .pa-pace { --pa: var(--a-pace); }
 .pa-cost-performance { --pa: var(--a-catalog); }
 .pa-optimum-list { --pa: var(--a-optimum); }
@@ -196,8 +198,9 @@ footer.meta {
 .ring-card svg { width: 88px; height: 88px; }
 .ring-bg { fill: none; stroke: var(--ring-bg); stroke-width: 3; }
 .ring-fg { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: butt; }
-.ring-fg.warn { stroke: var(--warn); }
-.ring-fg.bad { stroke: var(--bad); }
+.ring-fg.ok, .ring-fg.st-ok { stroke: var(--ok); }
+.ring-fg.warn, .ring-fg.st-warn { stroke: var(--warn); }
+.ring-fg.bad, .ring-fg.st-bad { stroke: var(--bad); }
 .ring-label { font-size: .72rem; color: var(--dim); margin-top: .15rem; }
 .ring-pct { font-size: .78rem; color: var(--fg); }
 

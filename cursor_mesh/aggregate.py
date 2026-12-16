@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from .events import sum_charged
+from .renewal import build_renewal_pace
 from .secretscan import assert_clean
 from .store import SAFE_SEGMENT, read_json
 
@@ -360,6 +361,40 @@ def build_metrics(data_dir: Path) -> dict[str, Any]:
             "combinedCapacityPercentPoints": capacity,
             "cycleEnd": min(ends) if ends else None,
             "source": "api",
+        }
+    renewal = build_renewal_pace(accounts)
+    if renewal is not None and pace is not None:
+        pace = {
+            **pace,
+            "accountsWithCycle": renewal["accountsWithCycle"],
+            "combinedRemainingQuotaPercentPoints": renewal["combinedRemainingQuotaPercentPoints"],
+            "combinedTimePassedPercentPoints": renewal["combinedTimePassedPercentPoints"],
+            "combinedTimeRemainingPercentPoints": renewal["combinedTimeRemainingPercentPoints"],
+            "combinedPaceDeltaPercentPoints": renewal["combinedPaceDeltaPercentPoints"],
+            "combinedSecondsRemaining": renewal["combinedSecondsRemaining"],
+            "accounts": renewal["accounts"],
+            "computedAt": renewal["computedAt"],
+        }
+    elif renewal is not None:
+        pace = {
+            "accountsWithPercent": renewal["accountsWithCycle"],
+            "combinedUsedPercentPoints": renewal["combinedUsedPercentPoints"],
+            "combinedCapacityPercentPoints": renewal["combinedCapacityPercentPoints"],
+            "cycleEnd": min(
+                (r["billingCycleEnd"] for r in renewal["accounts"]),
+                default=None,
+            ),
+            "source": "api",
+            **{k: renewal[k] for k in (
+                "accountsWithCycle",
+                "combinedRemainingQuotaPercentPoints",
+                "combinedTimePassedPercentPoints",
+                "combinedTimeRemainingPercentPoints",
+                "combinedPaceDeltaPercentPoints",
+                "combinedSecondsRemaining",
+                "accounts",
+                "computedAt",
+            )},
         }
 
     generated = datetime.now(timezone.utc).isoformat()
