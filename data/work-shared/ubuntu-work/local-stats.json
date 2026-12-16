@@ -1,21 +1,9 @@
 {
   "aiCode": [
     {
-      "day": "2026-11-15",
-      "model": "default",
-      "records": 4801,
-      "source": "local"
-    },
-    {
       "day": "2026-11-16",
       "model": "deepseek/deepseek-v4.1-flash-1017",
-      "records": 5233,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-16",
-      "model": "default",
-      "records": 79,
+      "records": 2295,
       "source": "local"
     },
     {
@@ -227,6 +215,12 @@
       "model": "default",
       "records": 1536,
       "source": "local"
+    },
+    {
+      "day": "2026-12-16",
+      "model": "default",
+      "records": 520,
+      "source": "local"
     }
   ],
   "commits": [
@@ -243,7 +237,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-15T13:49:32.770385+00:00",
+  "sampledAt": "2026-12-16T13:17:41.486047+00:00",
   "source": "local",
   "version": 1
 }
