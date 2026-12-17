@@ -213,7 +213,7 @@
     {
       "day": "2026-12-17",
       "model": "default",
-      "records": 2428,
+      "records": 2847,
       "source": "local"
     }
   ],
@@ -231,7 +231,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-17T16:30:46.818501+00:00",
+  "sampledAt": "2026-12-17T17:30:20.997193+00:00",
   "source": "local",
   "version": 1
 }
