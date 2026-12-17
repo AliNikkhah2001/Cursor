@@ -3,13 +3,13 @@
   "accountLabelSource": "token",
   "apiPercent": null,
   "apiPercentSource": null,
-  "autoPercent": 79.60996749729144,
-  "autoPercentMeasuredAt": "2026-12-17T15:01:57.359897+00:00",
+  "autoPercent": 79.93499458288191,
+  "autoPercentMeasuredAt": "2026-12-17T16:29:26.702283+00:00",
   "autoPercentSource": "api:current-period",
   "billingCycleEnd": "2026-12-18T08:57:19.432000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-11T08:57:19.432000+00:00",
-  "cycleMeasuredAt": "2026-12-17T15:01:57.359897+00:00",
+  "cycleMeasuredAt": "2026-12-17T16:29:26.702283+00:00",
   "displayMessage": "You've used 80% of your included usage",
   "endpoints": [
     {
@@ -37,10 +37,10 @@
       "status": 200
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error timed out>",
       "name": "get-aggregated-usage-events",
-      "shape": "object keys=startDate",
-      "status": 200
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
       "error": null,
@@ -61,26 +61,28 @@
       "status": 200
     }
   ],
-  "errors": [],
+  "errors": [
+    "get-aggregated-usage-events: URLError: <urlopen error timed out>"
+  ],
   "handle": "alinkkh9",
   "includedSpendCents": null,
   "includedSpendSource": null,
   "isUnlimited": false,
   "limitCents": 4615.0,
-  "limitMeasuredAt": "2026-12-17T15:01:57.359897+00:00",
+  "limitMeasuredAt": "2026-12-17T16:29:26.702283+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "mac-personal",
   "machineLabel": "Mac personal",
-  "membershipMeasuredAt": "2026-12-17T15:01:57.359897+00:00",
+  "membershipMeasuredAt": "2026-12-17T16:29:26.702283+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
-  "percent": 79.60996749729144,
-  "percentMeasuredAt": "2026-12-17T15:01:57.359897+00:00",
+  "percent": 79.93499458288191,
+  "percentMeasuredAt": "2026-12-17T16:29:26.702283+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2026-12-17T15:01:57.359897+00:00",
+  "sampledAt": "2026-12-17T16:29:26.702283+00:00",
   "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,
