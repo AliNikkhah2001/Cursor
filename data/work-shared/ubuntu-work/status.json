@@ -1,12 +1,12 @@
 {
   "accountId": "work-shared",
-  "attemptedAt": "2026-12-17T11:14:44.285364+00:00",
+  "attemptedAt": "2026-12-17T11:31:14.383630+00:00",
   "chatSync": {
     "changed": 0,
     "error": null,
     "exported": 0,
     "exportedTotal": 620,
-    "importCheckedAt": "2026-12-17T11:15:15.566928+00:00",
+    "importCheckedAt": "2026-12-17T11:31:53.625169+00:00",
     "importState": "up_to_date",
     "pendingImport": 0,
     "privateRemote": true,
