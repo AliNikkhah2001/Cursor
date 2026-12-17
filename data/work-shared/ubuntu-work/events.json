@@ -1,17 +1,19 @@
 {
   "byDay": null,
   "errors": [
-    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::vdjhp-1797456677891-ce7a5b334da6\"}} ",
-    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::jvs2r-1797456678303-1b9fe1a36bf5\"}} ",
-    "GetCurrentPeriodUsage: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
-    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::l5q5r-1797456709853-1e46baa20b26\"}} ",
-    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::vfnwc-1797456709536-4205cbb900df\"}} ",
-    "GetAggregatedUsageEvents: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
-    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::wvgnm-1797456742509-4a9be3f16848\"}} "
+    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::cc2xt-1797506103999-44359469fd2e\"}} ",
+    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::zs2q2-1797506104476-c96807b743a1\"}} ",
+    "GetCurrentPeriodUsage: HTTP 403: Cursor is not supported in your region.",
+    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::fpwr9-1797506105816-06e0e584ee50\"}} ",
+    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::rhsxg-1797506105401-2e6e72e0adfc\"}} ",
+    "GetAggregatedUsageEvents: HTTP 403: Cursor is not supported in your region.",
+    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::v2mqx-1797506106524-12f3293166e2\"}} ",
+    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::ws5h9-1797506106937-2d60de6e940e\"}} "
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-16T21:32:22.569633+00:00",
+  "sampledAt": "2026-12-17T11:15:07.456961+00:00",
   "source": null,
   "truncated": false,
   "version": 1
