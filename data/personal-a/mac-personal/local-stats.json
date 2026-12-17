@@ -3,7 +3,7 @@
     {
       "day": "2026-11-17",
       "model": "deepseek/deepseek-v4.1-flash",
-      "records": 3675,
+      "records": 1849,
       "source": "local"
     },
     {
@@ -243,7 +243,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-17T08:11:00.985917+00:00",
+  "sampledAt": "2026-12-17T13:00:21.821707+00:00",
   "source": "local",
   "version": 1
 }
