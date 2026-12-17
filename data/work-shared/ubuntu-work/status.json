@@ -1,6 +1,6 @@
 {
   "accountId": "work-shared",
-  "attemptedAt": "2026-12-17T19:30:31.718682+00:00",
+  "attemptedAt": "2026-12-17T20:30:26.086467+00:00",
   "chatSync": {
     "changed": 0,
     "error": "push failed: fatal: unable to access 'https://github.com/AliNikkhah2001/cursor-mesh-private.git/': Could not resolve host: github.com",
