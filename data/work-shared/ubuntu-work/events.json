@@ -1,19 +1,19 @@
 {
   "byDay": null,
   "errors": [
-    "auth/me: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "usage-summary: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-current-period-usage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-aggregated-usage-events (string dates): URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-aggregated-usage-events: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "GetAggregatedUsageEvents: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-filtered-usage-events: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
+    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "usage-summary: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-current-period-usage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-aggregated-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-filtered-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-17T18:31:04.146252+00:00",
+  "sampledAt": "2026-12-17T19:30:31.786918+00:00",
   "source": null,
   "truncated": false,
   "version": 1
