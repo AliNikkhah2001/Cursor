@@ -1,11 +1,13 @@
 {
   "byDay": null,
   "errors": [
-    "get-aggregated-usage-events: URLError: <urlopen error timed out>"
+    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::ms2md-1797540886886-4aebb9d699b4\"}} ",
+    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::bnlpg-1797540888451-e6590613b459\"}} ",
+    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::2v9sj-1797540889541-c42f069c6aaa\"}} "
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-17T16:29:26.702283+00:00",
+  "sampledAt": "2026-12-17T20:55:24.793076+00:00",
   "source": null,
   "truncated": false,
   "version": 1
