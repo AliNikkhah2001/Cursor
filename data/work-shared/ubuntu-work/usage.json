@@ -1,6 +1,6 @@
 {
   "accountId": "work-shared",
-  "accountLabelSource": "token",
+  "accountLabelSource": "cached",
   "apiPercent": null,
   "apiPercentSource": null,
   "autoPercent": 88.40736728060672,
@@ -10,64 +10,69 @@
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-12T18:31:28.016000+00:00",
   "carriedForward": true,
-  "carriedFrom": "2026-12-18T08:31:29.312813+00:00",
+  "carriedFrom": "2026-12-18T09:31:09.327105+00:00",
   "cycleMeasuredAt": "2026-12-18T09:31:09.327105+00:00",
-  "displayMessage": "You've used 88% of your included usage",
+  "displayMessage": null,
   "endpoints": [
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "auth/me",
-      "shape": "object keys=automation_client,created_at,email,email_verified,id,name,picture,sub,updated_at",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "status": null
     },
     {
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "usage-summary",
-      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "get-current-period-usage",
-      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "status": null
     },
     {
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "GetCurrentPeriodUsage",
-      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "status": null
     },
     {
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "get-aggregated-usage-events",
-      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "GetAggregatedUsageEvents",
-      "shape": "object keys=startDate",
-      "status": 200
-    },
-    {
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-      "name": "get-filtered-usage-events",
-      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "name": "get-filtered-usage-events",
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "status": null
+    },
+    {
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "get-filtered-usage-events (numeric dates)",
-      "shape": "object keys=",
-      "status": 200
+      "shape": "null",
+      "status": null
     }
   ],
   "errors": [
-    "usage-summary: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-aggregated-usage-events: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-filtered-usage-events: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
+    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "usage-summary: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-current-period-usage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-aggregated-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-filtered-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
   ],
   "handle": "meysamaghili",
   "includedSpendCents": null,
@@ -87,8 +92,8 @@
   "percentMeasuredAt": "2026-12-18T09:31:09.327105+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-18T09:31:09.327105+00:00",
-  "tokenEmailMatch": "match",
+  "sampledAt": "2026-12-18T10:30:38.362454+00:00",
+  "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
   "version": 2

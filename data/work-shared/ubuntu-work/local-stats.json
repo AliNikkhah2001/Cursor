@@ -9,7 +9,7 @@
     {
       "day": "2026-11-18",
       "model": "openai/gpt-6-luna",
-      "records": 2014,
+      "records": 1433,
       "source": "local"
     },
     {
@@ -231,7 +231,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-18T09:31:09.327105+00:00",
+  "sampledAt": "2026-12-18T10:30:38.362454+00:00",
   "source": "local",
   "version": 1
 }
