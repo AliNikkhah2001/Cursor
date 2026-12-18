@@ -8,12 +8,6 @@
     },
     {
       "day": "2026-11-18",
-      "model": "deepseek/deepseek-v4.1-flash",
-      "records": 46,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-18",
       "model": "deepseek/deepseek-v4.1-flash-1017",
       "records": 4484,
       "source": "local"
@@ -237,7 +231,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-18T16:13:31.027025+00:00",
+  "sampledAt": "2026-12-18T19:23:26.763683+00:00",
   "source": "local",
   "version": 1
 }
