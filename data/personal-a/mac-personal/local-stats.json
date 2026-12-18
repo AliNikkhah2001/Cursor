@@ -1,12 +1,6 @@
 {
   "aiCode": [
     {
-      "day": "2026-11-17",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "records": 1528,
-      "source": "local"
-    },
-    {
       "day": "2026-11-18",
       "model": "anthropic/claude-haiku-5.5",
       "records": 5,
@@ -15,19 +9,19 @@
     {
       "day": "2026-11-18",
       "model": "deepseek/deepseek-v4.1-flash",
-      "records": 142,
+      "records": 46,
       "source": "local"
     },
     {
       "day": "2026-11-18",
       "model": "deepseek/deepseek-v4.1-flash-1017",
-      "records": 4970,
+      "records": 4484,
       "source": "local"
     },
     {
       "day": "2026-11-18",
       "model": "openai/gpt-6-luna",
-      "records": 893,
+      "records": 870,
       "source": "local"
     },
     {
@@ -221,6 +215,12 @@
       "model": "unknown",
       "records": 462,
       "source": "local"
+    },
+    {
+      "day": "2026-12-18",
+      "model": "default",
+      "records": 476,
+      "source": "local"
     }
   ],
   "commits": [
@@ -237,7 +237,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-18T14:11:59.617821+00:00",
+  "sampledAt": "2026-12-18T15:12:46.141651+00:00",
   "source": "local",
   "version": 1
 }
