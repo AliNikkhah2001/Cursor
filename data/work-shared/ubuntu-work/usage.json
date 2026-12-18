@@ -10,69 +10,69 @@
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-12T18:31:28.016000+00:00",
   "carriedForward": true,
-  "carriedFrom": "2026-12-18T07:09:55.864159+00:00",
+  "carriedFrom": "2026-12-18T07:31:08.401031+00:00",
   "cycleMeasuredAt": "2026-12-17T17:30:20.997193+00:00",
   "displayMessage": null,
   "endpoints": [
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::l9dwl-1797582684043-3b6a50cc9428\"}} ",
       "name": "auth/me",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=error",
+      "status": 403
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::xfw6d-1797582684656-0f6c6528cc87\"}} ",
       "name": "usage-summary",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=error",
+      "status": 403
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::hjg95-1797582685290-e7f608368284\"}} ",
       "name": "get-current-period-usage",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=error",
+      "status": 403
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
       "name": "GetCurrentPeriodUsage",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=code,message",
+      "status": 403
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::d9zw8-1797582686602-7395a2ad6b5f\"}} ",
       "name": "get-aggregated-usage-events",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=error",
+      "status": 403
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
       "name": "GetAggregatedUsageEvents",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=code,message",
+      "status": 403
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::pfklg-1797582688671-fa2ef651a4e8\"}} ",
       "name": "get-filtered-usage-events",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=error",
+      "status": 403
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::cbwq6-1797582689151-be0675e736c9\"}} ",
       "name": "get-filtered-usage-events (numeric dates)",
-      "shape": "null",
-      "status": null
+      "shape": "object keys=error",
+      "status": 403
     }
   ],
   "errors": [
-    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "usage-summary: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-current-period-usage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-aggregated-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-filtered-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::l9dwl-1797582684043-3b6a50cc9428\"}} ",
+    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::xfw6d-1797582684656-0f6c6528cc87\"}} ",
+    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::hjg95-1797582685290-e7f608368284\"}} ",
+    "GetCurrentPeriodUsage: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
+    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::mc6ph-1797582687328-7354feeb843c\"}} ",
+    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::d9zw8-1797582686602-7395a2ad6b5f\"}} ",
+    "GetAggregatedUsageEvents: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
+    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::pfklg-1797582688671-fa2ef651a4e8\"}} ",
+    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::cbwq6-1797582689151-be0675e736c9\"}} "
   ],
   "handle": "meysamaghili",
   "includedSpendCents": null,
@@ -92,7 +92,7 @@
   "percentMeasuredAt": "2026-12-17T17:30:20.997193+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-18T07:31:08.401031+00:00",
+  "sampledAt": "2026-12-18T08:31:29.312813+00:00",
   "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
