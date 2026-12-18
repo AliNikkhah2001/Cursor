@@ -1,19 +1,9 @@
 {
   "byDay": null,
-  "errors": [
-    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::48srk-1797593024583-6dc7d91305af\"}} ",
-    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::78fn4-1797593025124-0a8a31cf765c\"}} ",
-    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::hckzc-1797593025652-d24ea11ff283\"}} ",
-    "GetCurrentPeriodUsage: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
-    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::dgzwb-1797593057344-978dc132feda\"}} ",
-    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qrj7r-1797593056868-7aecdce7f101\"}} ",
-    "GetAggregatedUsageEvents: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\"\u2026",
-    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::8nmw8-1797593089968-908ce7d82550\"}} ",
-    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::r5kj8-1797593090505-e03623c6493a\"}} "
-  ],
+  "errors": [],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-18T11:24:50.529246+00:00",
+  "sampledAt": "2026-12-18T14:11:59.617821+00:00",
   "source": null,
   "truncated": false,
   "version": 1

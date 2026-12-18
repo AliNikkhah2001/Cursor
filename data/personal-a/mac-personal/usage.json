@@ -1,99 +1,87 @@
 {
   "accountId": "personal-a",
-  "accountLabelSource": "cached",
+  "accountLabelSource": "token",
   "apiPercent": null,
   "apiPercentSource": null,
-  "autoPercent": 80.0,
-  "autoPercentMeasuredAt": "2026-12-17T20:55:24.793076+00:00",
-  "autoPercentSource": "api:connect-current-period",
-  "billingCycleEnd": "2026-12-18T08:57:19.432000+00:00",
-  "billingCycleSource": "api:connect-current-period",
-  "billingCycleStart": "2026-12-11T08:57:19.432000+00:00",
-  "carriedForward": true,
-  "carriedFrom": "2026-12-18T10:23:03.216374+00:00",
-  "cycleMeasuredAt": "2026-12-17T20:55:24.793076+00:00",
-  "displayMessage": null,
+  "autoPercent": 0.19501625135427952,
+  "autoPercentMeasuredAt": "2026-12-18T14:11:59.617821+00:00",
+  "autoPercentSource": "api:current-period",
+  "billingCycleEnd": "2026-12-25T08:57:19.432000+00:00",
+  "billingCycleSource": "api:current-period",
+  "billingCycleStart": "2026-12-18T08:57:19.432000+00:00",
+  "cycleMeasuredAt": "2026-12-18T14:11:59.617821+00:00",
+  "displayMessage": "You've used 0% of your included usage",
   "endpoints": [
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::48srk-1797593024583-6dc7d91305af\"}} ",
+      "error": null,
       "name": "auth/me",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=automation_client,created_at,email,email_verified,id,name,picture,sub,updated_at",
+      "status": 200
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::78fn4-1797593025124-0a8a31cf765c\"}} ",
+      "error": null,
       "name": "usage-summary",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,individualUsage,isUnlimited,limitType,membershipType,namedModelSelectedDisplayMessage,teamUsage indivi",
+      "status": 200
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::hckzc-1797593025652-d24ea11ff283\"}} ",
+      "error": null,
       "name": "get-current-period-usage",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
+      "status": 200
     },
     {
-      "error": "HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
+      "error": null,
       "name": "GetCurrentPeriodUsage",
-      "shape": "object keys=code,message",
-      "status": 403
+      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
+      "status": 200
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qrj7r-1797593056868-7aecdce7f101\"}} ",
+      "error": null,
       "name": "get-aggregated-usage-events",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
-      "error": "HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"title\":\"Auth token expi\u2026",
+      "error": null,
       "name": "GetAggregatedUsageEvents",
-      "shape": "HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"title\":\"Auth token expi\u2026",
-      "status": 401
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::8nmw8-1797593089968-908ce7d82550\"}} ",
+      "error": null,
       "name": "get-filtered-usage-events",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=",
+      "status": 200
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::r5kj8-1797593090505-e03623c6493a\"}} ",
+      "error": null,
       "name": "get-filtered-usage-events (numeric dates)",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=",
+      "status": 200
     }
   ],
-  "errors": [
-    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::48srk-1797593024583-6dc7d91305af\"}} ",
-    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::78fn4-1797593025124-0a8a31cf765c\"}} ",
-    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::hckzc-1797593025652-d24ea11ff283\"}} ",
-    "GetCurrentPeriodUsage: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
-    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::dgzwb-1797593057344-978dc132feda\"}} ",
-    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qrj7r-1797593056868-7aecdce7f101\"}} ",
-    "GetAggregatedUsageEvents: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\"\u2026",
-    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::8nmw8-1797593089968-908ce7d82550\"}} ",
-    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::r5kj8-1797593090505-e03623c6493a\"}} "
-  ],
+  "errors": [],
   "handle": "alinkkh9",
   "includedSpendCents": null,
   "includedSpendSource": null,
-  "isUnlimited": null,
+  "isUnlimited": false,
   "limitCents": 4615.0,
-  "limitMeasuredAt": "2026-12-17T16:29:26.702283+00:00",
+  "limitMeasuredAt": "2026-12-18T14:11:59.617821+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "mac-personal",
   "machineLabel": "Mac personal",
-  "membershipMeasuredAt": "2026-12-17T16:29:26.702283+00:00",
+  "membershipMeasuredAt": "2026-12-18T14:11:59.617821+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
-  "percent": 80.0,
-  "percentMeasuredAt": "2026-12-17T20:55:24.793076+00:00",
+  "percent": 0.19501625135427952,
+  "percentMeasuredAt": "2026-12-18T14:11:59.617821+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2026-12-18T11:24:50.529246+00:00",
-  "tokenEmailMatch": "token email missing",
+  "sampledAt": "2026-12-18T14:11:59.617821+00:00",
+  "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,
   "version": 2
