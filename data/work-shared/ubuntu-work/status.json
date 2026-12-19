@@ -1,21 +1,23 @@
 {
   "accountId": "work-shared",
-  "attemptedAt": "2026-12-19T20:53:18.282303+00:00",
+  "attemptedAt": "2026-12-19T21:31:24.216612+00:00",
   "chatSync": {
     "changed": 0,
-    "error": "push failed: fatal: unable to access 'https://github.com/AliNikkhah2001/cursor-mesh-private.git/': Could not resolve host: github.com",
+    "error": null,
     "exported": 0,
     "exportedTotal": 620,
+    "importCheckedAt": "2026-12-19T21:31:46.830845+00:00",
+    "importState": "up_to_date",
     "pendingImport": 0,
     "privateRemote": true,
-    "pull": "remote empty or unreachable",
-    "push": "push failed: fatal: unable to access 'https://github.com/AliNikkhah2001/cursor-mesh-private.git/': Could not resolve host: github.com",
+    "pull": "up to date with origin/main",
+    "push": "pushed",
     "unchanged": 620
   },
   "error": null,
   "machineId": "ubuntu-work",
   "ok": true,
   "stage": null,
-  "tokenEmailMatch": "token email missing",
+  "tokenEmailMatch": "match",
   "version": 1
 }

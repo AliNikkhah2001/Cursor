@@ -189,7 +189,7 @@
     {
       "day": "2026-12-16",
       "model": "default",
-      "records": 536,
+      "records": 534,
       "source": "local"
     },
     {
@@ -201,13 +201,19 @@
     {
       "day": "2026-12-17",
       "model": "default",
-      "records": 2846,
+      "records": 2841,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-19",
+      "model": "default",
+      "records": 1603,
       "source": "local"
     },
     {
       "day": "2026-12-19",
       "model": "nvidia/nemotron-3.5-super-vl:free",
-      "records": 1081,
+      "records": 1077,
       "source": "local"
     }
   ],
@@ -225,7 +231,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-19T20:53:18.320575+00:00",
+  "sampledAt": "2026-12-19T21:31:30.450871+00:00",
   "source": "local",
   "version": 1
 }
