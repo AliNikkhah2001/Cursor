@@ -1,15 +1,13 @@
 {
   "byDay": null,
   "errors": [
-    "auth/me: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "usage-summary: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
     "get-current-period-usage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-aggregated-usage-events (string dates): URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
+    "GetCurrentPeriodUsage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+    "GetAggregatedUsageEvents: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-19T11:30:33.077869+00:00",
+  "sampledAt": "2026-12-19T12:31:12.884992+00:00",
   "source": null,
   "truncated": false,
   "version": 1
