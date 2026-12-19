@@ -1,57 +1,9 @@
 {
   "aiCode": [
     {
-      "day": "2026-11-18",
-      "model": "anthropic/claude-haiku-5.5",
-      "records": 5,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-18",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "records": 970,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-18",
-      "model": "openai/gpt-6-luna",
-      "records": 870,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-19",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "records": 2102,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-19",
-      "model": "inclusionai/ling-3.0-flash-vl",
-      "records": 120,
-      "source": "local"
-    },
-    {
       "day": "2026-11-19",
       "model": "nvidia/nemotron-3.5-super-vl:free",
-      "records": 3272,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-19",
-      "model": "openai/gpt-6-luna",
-      "records": 561,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-19",
-      "model": "openai/gpt-6.1-terra",
-      "records": 23554,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-19",
-      "model": "x-ai/grok-4.7",
-      "records": 8,
+      "records": 3249,
       "source": "local"
     },
     {
@@ -201,7 +153,7 @@
     {
       "day": "2026-12-16",
       "model": "default",
-      "records": 1492,
+      "records": 1486,
       "source": "local"
     },
     {
@@ -215,23 +167,29 @@
       "model": "default",
       "records": 476,
       "source": "local"
+    },
+    {
+      "day": "2026-12-19",
+      "model": "default",
+      "records": 146,
+      "source": "local"
     }
   ],
   "commits": [
     {
-      "commits": 327,
-      "composerLinesAdded": 206903,
-      "composerLinesDeleted": 22467,
+      "commits": 328,
+      "composerLinesAdded": 208100,
+      "composerLinesDeleted": 22624,
       "day": "1970-01-01",
-      "linesAdded": 486868,
-      "linesDeleted": 47809,
+      "linesAdded": 489210,
+      "linesDeleted": 48135,
       "source": "local",
       "tabLinesAdded": 0,
       "tabLinesDeleted": 0
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-19T12:18:32.986427+00:00",
+  "sampledAt": "2026-12-19T13:28:38.772588+00:00",
   "source": "local",
   "version": 1
 }
