@@ -3,16 +3,16 @@
   "accountLabelSource": "cached",
   "apiPercent": null,
   "apiPercentSource": null,
-  "autoPercent": 88.40736728060672,
-  "autoPercentMeasuredAt": "2026-12-18T09:31:09.327105+00:00",
-  "autoPercentSource": "api:current-period",
+  "autoPercent": 100.0,
+  "autoPercentMeasuredAt": "2026-12-19T10:31:16.111970+00:00",
+  "autoPercentSource": "api:connect-current-period",
   "billingCycleEnd": "2026-12-19T18:31:28.016000+00:00",
-  "billingCycleSource": "api:current-period",
+  "billingCycleSource": "api:connect-current-period",
   "billingCycleStart": "2026-12-12T18:31:28.016000+00:00",
   "carriedForward": true,
-  "carriedFrom": "2026-12-19T08:46:12.452000+00:00",
-  "cycleMeasuredAt": "2026-12-18T09:31:09.327105+00:00",
-  "displayMessage": null,
+  "carriedFrom": "2026-12-19T09:32:06.880196+00:00",
+  "cycleMeasuredAt": "2026-12-19T10:31:16.111970+00:00",
+  "displayMessage": "You've hit your usage limit",
   "endpoints": [
     {
       "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
@@ -33,16 +33,16 @@
       "status": null
     },
     {
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "error": null,
       "name": "GetCurrentPeriodUsage",
-      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-      "status": null
+      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "error": null,
       "name": "get-aggregated-usage-events",
-      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-      "status": null
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
       "error": null,
@@ -66,9 +66,7 @@
   "errors": [
     "auth/me: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
     "usage-summary: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-current-period-usage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-aggregated-usage-events: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
+    "get-current-period-usage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
   ],
   "handle": "meysamaghili",
   "includedSpendCents": null,
@@ -84,11 +82,11 @@
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
-  "percent": 88.40736728060672,
-  "percentMeasuredAt": "2026-12-18T09:31:09.327105+00:00",
+  "percent": 100.0,
+  "percentMeasuredAt": "2026-12-19T10:31:16.111970+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-19T09:32:06.880196+00:00",
+  "sampledAt": "2026-12-19T10:31:16.111970+00:00",
   "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
