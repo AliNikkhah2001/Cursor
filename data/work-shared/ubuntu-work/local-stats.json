@@ -203,6 +203,12 @@
       "model": "default",
       "records": 2847,
       "source": "local"
+    },
+    {
+      "day": "2026-12-19",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "records": 47,
+      "source": "local"
     }
   ],
   "commits": [
@@ -219,7 +225,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-19T10:31:16.111970+00:00",
+  "sampledAt": "2026-12-19T11:30:33.077869+00:00",
   "source": "local",
   "version": 1
 }
