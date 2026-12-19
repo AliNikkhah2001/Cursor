@@ -1,9 +1,11 @@
 {
   "byDay": null,
-  "errors": [],
+  "errors": [
+    "get-filtered-usage-events (numeric dates): ConnectionResetError: [Errno 54] Connection reset by peer"
+  ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-19T13:28:38.772588+00:00",
+  "sampledAt": "2026-12-19T15:45:57.828878+00:00",
   "source": null,
   "truncated": false,
   "version": 1

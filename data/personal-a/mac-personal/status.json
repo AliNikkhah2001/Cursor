@@ -1,16 +1,16 @@
 {
   "accountId": "personal-a",
-  "attemptedAt": "2026-12-19T13:28:32.768195+00:00",
+  "attemptedAt": "2026-12-19T15:28:13.178551+00:00",
   "chatSync": {
     "changed": 0,
     "error": null,
     "exported": 0,
     "exportedTotal": 620,
-    "importCheckedAt": "2026-12-19T13:29:24.634238+00:00",
+    "importCheckedAt": "2026-12-19T16:15:31.155063+00:00",
     "importState": "up_to_date",
     "pendingImport": 0,
     "privateRemote": true,
-    "pull": "remote empty or unreachable",
+    "pull": "up to date with origin/main",
     "push": "pushed",
     "unchanged": 620
   },
