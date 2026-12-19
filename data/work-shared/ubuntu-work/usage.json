@@ -9,66 +9,75 @@
   "billingCycleEnd": "2026-12-19T18:31:28.016000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-12T18:31:28.016000+00:00",
+  "carriedForward": true,
+  "carriedFrom": "2026-12-19T14:30:56.126046+00:00",
   "cycleMeasuredAt": "2026-12-19T14:30:56.126046+00:00",
-  "displayMessage": "You've hit your usage limit",
+  "displayMessage": null,
   "endpoints": [
     {
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::dsjqf-1797694259381-4c75632f349f\"}} ",
       "name": "auth/me",
-      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-      "status": null
+      "shape": "object keys=error",
+      "status": 403
     },
     {
-      "error": null,
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::lj6zw-1797694259699-07d56d92f45b\"}} ",
       "name": "usage-summary",
-      "shape": "object keys=autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,individualUsage,isUnlimited,limitType,membershipType,namedModelSelectedDisplayMessage,teamUsage indivi",
-      "status": 200
+      "shape": "object keys=error",
+      "status": 403
     },
     {
-      "error": null,
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qhzg2-1797694260717-c4f68dff45b3\"}} ",
       "name": "get-current-period-usage",
-      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
-      "status": 200
+      "shape": "object keys=error",
+      "status": 403
     },
     {
-      "error": null,
+      "error": "HTTP 403: Cursor is not supported in your region.",
       "name": "GetCurrentPeriodUsage",
-      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
-      "status": 200
+      "shape": "HTTP 403: Cursor is not supported in your region.",
+      "status": 403
     },
     {
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::jslns-1797694262051-6c237ab42ccb\"}} ",
       "name": "get-aggregated-usage-events",
-      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-      "status": null
+      "shape": "object keys=error",
+      "status": 403
     },
     {
-      "error": null,
+      "error": "HTTP 403: Cursor is not supported in your region.",
       "name": "GetAggregatedUsageEvents",
-      "shape": "object keys=startDate",
-      "status": 200
+      "shape": "HTTP 403: Cursor is not supported in your region.",
+      "status": 403
     },
     {
-      "error": null,
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::grkfw-1797694263586-a7654bf001c5\"}} ",
       "name": "get-filtered-usage-events",
-      "shape": "object keys=",
-      "status": 200
+      "shape": "object keys=error",
+      "status": 403
     },
     {
-      "error": null,
+      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::vzqhv-1797694263893-0ec68cb20b9e\"}} ",
       "name": "get-filtered-usage-events (numeric dates)",
-      "shape": "object keys=",
-      "status": 200
+      "shape": "object keys=error",
+      "status": 403
     }
   ],
   "errors": [
-    "auth/me: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-aggregated-usage-events: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
+    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::dsjqf-1797694259381-4c75632f349f\"}} ",
+    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::lj6zw-1797694259699-07d56d92f45b\"}} ",
+    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qhzg2-1797694260717-c4f68dff45b3\"}} ",
+    "GetCurrentPeriodUsage: HTTP 403: Cursor is not supported in your region.",
+    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::vv759-1797694262358-3646387bee37\"}} ",
+    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::jslns-1797694262051-6c237ab42ccb\"}} ",
+    "GetAggregatedUsageEvents: HTTP 403: Cursor is not supported in your region.",
+    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::grkfw-1797694263586-a7654bf001c5\"}} ",
+    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::vzqhv-1797694263893-0ec68cb20b9e\"}} "
   ],
   "handle": "meysamaghili",
   "includedSpendCents": null,
   "includedSpendSource": null,
-  "isUnlimited": false,
+  "isUnlimited": null,
   "limitCents": 4615.0,
   "limitMeasuredAt": "2026-12-19T14:30:56.126046+00:00",
   "limitSource": "api:usage-summary",
@@ -83,7 +92,7 @@
   "percentMeasuredAt": "2026-12-19T14:30:56.126046+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-19T14:30:56.126046+00:00",
+  "sampledAt": "2026-12-19T15:31:03.967829+00:00",
   "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,

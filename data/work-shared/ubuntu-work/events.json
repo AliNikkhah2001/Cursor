@@ -1,12 +1,19 @@
 {
   "byDay": null,
   "errors": [
-    "auth/me: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
-    "get-aggregated-usage-events: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
+    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::dsjqf-1797694259381-4c75632f349f\"}} ",
+    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::lj6zw-1797694259699-07d56d92f45b\"}} ",
+    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qhzg2-1797694260717-c4f68dff45b3\"}} ",
+    "GetCurrentPeriodUsage: HTTP 403: Cursor is not supported in your region.",
+    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::vv759-1797694262358-3646387bee37\"}} ",
+    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::jslns-1797694262051-6c237ab42ccb\"}} ",
+    "GetAggregatedUsageEvents: HTTP 403: Cursor is not supported in your region.",
+    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::grkfw-1797694263586-a7654bf001c5\"}} ",
+    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::vzqhv-1797694263893-0ec68cb20b9e\"}} "
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-19T14:30:56.126046+00:00",
+  "sampledAt": "2026-12-19T15:31:03.967829+00:00",
   "source": null,
   "truncated": false,
   "version": 1
