@@ -1,18 +1,6 @@
 {
   "aiCode": [
     {
-      "day": "2026-11-18",
-      "model": "nvidia/nemotron-3.5-super-vl:free",
-      "records": 553,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-18",
-      "model": "openai/gpt-6-luna",
-      "records": 72,
-      "source": "local"
-    },
-    {
       "day": "2026-11-21",
       "model": "nvidia/nemotron-3.5-super-vl:free",
       "records": 1208,
@@ -231,7 +219,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-19T08:46:12.452000+00:00",
+  "sampledAt": "2026-12-19T09:32:06.880196+00:00",
   "source": "local",
   "version": 1
 }
