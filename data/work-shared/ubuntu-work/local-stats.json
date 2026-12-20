@@ -207,13 +207,19 @@
     {
       "day": "2026-12-19",
       "model": "default",
-      "records": 6186,
+      "records": 6395,
       "source": "local"
     },
     {
       "day": "2026-12-19",
       "model": "nvidia/nemotron-3.5-super-vl:free",
       "records": 1077,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-20",
+      "model": "default",
+      "records": 216,
       "source": "local"
     }
   ],
@@ -231,7 +237,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-19T23:31:25.409885+00:00",
+  "sampledAt": "2026-12-20T00:30:41.965032+00:00",
   "source": "local",
   "version": 1
 }
