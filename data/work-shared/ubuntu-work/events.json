@@ -1,13 +1,9 @@
 {
   "byDay": null,
-  "errors": [
-    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qn6tm-1797795075791-704a021bccc4\"}} ",
-    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::7f84w-1797795078873-6c607d5de277\"}} ",
-    "GetAggregatedUsageEvents: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}"
-  ],
+  "errors": [],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-20T19:31:53.728955+00:00",
+  "sampledAt": "2026-12-20T20:30:15.537906+00:00",
   "source": null,
   "truncated": false,
   "version": 1

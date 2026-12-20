@@ -1,22 +1,22 @@
 {
   "accountId": "work-shared",
-  "accountLabelSource": "cached",
+  "accountLabelSource": "token",
   "apiPercent": null,
   "apiPercentSource": null,
-  "autoPercent": 47.25893824485374,
-  "autoPercentMeasuredAt": "2026-12-20T19:31:53.728955+00:00",
+  "autoPercent": 55.31960996749729,
+  "autoPercentMeasuredAt": "2026-12-20T20:30:15.537906+00:00",
   "autoPercentSource": "api:current-period",
   "billingCycleEnd": "2026-12-26T18:31:28.016000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-19T18:31:28.016000+00:00",
-  "cycleMeasuredAt": "2026-12-20T19:31:53.728955+00:00",
-  "displayMessage": "You've used 47% of your included usage",
+  "cycleMeasuredAt": "2026-12-20T20:30:15.537906+00:00",
+  "displayMessage": "You've used 55% of your included usage",
   "endpoints": [
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qn6tm-1797795075791-704a021bccc4\"}} ",
+      "error": null,
       "name": "auth/me",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=automation_client,created_at,email,email_verified,id,name,picture,sub,updated_at",
+      "status": 200
     },
     {
       "error": null,
@@ -37,16 +37,16 @@
       "status": 200
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::7f84w-1797795078873-6c607d5de277\"}} ",
+      "error": null,
       "name": "get-aggregated-usage-events",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
-      "error": "HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
+      "error": null,
       "name": "GetAggregatedUsageEvents",
-      "shape": "object keys=code,message",
-      "status": 403
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
       "error": null,
@@ -61,31 +61,27 @@
       "status": 200
     }
   ],
-  "errors": [
-    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qn6tm-1797795075791-704a021bccc4\"}} ",
-    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::7f84w-1797795078873-6c607d5de277\"}} ",
-    "GetAggregatedUsageEvents: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}"
-  ],
+  "errors": [],
   "handle": "meysamaghili",
   "includedSpendCents": null,
   "includedSpendSource": null,
   "isUnlimited": false,
   "limitCents": 4615.0,
-  "limitMeasuredAt": "2026-12-20T19:31:53.728955+00:00",
+  "limitMeasuredAt": "2026-12-20T20:30:15.537906+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "ubuntu-work",
   "machineLabel": "Ubuntu work",
-  "membershipMeasuredAt": "2026-12-20T19:31:53.728955+00:00",
+  "membershipMeasuredAt": "2026-12-20T20:30:15.537906+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
-  "percent": 47.25893824485374,
-  "percentMeasuredAt": "2026-12-20T19:31:53.728955+00:00",
+  "percent": 55.31960996749729,
+  "percentMeasuredAt": "2026-12-20T20:30:15.537906+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-20T19:31:53.728955+00:00",
-  "tokenEmailMatch": "token email missing",
+  "sampledAt": "2026-12-20T20:30:15.537906+00:00",
+  "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,
   "version": 2
