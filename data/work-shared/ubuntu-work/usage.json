@@ -1,6 +1,6 @@
 {
   "accountId": "work-shared",
-  "accountLabelSource": "token",
+  "accountLabelSource": "cached",
   "apiPercent": null,
   "apiPercentSource": null,
   "autoPercent": 22.535211267605632,
@@ -9,63 +9,75 @@
   "billingCycleEnd": "2026-12-26T18:31:28.016000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-19T18:31:28.016000+00:00",
+  "carriedForward": true,
+  "carriedFrom": "2026-12-20T04:30:07.080738+00:00",
   "cycleMeasuredAt": "2026-12-20T04:30:07.080738+00:00",
-  "displayMessage": "You've used 23% of your included usage",
+  "displayMessage": null,
   "endpoints": [
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "auth/me",
-      "shape": "object keys=automation_client,created_at,email,email_verified,id,name,picture,sub,updated_at",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "usage-summary",
-      "shape": "object keys=autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,individualUsage,isUnlimited,limitType,membershipType,namedModelSelectedDisplayMessage,teamUsage indivi",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "get-current-period-usage",
-      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "GetCurrentPeriodUsage",
-      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "get-aggregated-usage-events",
-      "shape": "object keys=startDate",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "GetAggregatedUsageEvents",
-      "shape": "object keys=startDate",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "get-filtered-usage-events",
-      "shape": "object keys=",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
       "name": "get-filtered-usage-events (numeric dates)",
-      "shape": "object keys=",
-      "status": 200
+      "shape": "null",
+      "status": null
     }
   ],
-  "errors": [],
+  "errors": [
+    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "usage-summary: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-current-period-usage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-aggregated-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-filtered-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+  ],
   "handle": "meysamaghili",
   "includedSpendCents": null,
   "includedSpendSource": null,
-  "isUnlimited": false,
+  "isUnlimited": null,
   "limitCents": 4615.0,
   "limitMeasuredAt": "2026-12-20T04:30:07.080738+00:00",
   "limitSource": "api:usage-summary",
@@ -80,8 +92,8 @@
   "percentMeasuredAt": "2026-12-20T04:30:07.080738+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-20T04:30:07.080738+00:00",
-  "tokenEmailMatch": "match",
+  "sampledAt": "2026-12-20T05:31:24.471935+00:00",
+  "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
   "version": 2
