@@ -10,7 +10,7 @@
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-19T18:31:28.016000+00:00",
   "carriedForward": true,
-  "carriedFrom": "2026-12-20T11:30:20.584783+00:00",
+  "carriedFrom": "2026-12-20T12:30:39.842412+00:00",
   "cycleMeasuredAt": "2026-12-20T11:30:20.584783+00:00",
   "displayMessage": null,
   "endpoints": [
@@ -92,7 +92,7 @@
   "percentMeasuredAt": "2026-12-20T11:30:20.584783+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-20T12:30:39.842412+00:00",
+  "sampledAt": "2026-12-20T13:30:57.618381+00:00",
   "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
