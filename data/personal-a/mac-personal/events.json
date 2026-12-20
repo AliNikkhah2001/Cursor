@@ -1,19 +1,9 @@
 {
   "byDay": null,
-  "errors": [
-    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::jph87-1797772835073-003c4266beb4\"}} ",
-    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::x85r8-1797772835515-0a3758e36812\"}} ",
-    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::ktfn5-1797772835967-607f8c33ee57\"}} ",
-    "GetCurrentPeriodUsage: HTTP 403: Cursor is not supported in your region.",
-    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::zdlhk-1797772837336-52fc1c00d11c\"}} ",
-    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::5rq22-1797772836868-a15d2cd8645d\"}} ",
-    "GetAggregatedUsageEvents: HTTP 403: Cursor is not supported in your region.",
-    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::7d2rb-1797772838395-abfdbb8adf38\"}} ",
-    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::sznns-1797772838907-17db55e6aa5a\"}} "
-  ],
+  "errors": [],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-20T13:20:38.724261+00:00",
+  "sampledAt": "2026-12-20T14:21:38.312917+00:00",
   "source": null,
   "truncated": false,
   "version": 1
