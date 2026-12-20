@@ -1,21 +1,23 @@
 {
   "accountId": "personal-a",
-  "attemptedAt": "2026-12-20T05:39:20.417071+00:00",
+  "attemptedAt": "2026-12-20T09:14:37.913120+00:00",
   "chatSync": {
     "changed": 0,
-    "error": "push failed: fatal: unable to access 'https://github.com/AliNikkhah2001/cursor-mesh-private.git/': Could not resolve host: github.com",
+    "error": null,
     "exported": 0,
     "exportedTotal": 620,
+    "importCheckedAt": "2026-12-20T09:15:13.924271+00:00",
+    "importState": "up_to_date",
     "pendingImport": 0,
     "privateRemote": true,
-    "pull": "remote empty or unreachable",
-    "push": "push failed: fatal: unable to access 'https://github.com/AliNikkhah2001/cursor-mesh-private.git/': Could not resolve host: github.com",
+    "pull": "up to date with origin/main",
+    "push": "pushed",
     "unchanged": 620
   },
   "error": null,
   "machineId": "mac-personal",
   "ok": true,
   "stage": null,
-  "tokenEmailMatch": "token email missing",
+  "tokenEmailMatch": "match",
   "version": 1
 }

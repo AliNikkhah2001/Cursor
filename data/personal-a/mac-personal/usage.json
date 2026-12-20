@@ -1,99 +1,87 @@
 {
   "accountId": "personal-a",
-  "accountLabelSource": "cached",
+  "accountLabelSource": "token",
   "apiPercent": null,
   "apiPercentSource": null,
-  "autoPercent": 6.8472372697724815,
-  "autoPercentMeasuredAt": "2026-12-20T02:16:59.304319+00:00",
+  "autoPercent": 6.890574214517876,
+  "autoPercentMeasuredAt": "2026-12-20T09:14:44.013273+00:00",
   "autoPercentSource": "api:current-period",
   "billingCycleEnd": "2026-12-25T08:57:19.432000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-18T08:57:19.432000+00:00",
-  "carriedForward": true,
-  "carriedFrom": "2026-12-20T02:16:59.304319+00:00",
-  "cycleMeasuredAt": "2026-12-20T02:16:59.304319+00:00",
-  "displayMessage": null,
+  "cycleMeasuredAt": "2026-12-20T09:14:44.013273+00:00",
+  "displayMessage": "You've used 7% of your included usage",
   "endpoints": [
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "auth/me",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-      "status": null
+      "shape": "object keys=automation_client,created_at,email,email_verified,id,name,picture,sub,updated_at",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "usage-summary",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-      "status": null
+      "shape": "object keys=autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,individualUsage,isUnlimited,limitType,membershipType,namedModelSelectedDisplayMessage,teamUsage indivi",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "get-current-period-usage",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-      "status": null
+      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "GetCurrentPeriodUsage",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-      "status": null
+      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "get-aggregated-usage-events",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-      "status": null
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "GetAggregatedUsageEvents",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-      "status": null
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "get-filtered-usage-events",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-      "status": null
+      "shape": "object keys=",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "get-filtered-usage-events (numeric dates)",
-      "shape": "null",
-      "status": null
+      "shape": "object keys=",
+      "status": 200
     }
   ],
-  "errors": [
-    "auth/me: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "usage-summary: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "get-current-period-usage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "get-aggregated-usage-events: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "get-filtered-usage-events: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
-  ],
+  "errors": [],
   "handle": "alinkkh9",
   "includedSpendCents": null,
   "includedSpendSource": null,
-  "isUnlimited": null,
+  "isUnlimited": false,
   "limitCents": 4615.0,
-  "limitMeasuredAt": "2026-12-20T02:16:59.304319+00:00",
+  "limitMeasuredAt": "2026-12-20T09:14:44.013273+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "mac-personal",
   "machineLabel": "Mac personal",
-  "membershipMeasuredAt": "2026-12-20T02:16:59.304319+00:00",
+  "membershipMeasuredAt": "2026-12-20T09:14:44.013273+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
-  "percent": 6.8472372697724815,
-  "percentMeasuredAt": "2026-12-20T02:16:59.304319+00:00",
+  "percent": 6.890574214517876,
+  "percentMeasuredAt": "2026-12-20T09:14:44.013273+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2026-12-20T05:39:20.538487+00:00",
-  "tokenEmailMatch": "token email missing",
+  "sampledAt": "2026-12-20T09:14:44.013273+00:00",
+  "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,
   "version": 2
