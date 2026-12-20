@@ -1,9 +1,19 @@
 {
   "byDay": null,
-  "errors": [],
+  "errors": [
+    "auth/me: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "usage-summary: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-current-period-usage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-aggregated-usage-events: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-filtered-usage-events: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-20T02:16:59.304319+00:00",
+  "sampledAt": "2026-12-20T05:39:20.538487+00:00",
   "source": null,
   "truncated": false,
   "version": 1
