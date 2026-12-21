@@ -1,6 +1,6 @@
 {
   "accountId": "personal-a",
-  "accountLabelSource": "token",
+  "accountLabelSource": "cached",
   "apiPercent": null,
   "apiPercentSource": null,
   "autoPercent": 11.310942578548213,
@@ -9,63 +9,74 @@
   "billingCycleEnd": "2026-12-25T08:57:19.432000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-18T08:57:19.432000+00:00",
+  "carriedForward": true,
+  "carriedFrom": "2026-12-21T13:50:22.729267+00:00",
   "cycleMeasuredAt": "2026-12-21T13:50:22.729267+00:00",
-  "displayMessage": "You've used 11% of your included usage",
+  "displayMessage": null,
   "endpoints": [
     {
       "error": null,
       "name": "auth/me",
-      "shape": "object keys=automation_client,created_at,email,email_verified,id,name,picture,sub,updated_at",
-      "status": 200
+      "shape": "null",
+      "status": 204
     },
     {
-      "error": null,
+      "error": "HTTP 401: {\"error\":\"not_authenticated\",\"description\":\"The user does not have an active session or is not authenticated\"}",
       "name": "usage-summary",
-      "shape": "object keys=autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,individualUsage,isUnlimited,limitType,membershipType,namedModelSelectedDisplayMessage,teamUsage indivi",
-      "status": 200
+      "shape": "object keys=description,error",
+      "status": 401
     },
     {
-      "error": null,
+      "error": "non-json response",
       "name": "get-current-period-usage",
-      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
+      "shape": "non-json response",
       "status": 200
     },
     {
-      "error": null,
+      "error": "HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"title\":\"Auth token expi\u2026",
       "name": "GetCurrentPeriodUsage",
-      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
-      "status": 200
+      "shape": "HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"title\":\"Auth token expi\u2026",
+      "status": 401
     },
     {
-      "error": null,
+      "error": "non-json response",
       "name": "get-aggregated-usage-events",
-      "shape": "object keys=startDate",
+      "shape": "non-json response",
       "status": 200
     },
     {
-      "error": null,
+      "error": "HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"title\":\"Auth token expi\u2026",
       "name": "GetAggregatedUsageEvents",
-      "shape": "object keys=startDate",
-      "status": 200
+      "shape": "HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"title\":\"Auth token expi\u2026",
+      "status": 401
     },
     {
-      "error": null,
+      "error": "non-json response",
       "name": "get-filtered-usage-events",
-      "shape": "object keys=",
+      "shape": "non-json response",
       "status": 200
     },
     {
-      "error": null,
+      "error": "non-json response",
       "name": "get-filtered-usage-events (numeric dates)",
-      "shape": "object keys=",
+      "shape": "null",
       "status": 200
     }
   ],
-  "errors": [],
+  "errors": [
+    "usage-summary: HTTP 401: {\"error\":\"not_authenticated\",\"description\":\"The user does not have an active session or is not authenticated\"}",
+    "get-current-period-usage: non-json response",
+    "GetCurrentPeriodUsage: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"\u2026",
+    "get-aggregated-usage-events (string dates): non-json response",
+    "get-aggregated-usage-events: non-json response",
+    "GetAggregatedUsageEvents: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\"\u2026",
+    "get-filtered-usage-events: non-json response",
+    "get-filtered-usage-events (numeric dates): non-json response"
+  ],
   "handle": "alinkkh9",
   "includedSpendCents": null,
   "includedSpendSource": null,
-  "isUnlimited": false,
+  "isUnlimited": null,
   "limitCents": 4615.0,
   "limitMeasuredAt": "2026-12-21T13:50:22.729267+00:00",
   "limitSource": "api:usage-summary",
@@ -80,8 +91,8 @@
   "percentMeasuredAt": "2026-12-21T13:50:22.729267+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2026-12-21T13:50:22.729267+00:00",
-  "tokenEmailMatch": "match",
+  "sampledAt": "2026-12-21T15:59:07.685537+00:00",
+  "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
   "version": 2
