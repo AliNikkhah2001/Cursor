@@ -9,65 +9,75 @@
   "billingCycleEnd": "2026-12-25T08:57:19.432000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-18T08:57:19.432000+00:00",
+  "carriedForward": true,
+  "carriedFrom": "2026-12-21T09:07:23.802441+00:00",
   "cycleMeasuredAt": "2026-12-21T09:07:23.802441+00:00",
-  "displayMessage": "You've used 11% of your included usage",
+  "displayMessage": null,
   "endpoints": [
     {
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>",
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "auth/me",
-      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>",
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "usage-summary",
-      "shape": "object keys=autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,individualUsage,isUnlimited,limitType,membershipType,namedModelSelectedDisplayMessage,teamUsage indivi",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "get-current-period-usage",
-      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "GetCurrentPeriodUsage",
-      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "get-aggregated-usage-events",
-      "shape": "object keys=startDate",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "GetAggregatedUsageEvents",
-      "shape": "object keys=startDate",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "get-filtered-usage-events",
-      "shape": "object keys=",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "get-filtered-usage-events (numeric dates)",
-      "shape": "object keys=",
-      "status": 200
+      "shape": "null",
+      "status": null
     }
   ],
   "errors": [
-    "auth/me: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>"
+    "auth/me: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "usage-summary: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-current-period-usage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-aggregated-usage-events: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-filtered-usage-events: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
   ],
   "handle": "alinkkh9",
   "includedSpendCents": null,
   "includedSpendSource": null,
-  "isUnlimited": false,
+  "isUnlimited": null,
   "limitCents": 4615.0,
   "limitMeasuredAt": "2026-12-21T09:07:23.802441+00:00",
   "limitSource": "api:usage-summary",
@@ -82,7 +92,7 @@
   "percentMeasuredAt": "2026-12-21T09:07:23.802441+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2026-12-21T09:07:23.802441+00:00",
+  "sampledAt": "2026-12-21T09:41:30.312688+00:00",
   "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
