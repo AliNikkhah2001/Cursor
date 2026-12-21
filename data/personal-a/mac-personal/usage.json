@@ -10,69 +10,64 @@
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-18T08:57:19.432000+00:00",
   "carriedForward": true,
-  "carriedFrom": "2026-12-20T14:21:38.312917+00:00",
+  "carriedFrom": "2026-12-20T18:39:53.195064+00:00",
   "cycleMeasuredAt": "2026-12-20T14:21:38.312917+00:00",
   "displayMessage": null,
   "endpoints": [
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::kn7k6-1797791609866-3b4bcadc71cf\"}} ",
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "auth/me",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "status": null
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::d9ndr-1797791611053-a6c0b7dd9402\"}} ",
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "usage-summary",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "status": null
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::zlwfb-1797791612558-2d1b8f699e82\"}} ",
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "get-current-period-usage",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "status": null
     },
     {
-      "error": "HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
       "name": "GetCurrentPeriodUsage",
-      "shape": "object keys=code,message",
-      "status": 403
+      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "status": null
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qvskr-1797791656168-d6d309c985a4\"}} ",
+      "error": null,
       "name": "get-aggregated-usage-events",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
-      "error": "HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
+      "error": null,
       "name": "GetAggregatedUsageEvents",
-      "shape": "object keys=code,message",
-      "status": 403
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::5t58x-1797791992116-115a41391896\"}} ",
+      "error": null,
       "name": "get-filtered-usage-events",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=",
+      "status": 200
     },
     {
-      "error": "HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::dzft5-1797791993164-f595628f3492\"}} ",
+      "error": null,
       "name": "get-filtered-usage-events (numeric dates)",
-      "shape": "object keys=error",
-      "status": 403
+      "shape": "object keys=",
+      "status": 200
     }
   ],
   "errors": [
-    "auth/me: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::kn7k6-1797791609866-3b4bcadc71cf\"}} ",
-    "usage-summary: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::d9ndr-1797791611053-a6c0b7dd9402\"}} ",
-    "get-current-period-usage: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::zlwfb-1797791612558-2d1b8f699e82\"}} ",
-    "GetCurrentPeriodUsage: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
-    "get-aggregated-usage-events (string dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::5vvw5-1797791656989-ec42a340f181\"}} ",
-    "get-aggregated-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::qvskr-1797791656168-d6d309c985a4\"}} ",
-    "GetAggregatedUsageEvents: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
-    "get-filtered-usage-events: HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::5t58x-1797791992116-115a41391896\"}} ",
-    "get-filtered-usage-events (numeric dates): HTTP 403: {\"error\":{\"code\":\"403\",\"message\":\"Forbidden\",\"id\":\"fra1::dzft5-1797791993164-f595628f3492\"}} "
+    "auth/me: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "usage-summary: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-current-period-usage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
   ],
   "handle": "alinkkh9",
   "includedSpendCents": null,
@@ -92,7 +87,7 @@
   "percentMeasuredAt": "2026-12-20T14:21:38.312917+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2026-12-20T18:39:53.195064+00:00",
+  "sampledAt": "2026-12-21T08:06:18.839464+00:00",
   "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
