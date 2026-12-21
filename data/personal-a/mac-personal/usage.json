@@ -3,40 +3,38 @@
   "accountLabelSource": "cached",
   "apiPercent": null,
   "apiPercentSource": null,
-  "autoPercent": 8.819068255687974,
-  "autoPercentMeasuredAt": "2026-12-20T14:21:38.312917+00:00",
+  "autoPercent": 11.245937161430119,
+  "autoPercentMeasuredAt": "2026-12-21T09:07:23.802441+00:00",
   "autoPercentSource": "api:current-period",
   "billingCycleEnd": "2026-12-25T08:57:19.432000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-18T08:57:19.432000+00:00",
-  "carriedForward": true,
-  "carriedFrom": "2026-12-20T18:39:53.195064+00:00",
-  "cycleMeasuredAt": "2026-12-20T14:21:38.312917+00:00",
-  "displayMessage": null,
+  "cycleMeasuredAt": "2026-12-21T09:07:23.802441+00:00",
+  "displayMessage": "You've used 11% of your included usage",
   "endpoints": [
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>",
       "name": "auth/me",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>",
       "status": null
     },
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "usage-summary",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-      "status": null
+      "shape": "object keys=autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,individualUsage,isUnlimited,limitType,membershipType,namedModelSelectedDisplayMessage,teamUsage indivi",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "get-current-period-usage",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-      "status": null
+      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "error": null,
       "name": "GetCurrentPeriodUsage",
-      "shape": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-      "status": null
+      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
+      "status": 200
     },
     {
       "error": null,
@@ -64,30 +62,27 @@
     }
   ],
   "errors": [
-    "auth/me: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "usage-summary: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "get-current-period-usage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    "auth/me: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>"
   ],
   "handle": "alinkkh9",
   "includedSpendCents": null,
   "includedSpendSource": null,
-  "isUnlimited": null,
+  "isUnlimited": false,
   "limitCents": 4615.0,
-  "limitMeasuredAt": "2026-12-20T14:21:38.312917+00:00",
+  "limitMeasuredAt": "2026-12-21T09:07:23.802441+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "mac-personal",
   "machineLabel": "Mac personal",
-  "membershipMeasuredAt": "2026-12-20T14:21:38.312917+00:00",
+  "membershipMeasuredAt": "2026-12-21T09:07:23.802441+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
-  "percent": 8.819068255687974,
-  "percentMeasuredAt": "2026-12-20T14:21:38.312917+00:00",
+  "percent": 11.245937161430119,
+  "percentMeasuredAt": "2026-12-21T09:07:23.802441+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2026-12-21T08:06:18.839464+00:00",
+  "sampledAt": "2026-12-21T09:07:23.802441+00:00",
   "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,

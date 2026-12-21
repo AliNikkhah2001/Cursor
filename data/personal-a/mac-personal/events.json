@@ -1,14 +1,11 @@
 {
   "byDay": null,
   "errors": [
-    "auth/me: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "usage-summary: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "get-current-period-usage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    "auth/me: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>"
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-21T08:06:18.839464+00:00",
+  "sampledAt": "2026-12-21T09:07:23.802441+00:00",
   "source": null,
   "truncated": false,
   "version": 1
