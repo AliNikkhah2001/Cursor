@@ -3,7 +3,7 @@
   "errors": [
     "usage-summary: HTTP 401: {\"error\":\"not_authenticated\",\"description\":\"The user does not have an active session or is not authenticated\"}",
     "get-current-period-usage: non-json response",
-    "GetCurrentPeriodUsage: HTTP 403: {\"code\":\"permission_denied\",\"message\":\"Cursor is not available in your region.\"}",
+    "GetCurrentPeriodUsage: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"\u2026",
     "get-aggregated-usage-events (string dates): non-json response",
     "get-aggregated-usage-events: non-json response",
     "GetAggregatedUsageEvents: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\"\u2026",
@@ -12,7 +12,7 @@
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-22T11:06:11.807994+00:00",
+  "sampledAt": "2026-12-22T12:06:58.152449+00:00",
   "source": null,
   "truncated": false,
   "version": 1
