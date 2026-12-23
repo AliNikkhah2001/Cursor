@@ -1,17 +1,15 @@
 {
   "accountId": "personal-a",
-  "attemptedAt": "2026-12-23T14:20:22.012431+00:00",
+  "attemptedAt": "2026-12-23T15:21:07.530177+00:00",
   "chatSync": {
     "changed": 0,
-    "error": null,
+    "error": "push failed: fatal: unable to access 'https://github.com/AliNikkhah2001/cursor-mesh-private.git/': Failed to connect to github.com port 443 after 75027 ms: Couldn't connect to ser\u2026",
     "exported": 0,
     "exportedTotal": 620,
-    "importCheckedAt": "2026-12-23T14:20:59.606317+00:00",
-    "importState": "up_to_date",
     "pendingImport": 0,
     "privateRemote": true,
-    "pull": "up to date with origin/main",
-    "push": "pushed",
+    "pull": "remote empty or unreachable",
+    "push": "push failed: fatal: unable to access 'https://github.com/AliNikkhah2001/cursor-mesh-private.git/': Failed to connect to github.com port 443 after 75027 ms: Couldn't connect to server",
     "unchanged": 620
   },
   "error": null,

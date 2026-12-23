@@ -10,68 +10,69 @@
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-18T08:57:19.432000+00:00",
   "carriedForward": true,
-  "carriedFrom": "2026-12-23T12:54:20.808591+00:00",
+  "carriedFrom": "2026-12-23T14:20:28.258542+00:00",
   "cycleMeasuredAt": "2026-12-21T13:50:22.729267+00:00",
   "displayMessage": null,
   "endpoints": [
     {
-      "error": null,
+      "error": "URLError: <urlopen error timed out>",
       "name": "auth/me",
-      "shape": "null",
-      "status": 204
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
-      "error": "HTTP 401: {\"error\":\"not_authenticated\",\"description\":\"The user does not have an active session or is not authenticated\"}",
+      "error": "URLError: <urlopen error timed out>",
       "name": "usage-summary",
-      "shape": "object keys=description,error",
-      "status": 401
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
-      "error": "non-json response",
+      "error": "URLError: <urlopen error timed out>",
       "name": "get-current-period-usage",
-      "shape": "non-json response",
-      "status": 200
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
-      "error": "HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"title\":\"Auth token expi\u2026",
+      "error": "URLError: <urlopen error timed out>",
       "name": "GetCurrentPeriodUsage",
-      "shape": "HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"title\":\"Auth token expi\u2026",
-      "status": 401
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
-      "error": "non-json response",
+      "error": "URLError: <urlopen error timed out>",
       "name": "get-aggregated-usage-events",
-      "shape": "non-json response",
-      "status": 200
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
-      "error": "HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"title\":\"Auth token expi\u2026",
+      "error": "URLError: <urlopen error timed out>",
       "name": "GetAggregatedUsageEvents",
-      "shape": "HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"title\":\"Auth token expi\u2026",
-      "status": 401
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
-      "error": "non-json response",
+      "error": "URLError: <urlopen error timed out>",
       "name": "get-filtered-usage-events",
-      "shape": "non-json response",
-      "status": 200
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
-      "error": "non-json response",
+      "error": "URLError: <urlopen error timed out>",
       "name": "get-filtered-usage-events (numeric dates)",
       "shape": "null",
-      "status": 200
+      "status": null
     }
   ],
   "errors": [
-    "usage-summary: HTTP 401: {\"error\":\"not_authenticated\",\"description\":\"The user does not have an active session or is not authenticated\"}",
-    "get-current-period-usage: non-json response",
-    "GetCurrentPeriodUsage: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"\u2026",
-    "get-aggregated-usage-events (string dates): non-json response",
-    "get-aggregated-usage-events: non-json response",
-    "GetAggregatedUsageEvents: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\"\u2026",
-    "get-filtered-usage-events: non-json response",
-    "get-filtered-usage-events (numeric dates): non-json response"
+    "auth/me: URLError: <urlopen error timed out>",
+    "usage-summary: URLError: <urlopen error timed out>",
+    "get-current-period-usage: URLError: <urlopen error timed out>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error timed out>",
+    "get-aggregated-usage-events (string dates): URLError: <urlopen error timed out>",
+    "get-aggregated-usage-events: URLError: <urlopen error timed out>",
+    "GetAggregatedUsageEvents: URLError: <urlopen error timed out>",
+    "get-filtered-usage-events: URLError: <urlopen error timed out>",
+    "get-filtered-usage-events (numeric dates): URLError: <urlopen error timed out>"
   ],
   "handle": "alinkkh9",
   "includedSpendCents": null,
@@ -91,7 +92,7 @@
   "percentMeasuredAt": "2026-12-21T13:50:22.729267+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2026-12-23T14:20:28.258542+00:00",
+  "sampledAt": "2026-12-23T15:26:37.809213+00:00",
   "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
