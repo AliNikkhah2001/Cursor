@@ -1,22 +1,22 @@
 {
   "accountId": "work-shared",
-  "accountLabelSource": "cached",
+  "accountLabelSource": "token",
   "apiPercent": null,
   "apiPercentSource": null,
   "autoPercent": 78.85157096424702,
-  "autoPercentMeasuredAt": "2026-12-22T17:53:22.657395+00:00",
+  "autoPercentMeasuredAt": "2026-12-23T13:37:30.710782+00:00",
   "autoPercentSource": "api:current-period",
   "billingCycleEnd": "2026-12-26T18:31:28.016000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-19T18:31:28.016000+00:00",
-  "cycleMeasuredAt": "2026-12-22T17:53:22.657395+00:00",
+  "cycleMeasuredAt": "2026-12-23T13:37:30.710782+00:00",
   "displayMessage": "You've used 79% of your included usage",
   "endpoints": [
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": null,
       "name": "auth/me",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=automation_client,created_at,email,email_verified,id,name,picture,sub,updated_at",
+      "status": 200
     },
     {
       "error": null,
@@ -61,29 +61,27 @@
       "status": 200
     }
   ],
-  "errors": [
-    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
-  ],
+  "errors": [],
   "handle": "meysamaghili",
   "includedSpendCents": null,
   "includedSpendSource": null,
   "isUnlimited": false,
   "limitCents": 4615.0,
-  "limitMeasuredAt": "2026-12-22T17:53:22.657395+00:00",
+  "limitMeasuredAt": "2026-12-23T13:37:30.710782+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "ubuntu-work",
   "machineLabel": "Ubuntu work",
-  "membershipMeasuredAt": "2026-12-22T17:53:22.657395+00:00",
+  "membershipMeasuredAt": "2026-12-23T13:37:30.710782+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
   "percent": 78.85157096424702,
-  "percentMeasuredAt": "2026-12-22T17:53:22.657395+00:00",
+  "percentMeasuredAt": "2026-12-23T13:37:30.710782+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-22T17:53:22.657395+00:00",
-  "tokenEmailMatch": "token email missing",
+  "sampledAt": "2026-12-23T13:37:30.710782+00:00",
+  "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,
   "version": 2
