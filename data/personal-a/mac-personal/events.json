@@ -1,18 +1,19 @@
 {
   "byDay": null,
   "errors": [
-    "usage-summary: HTTP 401: {\"error\":\"not_authenticated\",\"description\":\"The user does not have an active session or is not authenticated\"}",
-    "get-current-period-usage: non-json response",
-    "GetCurrentPeriodUsage: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"\u2026",
-    "get-aggregated-usage-events (string dates): non-json response",
-    "get-aggregated-usage-events: non-json response",
-    "GetAggregatedUsageEvents: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\"\u2026",
-    "get-filtered-usage-events: non-json response",
-    "get-filtered-usage-events (numeric dates): non-json response"
+    "auth/me: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "usage-summary: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-current-period-usage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-aggregated-usage-events: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-filtered-usage-events: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-23T21:03:31.084698+00:00",
+  "sampledAt": "2026-12-23T22:04:07.798045+00:00",
   "source": null,
   "truncated": false,
   "version": 1
