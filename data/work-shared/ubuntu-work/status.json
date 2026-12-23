@@ -1,12 +1,12 @@
 {
   "accountId": "work-shared",
-  "attemptedAt": "2026-12-22T15:30:14.450775+00:00",
+  "attemptedAt": "2026-12-22T17:52:56.377978+00:00",
   "chatSync": {
     "changed": 0,
     "error": null,
     "exported": 0,
     "exportedTotal": 620,
-    "importCheckedAt": "2026-12-22T15:30:41.192207+00:00",
+    "importCheckedAt": "2026-12-23T13:37:18.491756+00:00",
     "importState": "up_to_date",
     "pendingImport": 0,
     "privateRemote": true,
@@ -18,6 +18,6 @@
   "machineId": "ubuntu-work",
   "ok": true,
   "stage": null,
-  "tokenEmailMatch": "match",
+  "tokenEmailMatch": "token email missing",
   "version": 1
 }

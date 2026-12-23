@@ -1,9 +1,11 @@
 {
   "byDay": null,
-  "errors": [],
+  "errors": [
+    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+  ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-22T15:30:23.395529+00:00",
+  "sampledAt": "2026-12-22T17:53:22.657395+00:00",
   "source": null,
   "truncated": false,
   "version": 1
