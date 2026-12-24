@@ -1,15 +1,9 @@
 {
   "aiCode": [
     {
-      "day": "2026-11-23",
-      "model": "nvidia/nemotron-3.5-super-vl:free",
-      "records": 33,
-      "source": "local"
-    },
-    {
       "day": "2026-11-24",
       "model": "nvidia/nemotron-3.5-super-vl:free",
-      "records": 3847,
+      "records": 188,
       "source": "local"
     },
     {
@@ -201,7 +195,7 @@
     {
       "day": "2026-12-20",
       "model": "default",
-      "records": 15011,
+      "records": 15005,
       "source": "local"
     },
     {
@@ -219,7 +213,13 @@
     {
       "day": "2026-12-23",
       "model": "default",
-      "records": 143,
+      "records": 142,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-24",
+      "model": "default",
+      "records": 1823,
       "source": "local"
     }
   ],
@@ -237,7 +237,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-24T13:32:05.003438+00:00",
+  "sampledAt": "2026-12-24T14:31:37.030312+00:00",
   "source": "local",
   "version": 1
 }
