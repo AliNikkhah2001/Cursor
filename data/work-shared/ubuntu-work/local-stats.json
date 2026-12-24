@@ -45,7 +45,7 @@
     {
       "day": "2026-12-02",
       "model": "default",
-      "records": 19705,
+      "records": 19704,
       "source": "local"
     },
     {
@@ -189,13 +189,13 @@
     {
       "day": "2026-12-20",
       "model": "default",
-      "records": 15005,
+      "records": 15002,
       "source": "local"
     },
     {
       "day": "2026-12-21",
       "model": "default",
-      "records": 6529,
+      "records": 6519,
       "source": "local"
     },
     {
@@ -213,7 +213,7 @@
     {
       "day": "2026-12-24",
       "model": "default",
-      "records": 1823,
+      "records": 5793,
       "source": "local"
     }
   ],
@@ -231,7 +231,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-24T20:30:43.868806+00:00",
+  "sampledAt": "2026-12-24T21:30:49.172712+00:00",
   "source": "local",
   "version": 1
 }
