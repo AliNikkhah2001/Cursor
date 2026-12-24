@@ -4,12 +4,12 @@
   "apiPercent": null,
   "apiPercentSource": null,
   "autoPercent": 83.8136511375948,
-  "autoPercentMeasuredAt": "2026-12-24T19:31:50.032658+00:00",
+  "autoPercentMeasuredAt": "2026-12-24T20:30:43.868806+00:00",
   "autoPercentSource": "api:current-period",
   "billingCycleEnd": "2026-12-26T18:31:28.016000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-19T18:31:28.016000+00:00",
-  "cycleMeasuredAt": "2026-12-24T19:31:50.032658+00:00",
+  "cycleMeasuredAt": "2026-12-24T20:30:43.868806+00:00",
   "displayMessage": "You've used 84% of your included usage",
   "endpoints": [
     {
@@ -55,34 +55,32 @@
       "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "error": null,
       "name": "get-filtered-usage-events (numeric dates)",
-      "shape": "null",
-      "status": null
+      "shape": "object keys=",
+      "status": 200
     }
   ],
-  "errors": [
-    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno 101] Network is unreachable>"
-  ],
+  "errors": [],
   "handle": "meysamaghili",
   "includedSpendCents": null,
   "includedSpendSource": null,
   "isUnlimited": false,
   "limitCents": 4615.0,
-  "limitMeasuredAt": "2026-12-24T19:31:50.032658+00:00",
+  "limitMeasuredAt": "2026-12-24T20:30:43.868806+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "ubuntu-work",
   "machineLabel": "Ubuntu work",
-  "membershipMeasuredAt": "2026-12-24T19:31:50.032658+00:00",
+  "membershipMeasuredAt": "2026-12-24T20:30:43.868806+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
   "percent": 83.8136511375948,
-  "percentMeasuredAt": "2026-12-24T19:31:50.032658+00:00",
+  "percentMeasuredAt": "2026-12-24T20:30:43.868806+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-24T19:31:50.032658+00:00",
+  "sampledAt": "2026-12-24T20:30:43.868806+00:00",
   "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,
