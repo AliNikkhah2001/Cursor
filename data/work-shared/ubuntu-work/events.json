@@ -1,9 +1,11 @@
 {
   "byDay": null,
-  "errors": [],
+  "errors": [
+    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno 101] Network is unreachable>"
+  ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-24T18:30:59.369695+00:00",
+  "sampledAt": "2026-12-24T19:31:50.032658+00:00",
   "source": null,
   "truncated": false,
   "version": 1
