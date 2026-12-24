@@ -1,12 +1,6 @@
 {
   "aiCode": [
     {
-      "day": "2026-11-24",
-      "model": "nvidia/nemotron-3.5-super-vl:free",
-      "records": 4,
-      "source": "local"
-    },
-    {
       "day": "2026-11-25",
       "model": "nvidia/nemotron-3.5-super-vl:free",
       "records": 4037,
@@ -237,7 +231,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-24T15:30:24.837311+00:00",
+  "sampledAt": "2026-12-24T16:30:34.763353+00:00",
   "source": "local",
   "version": 1
 }
