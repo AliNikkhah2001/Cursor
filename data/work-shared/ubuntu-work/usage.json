@@ -4,12 +4,12 @@
   "apiPercent": null,
   "apiPercentSource": null,
   "autoPercent": 99.56663055254604,
-  "autoPercentMeasuredAt": "2026-12-25T10:30:29.851591+00:00",
-  "autoPercentSource": "api:current-period",
+  "autoPercentMeasuredAt": "2026-12-25T11:31:19.085265+00:00",
+  "autoPercentSource": "api:connect-current-period",
   "billingCycleEnd": "2026-12-26T18:31:28.016000+00:00",
-  "billingCycleSource": "api:current-period",
+  "billingCycleSource": "api:connect-current-period",
   "billingCycleStart": "2026-12-19T18:31:28.016000+00:00",
-  "cycleMeasuredAt": "2026-12-25T10:30:29.851591+00:00",
+  "cycleMeasuredAt": "2026-12-25T11:31:19.085265+00:00",
   "displayMessage": "You've used 100% of your included usage",
   "endpoints": [
     {
@@ -25,10 +25,10 @@
       "status": 200
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error timed out>",
       "name": "get-current-period-usage",
-      "shape": "object keys=autoBucketModels,autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,displayMessage,displayThreshold,enabled,namedModelSelectedDisplayMessage,planUsage,sp",
-      "status": 200
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
       "error": null,
@@ -61,26 +61,28 @@
       "status": 200
     }
   ],
-  "errors": [],
+  "errors": [
+    "get-current-period-usage: URLError: <urlopen error timed out>"
+  ],
   "handle": "meysamaghili",
   "includedSpendCents": null,
   "includedSpendSource": null,
   "isUnlimited": false,
   "limitCents": 4615.0,
-  "limitMeasuredAt": "2026-12-25T10:30:29.851591+00:00",
+  "limitMeasuredAt": "2026-12-25T11:31:19.085265+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "ubuntu-work",
   "machineLabel": "Ubuntu work",
-  "membershipMeasuredAt": "2026-12-25T10:30:29.851591+00:00",
+  "membershipMeasuredAt": "2026-12-25T11:31:19.085265+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
   "percent": 99.56663055254604,
-  "percentMeasuredAt": "2026-12-25T10:30:29.851591+00:00",
+  "percentMeasuredAt": "2026-12-25T11:31:19.085265+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-25T10:30:29.851591+00:00",
+  "sampledAt": "2026-12-25T11:31:19.085265+00:00",
   "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,
