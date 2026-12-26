@@ -1,19 +1,11 @@
 {
   "byDay": null,
   "errors": [
-    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "usage-summary: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-current-period-usage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-aggregated-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-filtered-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    "GetAggregatedUsageEvents: URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>"
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-26T09:01:57.869348+00:00",
+  "sampledAt": "2026-12-26T09:32:11.196533+00:00",
   "source": null,
   "truncated": false,
   "version": 1
