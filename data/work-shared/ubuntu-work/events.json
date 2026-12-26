@@ -1,13 +1,9 @@
 {
   "byDay": null,
-  "errors": [
-    "get-current-period-usage: TimeoutError: The read operation timed out",
-    "get-aggregated-usage-events (string dates): URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>",
-    "get-filtered-usage-events: URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>"
-  ],
+  "errors": [],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-26T12:33:43.892081+00:00",
+  "sampledAt": "2026-12-26T13:43:54.500173+00:00",
   "source": null,
   "truncated": false,
   "version": 1
