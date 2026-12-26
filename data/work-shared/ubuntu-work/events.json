@@ -1,11 +1,11 @@
 {
   "byDay": null,
   "errors": [
-    "GetAggregatedUsageEvents: URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>"
+    "get-current-period-usage: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-26T09:32:11.196533+00:00",
+  "sampledAt": "2026-12-26T10:32:40.643578+00:00",
   "source": null,
   "truncated": false,
   "version": 1
