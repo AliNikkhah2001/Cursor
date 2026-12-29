@@ -3,14 +3,16 @@
   "accountLabelSource": "token",
   "apiPercent": null,
   "apiPercentSource": null,
-  "autoPercent": 1.1484290357529794,
-  "autoPercentMeasuredAt": "2026-12-29T20:31:24.479093+00:00",
+  "autoPercent": 1.9501625135427951,
+  "autoPercentMeasuredAt": "2026-12-29T21:31:17.905436+00:00",
   "autoPercentSource": "api:current-period",
   "billingCycleEnd": "2027-01-02T18:31:28.016000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-26T18:31:28.016000+00:00",
-  "cycleMeasuredAt": "2026-12-29T20:31:24.479093+00:00",
-  "displayMessage": "You've used 1% of your included usage",
+  "carriedForward": true,
+  "carriedFrom": "2026-12-29T20:31:24.479093+00:00",
+  "cycleMeasuredAt": "2026-12-29T21:31:17.905436+00:00",
+  "displayMessage": "You've used 2% of your included usage",
   "endpoints": [
     {
       "error": null,
@@ -19,10 +21,10 @@
       "status": 200
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error [Errno 101] Network is unreachable>",
       "name": "usage-summary",
-      "shape": "object keys=autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,individualUsage,isUnlimited,limitType,membershipType,namedModelSelectedDisplayMessage,teamUsage indivi",
-      "status": 200
+      "shape": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "status": null
     },
     {
       "error": null,
@@ -61,11 +63,13 @@
       "status": 200
     }
   ],
-  "errors": [],
+  "errors": [
+    "usage-summary: URLError: <urlopen error [Errno 101] Network is unreachable>"
+  ],
   "handle": "meysamaghili",
   "includedSpendCents": null,
   "includedSpendSource": null,
-  "isUnlimited": false,
+  "isUnlimited": null,
   "limitCents": 4615.0,
   "limitMeasuredAt": "2026-12-29T20:31:24.479093+00:00",
   "limitSource": "api:usage-summary",
@@ -76,11 +80,11 @@
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
-  "percent": 1.1484290357529794,
-  "percentMeasuredAt": "2026-12-29T20:31:24.479093+00:00",
+  "percent": 1.9501625135427951,
+  "percentMeasuredAt": "2026-12-29T21:31:17.905436+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-29T20:31:24.479093+00:00",
+  "sampledAt": "2026-12-29T21:31:17.905436+00:00",
   "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,

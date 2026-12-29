@@ -1,9 +1,11 @@
 {
   "byDay": null,
-  "errors": [],
+  "errors": [
+    "usage-summary: URLError: <urlopen error [Errno 101] Network is unreachable>"
+  ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-29T20:31:24.479093+00:00",
+  "sampledAt": "2026-12-29T21:31:17.905436+00:00",
   "source": null,
   "truncated": false,
   "version": 1
