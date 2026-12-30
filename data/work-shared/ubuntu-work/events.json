@@ -1,11 +1,19 @@
 {
   "byDay": null,
   "errors": [
-    "usage-summary: URLError: <urlopen error [Errno 101] Network is unreachable>"
+    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "usage-summary: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-current-period-usage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-aggregated-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-filtered-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-29T21:31:17.905436+00:00",
+  "sampledAt": "2026-12-30T09:01:32.280907+00:00",
   "source": null,
   "truncated": false,
   "version": 1
