@@ -119,6 +119,18 @@
       "model": "default",
       "records": 2320,
       "source": "local"
+    },
+    {
+      "day": "2026-12-30",
+      "model": "claude-fable-5-2",
+      "records": 422,
+      "source": "local"
+    },
+    {
+      "day": "2026-12-30",
+      "model": "claude-haiku-5-5",
+      "records": 426,
+      "source": "local"
     }
   ],
   "commits": [
@@ -135,7 +147,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-30T10:54:33.543897+00:00",
+  "sampledAt": "2026-12-30T11:55:24.688025+00:00",
   "source": "local",
   "version": 1
 }
