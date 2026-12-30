@@ -1,19 +1,14 @@
 {
   "byDay": null,
   "errors": [
-    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "usage-summary: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-current-period-usage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-aggregated-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-filtered-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    "get-current-period-usage: URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>",
+    "get-filtered-usage-events: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+    "get-filtered-usage-events (numeric dates): TimeoutError: The read operation timed out"
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-30T09:01:32.280907+00:00",
+  "sampledAt": "2026-12-30T09:33:59.998576+00:00",
   "source": null,
   "truncated": false,
   "version": 1

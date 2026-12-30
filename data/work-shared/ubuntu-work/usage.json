@@ -1,89 +1,84 @@
 {
   "accountId": "work-shared",
-  "accountLabelSource": "cached",
+  "accountLabelSource": "token",
   "apiPercent": null,
   "apiPercentSource": null,
   "autoPercent": 1.9501625135427951,
   "autoPercentMeasuredAt": "2026-12-29T21:31:17.905436+00:00",
   "autoPercentSource": "api:current-period",
-  "billingCycleEnd": "2027-01-02T18:31:28.016000+00:00",
-  "billingCycleSource": "api:current-period",
-  "billingCycleStart": "2026-12-26T18:31:28.016000+00:00",
+  "billingCycleEnd": "2027-01-01T00:00:00.000Z",
+  "billingCycleSource": "api:usage-summary",
+  "billingCycleStart": "2026-12-01T00:00:00.000Z",
   "carriedForward": true,
-  "carriedFrom": "2026-12-29T21:31:17.905436+00:00",
-  "cycleMeasuredAt": "2026-12-29T21:31:17.905436+00:00",
+  "carriedFrom": "2026-12-30T09:01:32.280907+00:00",
+  "cycleMeasuredAt": "2026-12-30T09:33:59.998576+00:00",
   "displayMessage": null,
   "endpoints": [
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": null,
       "name": "auth/me",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=automation_client,created_at,email,email_verified,id,name,picture,sub,updated_at",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": null,
       "name": "usage-summary",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=autoModelSelectedDisplayMessage,billingCycleEnd,billingCycleStart,individualUsage,isUnlimited,limitType,membershipType,namedModelSelectedDisplayMessage,teamUsage indivi",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>",
       "name": "get-current-period-usage",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "shape": "URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>",
       "status": null
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>",
       "name": "GetCurrentPeriodUsage",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "shape": "URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>",
       "status": null
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": null,
       "name": "get-aggregated-usage-events",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": null,
       "name": "GetAggregatedUsageEvents",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-      "status": null
+      "shape": "object keys=startDate",
+      "status": 200
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "name": "get-filtered-usage-events",
-      "shape": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "shape": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
       "status": null
     },
     {
-      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "error": "TimeoutError: The read operation timed out",
       "name": "get-filtered-usage-events (numeric dates)",
       "shape": "null",
       "status": null
     }
   ],
   "errors": [
-    "auth/me: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "usage-summary: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-current-period-usage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "GetCurrentPeriodUsage: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-aggregated-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "GetAggregatedUsageEvents: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-filtered-usage-events: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
-    "get-filtered-usage-events (numeric dates): URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    "get-current-period-usage: URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>",
+    "GetCurrentPeriodUsage: URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>",
+    "get-filtered-usage-events: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>",
+    "get-filtered-usage-events (numeric dates): TimeoutError: The read operation timed out"
   ],
   "handle": "meysamaghili",
   "includedSpendCents": null,
   "includedSpendSource": null,
-  "isUnlimited": null,
+  "isUnlimited": false,
   "limitCents": 4615.0,
-  "limitMeasuredAt": "2026-12-29T20:31:24.479093+00:00",
+  "limitMeasuredAt": "2026-12-30T09:33:59.998576+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "ubuntu-work",
   "machineLabel": "Ubuntu work",
-  "membershipMeasuredAt": "2026-12-29T20:31:24.479093+00:00",
+  "membershipMeasuredAt": "2026-12-30T09:33:59.998576+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
   "onDemandSpendCents": null,
@@ -92,8 +87,8 @@
   "percentMeasuredAt": "2026-12-29T21:31:17.905436+00:00",
   "percentSource": "api:current-period",
   "role": "work",
-  "sampledAt": "2026-12-30T09:01:32.280907+00:00",
-  "tokenEmailMatch": "token email missing",
+  "sampledAt": "2026-12-30T09:33:59.998576+00:00",
+  "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,
   "version": 2
