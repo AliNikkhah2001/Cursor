@@ -1,8 +1,8 @@
 {
   "byDay": null,
   "errors": [
-    "auth/me: TimeoutError: The read operation timed out",
-    "usage-summary: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
+    "auth/me: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "usage-summary: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
     "get-current-period-usage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
     "GetCurrentPeriodUsage: URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
     "get-aggregated-usage-events (string dates): URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
@@ -13,7 +13,7 @@
   ],
   "headless": null,
   "models": null,
-  "sampledAt": "2026-12-31T11:27:22.753943+00:00",
+  "sampledAt": "2026-12-31T20:08:58.403546+00:00",
   "source": null,
   "truncated": false,
   "version": 1

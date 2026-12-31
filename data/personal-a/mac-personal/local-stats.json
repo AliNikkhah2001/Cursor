@@ -2,20 +2,8 @@
   "aiCode": [
     {
       "day": "2026-12-01",
-      "model": "composer-2.5",
-      "records": 2204,
-      "source": "local"
-    },
-    {
-      "day": "2026-12-01",
       "model": "default",
-      "records": 6651,
-      "source": "local"
-    },
-    {
-      "day": "2026-12-01",
-      "model": "grok-4.7",
-      "records": 6172,
+      "records": 918,
       "source": "local"
     },
     {
@@ -135,7 +123,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-31T11:27:22.753943+00:00",
+  "sampledAt": "2026-12-31T20:08:58.403546+00:00",
   "source": "local",
   "version": 1
 }
