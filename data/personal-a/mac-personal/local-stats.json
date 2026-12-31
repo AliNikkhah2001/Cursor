@@ -1,24 +1,6 @@
 {
   "aiCode": [
     {
-      "day": "2026-11-30",
-      "model": "composer-2.5",
-      "records": 62,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-30",
-      "model": "default",
-      "records": 145,
-      "source": "local"
-    },
-    {
-      "day": "2026-11-30",
-      "model": "grok-4.7",
-      "records": 299,
-      "source": "local"
-    },
-    {
       "day": "2026-12-01",
       "model": "composer-2.5",
       "records": 2204,
@@ -27,13 +9,13 @@
     {
       "day": "2026-12-01",
       "model": "default",
-      "records": 8583,
+      "records": 6651,
       "source": "local"
     },
     {
       "day": "2026-12-01",
       "model": "grok-4.7",
-      "records": 10163,
+      "records": 6172,
       "source": "local"
     },
     {
@@ -153,7 +135,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2026-12-30T22:09:24.228180+00:00",
+  "sampledAt": "2026-12-31T11:27:22.753943+00:00",
   "source": "local",
   "version": 1
 }
