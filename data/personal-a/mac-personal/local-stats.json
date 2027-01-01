@@ -1,12 +1,6 @@
 {
   "aiCode": [
     {
-      "day": "2026-12-01",
-      "model": "default",
-      "records": 10,
-      "source": "local"
-    },
-    {
       "day": "2026-12-02",
       "model": "composer-2.5",
       "records": 45,
@@ -15,7 +9,7 @@
     {
       "day": "2026-12-02",
       "model": "default",
-      "records": 6446,
+      "records": 5765,
       "source": "local"
     },
     {
@@ -123,7 +117,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2027-01-01T01:17:55.410043+00:00",
+  "sampledAt": "2027-01-01T03:03:34.254936+00:00",
   "source": "local",
   "version": 1
 }
