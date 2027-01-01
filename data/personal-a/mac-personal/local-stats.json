@@ -105,13 +105,13 @@
     {
       "day": "2027-01-01",
       "model": "claude-haiku-5-5",
-      "records": 39,
+      "records": 81,
       "source": "local"
     },
     {
       "day": "2027-01-01",
       "model": "gpt-6-astra",
-      "records": 1503,
+      "records": 4710,
       "source": "local"
     },
     {
@@ -141,7 +141,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2027-01-01T04:05:18.903936+00:00",
+  "sampledAt": "2027-01-01T05:09:49.652151+00:00",
   "source": "local",
   "version": 1
 }

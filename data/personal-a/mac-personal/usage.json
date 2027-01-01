@@ -4,12 +4,12 @@
   "apiPercent": null,
   "apiPercentSource": null,
   "autoPercent": 100.0,
-  "autoPercentMeasuredAt": "2027-01-01T04:05:18.903936+00:00",
+  "autoPercentMeasuredAt": "2027-01-01T05:09:49.652151+00:00",
   "autoPercentSource": "api:current-period",
   "billingCycleEnd": "2027-01-01T08:57:19.432000+00:00",
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-25T08:57:19.432000+00:00",
-  "cycleMeasuredAt": "2027-01-01T04:05:18.903936+00:00",
+  "cycleMeasuredAt": "2027-01-01T05:09:49.652151+00:00",
   "displayMessage": "You've hit your usage limit",
   "endpoints": [
     {
@@ -43,16 +43,16 @@
       "status": 200
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
       "name": "GetAggregatedUsageEvents",
-      "shape": "object keys=startDate",
-      "status": 200
+      "shape": "URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
+      "status": null
     },
     {
-      "error": null,
+      "error": "URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
       "name": "get-filtered-usage-events",
-      "shape": "object keys=",
-      "status": 200
+      "shape": "URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
+      "status": null
     },
     {
       "error": null,
@@ -61,26 +61,29 @@
       "status": 200
     }
   ],
-  "errors": [],
+  "errors": [
+    "GetAggregatedUsageEvents: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>",
+    "get-filtered-usage-events: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>"
+  ],
   "handle": "alinkkh9",
   "includedSpendCents": null,
   "includedSpendSource": null,
   "isUnlimited": false,
   "limitCents": 4615.0,
-  "limitMeasuredAt": "2027-01-01T04:05:18.903936+00:00",
+  "limitMeasuredAt": "2027-01-01T05:09:49.652151+00:00",
   "limitSource": "api:usage-summary",
   "machineId": "mac-personal",
   "machineLabel": "Mac personal",
-  "membershipMeasuredAt": "2027-01-01T04:05:18.903936+00:00",
+  "membershipMeasuredAt": "2027-01-01T05:09:49.652151+00:00",
   "membershipSource": "api:usage-summary",
   "membershipType": "premium",
   "onDemandSpendCents": null,
   "onDemandSpendSource": null,
   "percent": 100.0,
-  "percentMeasuredAt": "2027-01-01T04:05:18.903936+00:00",
+  "percentMeasuredAt": "2027-01-01T05:09:49.652151+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2027-01-01T04:05:18.903936+00:00",
+  "sampledAt": "2027-01-01T05:09:49.652151+00:00",
   "tokenEmailMatch": "match",
   "totalSpendCents": null,
   "totalSpendSource": null,
