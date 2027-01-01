@@ -101,6 +101,30 @@
       "model": "unknown",
       "records": 4,
       "source": "local"
+    },
+    {
+      "day": "2027-01-01",
+      "model": "claude-haiku-5-5",
+      "records": 39,
+      "source": "local"
+    },
+    {
+      "day": "2027-01-01",
+      "model": "gpt-6-astra",
+      "records": 1503,
+      "source": "local"
+    },
+    {
+      "day": "2027-01-01",
+      "model": "gpt-6.3-astra",
+      "records": 12126,
+      "source": "local"
+    },
+    {
+      "day": "2027-01-01",
+      "model": "unknown",
+      "records": 23,
+      "source": "local"
     }
   ],
   "commits": [
@@ -117,7 +141,7 @@
     }
   ],
   "errors": [],
-  "sampledAt": "2027-01-01T03:03:34.254936+00:00",
+  "sampledAt": "2027-01-01T04:05:18.903936+00:00",
   "source": "local",
   "version": 1
 }
