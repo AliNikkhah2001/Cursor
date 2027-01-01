@@ -1,6 +1,6 @@
 {
   "accountId": "personal-a",
-  "attemptedAt": "2027-01-01T16:41:28.062494+00:00",
+  "attemptedAt": "2027-01-01T18:02:29.223838+00:00",
   "chatSync": {
     "changed": 0,
     "error": "push failed: fatal: unable to access 'https://github.com/AliNikkhah2001/cursor-mesh-private.git/': Failed to connect to github.com port 443 after 75005 ms: Couldn't connect to ser\u2026",
