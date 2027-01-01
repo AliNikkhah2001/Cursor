@@ -10,21 +10,21 @@
   "billingCycleSource": "api:current-period",
   "billingCycleStart": "2026-12-25T08:57:19.432000+00:00",
   "carriedForward": true,
-  "carriedFrom": "2027-01-01T14:19:11.397445+00:00",
+  "carriedFrom": "2027-01-01T15:19:56.293815+00:00",
   "cycleMeasuredAt": "2027-01-01T05:09:49.652151+00:00",
   "displayMessage": null,
   "endpoints": [
     {
-      "error": null,
+      "error": "URLError: <urlopen error timed out>",
       "name": "auth/me",
-      "shape": "null",
-      "status": 204
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
-      "error": "HTTP 401: {\"error\":\"not_authenticated\",\"description\":\"The user does not have an active session or is not authenticated\"}",
+      "error": "URLError: <urlopen error timed out>",
       "name": "usage-summary",
-      "shape": "object keys=description,error",
-      "status": 401
+      "shape": "URLError: <urlopen error timed out>",
+      "status": null
     },
     {
       "error": "non-json response",
@@ -64,7 +64,8 @@
     }
   ],
   "errors": [
-    "usage-summary: HTTP 401: {\"error\":\"not_authenticated\",\"description\":\"The user does not have an active session or is not authenticated\"}",
+    "auth/me: URLError: <urlopen error timed out>",
+    "usage-summary: URLError: <urlopen error timed out>",
     "get-current-period-usage: non-json response",
     "GetCurrentPeriodUsage: HTTP 401: {\"code\":\"unauthenticated\",\"message\":\"Error\",\"details\":[{\"type\":\"aiserver.v1.ErrorDetails\",\"debug\":{\"error\":\"ERROR_AUTH_TOKEN_EXPIRED\",\"details\":{\"\u2026",
     "get-aggregated-usage-events (string dates): non-json response",
@@ -91,7 +92,7 @@
   "percentMeasuredAt": "2027-01-01T05:09:49.652151+00:00",
   "percentSource": "api:current-period",
   "role": "personal",
-  "sampledAt": "2027-01-01T15:19:56.293815+00:00",
+  "sampledAt": "2027-01-01T15:40:46.753576+00:00",
   "tokenEmailMatch": "token email missing",
   "totalSpendCents": null,
   "totalSpendSource": null,
